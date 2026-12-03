@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Phase 2 (Thiết kế RTL Verilog-2001 dùng chung)
-- **Overall Status**: In Progress (Thực thi Phase 2 → Phase 3 trên nhánh `feat/p2s-s2p-core`)
+- **Current Phase**: Phase 3 (Kiểm chứng Tầng 1 — Core Icarus Verilog & GTKWave)
+- **Overall Status**: In Progress (Phase 2 hoàn tất; đang triển khai Phase 3 trên nhánh `feat/p2s-s2p-core`)
 
 ---
 
@@ -39,16 +39,16 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 ---
 
 ### Phase 2: Thiết kế RTL Verilog-2001 dùng chung (`rtl/`)
-- [ ] **Task 2.1 — Xây dựng `rtl/p2s_4bit.v`:**
+- [x] **Task 2.1 — Xây dựng `rtl/p2s_4bit.v`:**
   - **Signature:** `module p2s_4bit #(parameter DATA_WIDTH = 4, parameter LSB_FIRST = 1) (input wire clk, input wire rst_n, input wire load_i, input wire [DATA_WIDTH-1:0] p_data_i, output wire ready_o, output wire serial_valid_o, output wire serial_o, output wire done_o);`
   - **Chi tiết cố định:** Dùng `function integer clog2`, `localparam LAST_BIT = DATA_WIDTH - 1`, thanh ghi đơn `shift_reg_q[DATA_WIDTH-1:0]`, `do_load = load_i && ready_o`, `ready_o = ~active_q || (bit_cnt_q == LAST_BIT)`, `done_o = active_q && (bit_cnt_q == LAST_BIT)`, `serial_o = LSB_FIRST ? shift_reg_q[0] : shift_reg_q[DATA_WIDTH-1]`, xóa `shift_reg_q` về `0` khi hết khung mà `load_i == 0`.
-- [ ] **Task 2.2 — Xây dựng `rtl/s2p_4bit.v`:**
+- [x] **Task 2.2 — Xây dựng `rtl/s2p_4bit.v`:**
   - **Signature:** `module s2p_4bit #(parameter DATA_WIDTH = 4, parameter LSB_FIRST = 1) (input wire clk, input wire rst_n, input wire serial_valid_i, input wire serial_i, output wire data_ready_o, output wire [DATA_WIDTH-1:0] p_data_o);`
   - **Chi tiết cố định:** Dùng `shift_reg_q[DATA_WIDTH-2:0]` (`DATA_WIDTH - 1` FF), `next_word = LSB_FIRST ? {serial_i, shift_reg_q} : {shift_reg_q, serial_i}`, mặc định `data_ready_q <= 1'b0` mỗi chu kỳ, chốt `p_data_q <= next_word` và `data_ready_q <= 1'b1` khi `serial_valid_i && (bit_cnt_q == LAST_BIT)`.
-- [ ] **Task 2.3 — Xây dựng `rtl/converter_top.v`:**
+- [x] **Task 2.3 — Xây dựng `rtl/converter_top.v`:**
   - **Signature:** `module converter_top #(parameter DATA_WIDTH = 4, parameter LSB_FIRST = 1) (input wire clk, input wire rst_n, input wire loopback_en_i, input wire tx_load_i, input wire [DATA_WIDTH-1:0] tx_p_data_i, output wire tx_ready_o, output wire tx_serial_valid_o, output wire tx_serial_o, output wire tx_done_o, input wire rx_serial_valid_i, input wire rx_serial_i, output wire rx_data_ready_o, output wire [DATA_WIDTH-1:0] rx_p_data_o);`
   - **Chi tiết cố định:** Ghép `u_p2s` và `u_s2p`; MUX đầu vào `u_s2p` chọn `tx_serial_valid_o`/`tx_serial_o` khi `loopback_en_i == 1'b1`, ngược lại chọn `rx_serial_valid_i`/`rx_serial_i`.
-- **Status**: in_progress
+- **Status**: completed
 
 ---
 
@@ -65,7 +65,7 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 - [ ] **Task 3.2 — Tạo Script Icarus Verilog & Cấu hình sóng GTKWave (`sim/icarus/`):**
   - Tạo `sim/icarus/run_icarus.ps1` (PowerShell) và `sim/icarus/run_icarus.sh` (Bash) biên dịch với `iverilog -g2001 -Wall`, chạy `vvp`, hỗ trợ cờ `-Wave` / `--wave` mở GTKWave.
   - Tạo `sim/icarus/signals.gtkw` chia sẵn 4 nhóm tín hiệu của `u_dut_lsb` và `u_dut_msb` phục vụ chụp hình báo cáo phân tích *bit alignment*.
-- **Status**: pending
+- **Status**: in_progress
 
 ---
 

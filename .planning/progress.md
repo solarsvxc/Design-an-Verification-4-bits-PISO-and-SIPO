@@ -26,3 +26,23 @@
   - Chưa cài đặt `iverilog` / `gtkwave` trên máy hiện tại (sẽ kèm hướng dẫn cài đặt nhanh trên Windows trong `docs/README.md` và thực hiện kiểm tra tĩnh tự động ở Phase 6).
 - **Immediate Next Action**:
   - Chờ người dùng duyệt kế hoạch tại `.planning/task_plan.md`, sau đó bắt đầu thực thi **Phase 2: Thiết kế RTL Verilog-2001 dùng chung (`rtl/p2s_4bit.v`, `rtl/s2p_4bit.v`, `rtl/converter_top.v`)**.
+
+---
+
+## Session Log: 2026-12-04 03:14 – 03:18 (+07:00) — Branch Setup & Phase 2 Complete
+- **Actions Completed**:
+  - Lưu trữ an toàn các file nháp `asic/full_custom` trên nhánh `feat/piso-sipo-sky130` vào `git stash` và tách nhánh sạch `feat/p2s-s2p-core` từ commit gốc `b82cd00`.
+  - Commit baseline đặc tả + `.planning/` (`65701a3`).
+  - Hoàn thành toàn bộ **Phase 2 (`rtl/`)**:
+    - `rtl/p2s_4bit.v` (7 FF cho cấu hình 4-bit, `do_load = load_i && ready_o`, 0-bubble back-to-back, chuẩn IEEE 1364-2001).
+    - `rtl/s2p_4bit.v` (10 FF cho cấu hình 4-bit: 3 FF dịch tạm + 4 FF giữ ngõ ra + 2 FF đếm + 1 FF `data_ready_q`, không dư FF hằng số).
+    - `rtl/converter_top.v` (ghép `u_p2s` và `u_s2p` với MUX `loopback_en_i`).
+- **Verification & Test Outcomes**:
+  - Chạy trên VM Linux (`hrexz@192.168.1.6`, `hpretl/iic-osic-tools:latest`):
+    - `iverilog -g2001 -Wall -s converter_top` -> **0 warnings, 0 errors**.
+    - `verilator --lint-only -Wall` qua đủ 6 tổ hợp `DATA_WIDTH = {2, 4, 8} x LSB_FIRST = {0, 1}` -> **0 warnings**.
+    - `yosys` `hierarchy -check -top converter_top; proc; opt; stat` -> **17 DFF tổng hợp sạch**, không latch ẩn, không FF hằng.
+- **Blockers / Issues Encountered**:
+  - None.
+- **Immediate Next Action**:
+  - Triển khai **Phase 3**: viết `tb/verilog/tb_converter_core.v`, `sim/icarus/run_icarus.ps1`, `sim/icarus/run_icarus.sh`, `sim/icarus/signals.gtkw`, chạy `iverilog -g2001 -Wall` + `vvp` trên VM và kéo `sim/icarus/converter_core.vcd` về máy.
