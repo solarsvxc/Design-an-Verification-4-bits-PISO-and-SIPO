@@ -1,0 +1,20 @@
+# Simulation & synthesis build outputs
+*.vvp
+*.out
+*.log
+*.jou
+*.str
+sim/waves/
+asic/
+work/
+xsim.dir/
+vivado_proj/
+.Xil/
+.superpowers/
+.licenses/
+__pycache__/
+*.pyc
+
+# Keep core VCD only when explicitly tracked, ignore transient VCDs elsewhere
+*.vcd
+!sim/icarus/converter_core.vcd

@@ -1,250 +1,263 @@
-# Design Specification: 4-bit Parallel-to-Serial (PISO) and Serial-to-Parallel (SIPO) Converter — RTL, Semi-Custom & Full-Custom on SkyWater 130nm
+# Design Specification: 4-bit Parallel-to-Serial (P2S) and Serial-to-Parallel (S2P) Converter
 
-**Ngày cập nhật:** 2026-12-03  
-**Dự án:** `vlsi-1` — Thiết kế, kiểm chứng và đối chiếu PPA bộ chuyển đổi dữ liệu 4-bit song song $\leftrightarrow$ nối tiếp qua 3 luồng: **Digital RTL**, **Semi-Custom ASIC** và **Full-Custom CMOS** trên công nghệ **SkyWater 130nm (`sky130A`)**.  
-**Môi trường thực thi:** Máy chủ Windows (`e:\Project\vlsi-1`) kết nối qua SSH + VMware Shared Folder (`/mnt/hgfs/...`) tới máy ảo Linux chạy bộ công cụ **`IIC-OSIC-TOOLS`**.
+**Ngày tạo / Cập nhật:** 2026-12-04  
+**Dự án:** `vlsi-1` — Thiết kế và kiểm chứng bộ chuyển đổi dữ liệu 4-bit song song ↔ nối tiếp theo kiến trúc **2 tầng**:  
+* **Tầng 1 — Core (Bắt buộc theo đề tài môn học):** RTL & Testbench **Verilog-2001 thuần** chạy trực tiếp trên **Icarus Verilog (`iverilog`/`vvp`) + GTKWave**, bám sát lý thuyết thanh ghi dịch CMOS trong *Weste & Harris (4th Ed., Ch. 1–4)*.  
+* **Tầng 2 — Bonus (Mở rộng nâng cao):** Kiểm chứng tự động bằng **SystemVerilog Assertions (SVA) + UVM 1.2** và tổng hợp timing trên **FPGA Vivado (Artix-7 Basys3) / ModelSim-Questa** dùng lại 100% mã nguồn RTL của Tầng 1.  
 
----
-
-## 1. Mục tiêu & Phạm vi thiết kế
-
-Dự án xây dựng hệ thống chuyển đổi dữ liệu số đồng bộ **4-bit Parallel-to-Serial (PISO)** và **4-bit Serial-to-Parallel (SIPO)** xuyên suốt **3 phương pháp thiết kế vi mạch** nhằm vừa đảm bảo tính đầy đủ về giao thức hệ thống số, vừa thực hiện đối chiếu vật lý **PPA (Power, Performance, Area)** trực tiếp trên tiến trình **SkyWater 130nm ($V_{DD} = 1.8\text{ V}$)**:
-
-1. **Luồng 1 — Digital RTL & Verification (`rtl/`, `tb/`):**
-   * Thiết kế RTL chuẩn **Verilog-2001 (IEEE 1364-2001)** tổng hợp được, kiểm tra tĩnh bằng **`Verilator`** (`--lint-only -Wall`) và kiểm chứng tự động bằng **`Icarus Verilog`** (`iverilog -g2012`) + **`GTKWave`**.
-2. **Luồng 2 — Semi-Custom ASIC Flow (`asic/semi_custom/`):**
-   * Tổng hợp logic và đặt dây tự động (*RTL-to-GDSII*) dựa trên thư viện cell chuẩn mật độ cao **`sky130_fd_sc_hd`** bằng **`Yosys` + `OpenROAD` / `LibreLane` (OpenLane 2)**.
-   * Kiểm chứng vật lý & ký sinh bằng **`Magic`** (DRC + trích xuất SPICE có RC ký sinh), **`Netgen`** (LVS), **`OpenSTA`** (Static Timing Analysis) và **`ngspice`** (mô phỏng hậu layout với bộ giải `KLU`).
-3. **Luồng 3 — Full-Custom CMOS Flow (`asic/full_custom/`):**
-   * Tự thiết kế thư viện cell CMOS tĩnh mức transistor từ linh kiện nguyên thủy **`sky130_fd_pr__nfet_01v8` / `pfet_01v8`** trên **`Xschem`** và vẽ layout đa giác ghép sát hàng ngang (*abutment*) trên **`Magic`**.
-   * Kiểm chứng từng cấp phân cấp bằng **`Magic`** (DRC = 0), **`Netgen`** (LVS sạch) và **`ngspice`** (mô phỏng Pre-layout & Post-layout kèm RC ký sinh).
-
-### Kiến trúc phân tách 2 lớp mạch
-Để so sánh công bằng 1-đối-1 giữa Full-Custom và Semi-Custom mà vẫn giữ trọn giao thức bắt tay công nghiệp ở mức hệ thống, mạch được tổ chức thành 2 lớp:
-* **Lớp 1 — Bit-Slice Datapath Core (`bitslice_1bit` $\rightarrow$ `piso_core_4bit`, `sipo_core_4bit`, `loopback_core_4bit`):** Mạch lõi dịch thanh ghi 4-bit LSB-first cấu trúc lặp đều (tổng cộng 8 MUX 2:1 + 8 DFF có reset bất đồng bộ mức thấp). Được hiện thực đầy đủ trên **cả 3 luồng (RTL, Semi-Custom, Full-Custom)** làm đối tượng chuẩn để đo đạc và so sánh PPA 1-đối-1.
-* **Lớp 2 — Handshake System (`piso_4bit`, `sipo_4bit`, `converter_top`):** Hệ thống hoàn chỉnh có giao thức bắt tay `valid`/`ready` truyền liên tiếp không chu kỳ trễ (*0-bubble back-to-back*), tham số hóa `DATA_WIDTH` (mặc định `4`) và `LSB_FIRST` (`1`/`0`), xung báo hoàn tất `done_o`, thanh ghi chốt ổn định `rx_p_data_o` và chọn chế độ độc lập / nối vòng (`loopback_en_i`). Được hiện thực trên **Luồng 1 (RTL)** và **Luồng 2 (Semi-Custom RTL-to-GDSII)**.
+**Trạng thái:** Chờ người dùng duyệt bản đặc tả.
 
 ---
 
-## 2. Đặc tả Lớp 1: Bit-Slice Datapath Core (RTL, Semi-Custom & Full-Custom)
+## 1. Mục tiêu, Cơ sở lý thuyết VLSI & Quy ước thiết kế
 
-Toàn bộ các khối Lớp 1 hoạt động trên một miền xung nhịp kích cạnh lên (`posedge clk`) và reset bất đồng bộ tích cực mức thấp (`rst_n == 0`). Ở tầng vật lý (`Magic`/`Xschem`/`SPICE`), mỗi khối có thêm 2 chân nguồn `VPWR` ($1.8\text{ V}$) và `VGND` ($0\text{ V}$).
+### 1.1. Bám sát yêu cầu đề tài
+1. **Khối phát P2S (`p2s_4bit`):** Thanh ghi dịch 4-bit có ngõ điều khiển nạp song song (`load_i` — *parallel load control*) và ngõ ra dữ liệu nối tiếp (`serial_o`), kèm cờ sẵn sàng (`ready_o`) và tín hiệu định khung bit hợp lệ (`serial_valid_o`).
+2. **Khối thu S2P (`s2p_4bit`):** Thanh ghi dịch nối tiếp 4-bit thu `serial_i` và bật cờ **`data_ready_o`** (*'Data Ready' flag*) ngay khi gom đủ 4 bit hợp lệ.
+3. **Kết nối đồng bộ xung nhịp chung (`converter_top`):** Cho phép nối trực tiếp ngõ ra nối tiếp của P2S vào ngõ vào nối tiếp của S2P trên cùng miền xung nhịp `clk` (mặc định nối vòng `loopback_en_i = 1` theo đúng yêu cầu đề bài, đồng thời hỗ trợ `loopback_en_i = 0` để P2S và S2P hoạt động song công độc lập).
+4. **Kiểm chứng & Phân tích sóng GTKWave:** Nạp từ mẫu **`4'b1101`** (và quét vét cạn `4'h0..4'hF`), dịch nối tiếp qua đường dây chung, xác nhận S2P khôi phục chính xác **`4'b1101`**, xuất tệp `.vcd` + cấu hình `.gtkw` để phân tích **căn chỉnh bit (*bit alignment*)** và **đồng bộ xung nhịp (*clock synchronization*)**.
 
-### 2.1. Ô cơ sở 1-bit: `bitslice_1bit` (`rtl/bitslice_1bit.v`)
-| Tên tín hiệu | Độ rộng | Hướng | Mô tả hành vi |
+### 1.2. Liên hệ lý thuyết CMOS VLSI (*Weste & Harris, 4th Ed., Ch. 1–4*)
+* **Cấu trúc tế bào thanh ghi dịch P2S (Ch. 3 & Ch. 4):** Mỗi bit của thanh ghi dịch 4-bit tương đương một **Positive-Edge-Triggered D Flip-Flop** ghép sau bộ chọn **2:1 Static CMOS MUX** điều khiển bởi `do_load = load_i & ready_o`:
+  $$D_k = \text{do\_load} \;?\; \text{p\_data\_i}[k] \;:\; Q_{\text{neighbor}}$$
+  Việc cổng hóa `load_i` với `ready_o` giúp mạch hoạt động đúng như thanh ghi nạp song song cổ điển khi P2S đang rảnh (`ready_o == 1`), đồng thời bảo vệ dữ liệu đang dịch không bị ghi đè nếu bên phát giữ `load_i` lâu hơn 1 chu kỳ (tương thích hoàn toàn với bắt tay `valid`/`ready` ở Tầng 2).
+* **Cấu trúc S2P & cờ `data_ready_o`:** Gồm chuỗi DFF dịch nối tiếp có cổng cho phép (`serial_valid_i`), bộ đếm modulo-4 (`bit_cnt_q` 2-bit) và thanh ghi chốt từ song song `p_data_o[3:0]` để ngõ ra không bị nhấp nháy trong lúc đang dịch khung tiếp theo.
+* **Điều kiện đồng bộ xung nhịp (Sequencing Constraints — Weste & Harris Ch. 3):** Vì P2S và S2P dùng chung `clk` cạnh lên, đường truyền trực tiếp `tx_serial_o` → `rx_serial_i` thỏa mãn:
+  * **Max-delay (Setup):** $t_{pcq,\text{P2S}} + t_{pd,\text{mux}} + t_{setup,\text{S2P}} \le T_c$ (dễ dàng đạt tại 100 MHz, $T_c = 10\text{ ns}$).
+  * **Min-delay (Hold / chống race-through):** $t_{ccq,\text{P2S}} + t_{cd,\text{wire}} \ge t_{hold,\text{S2P}}$. Nhờ độ trễ truyền qua DFF ($t_{ccq}$), tại cạnh lên `clk` thứ $k$, S2P lấy mẫu an toàn giá trị bit cũ trước khi P2S kịp đổi sang bit $k+1$ — không xảy ra trượt bit (*bit slip*).
+
+### 1.3. Quy ước chung
+* **Ngôn ngữ RTL & Core Testbench (Tầng 1):** Chuẩn **IEEE 1364-2001 (Verilog-2001)** nghiêm ngặt (`.v`), dùng `function integer clog2` nội bộ thay cho `$clog2`, biên dịch sạch với `iverilog -g2001 -Wall`.
+* **Reset:** Tích cực mức thấp, bất đồng bộ (`rst_n == 0`), giải phóng đồng bộ với cạnh lên `clk`.
+* **Thứ tự bit (`LSB_FIRST`):** Tham số hóa compile-time (`1`: truyền `data[0]` trước kiểu UART — mặc định; `0`: truyền `data[3]` trước kiểu SPI). Từ kiểm thử **`4'b1101`** bất đối xứng (`1101 != 1011`) giúp phát hiện ngay lỗi đảo thứ tự bit hoặc lệch khung 1 chu kỳ.
+* **Thông lượng:** Hỗ trợ truyền đơn lẻ và truyền liên tiếp không chu kỳ nghỉ (*0-bubble back-to-back*, 4 chu kỳ/từ 4-bit).
+
+---
+
+## 2. Đặc tả chi tiết RTL dùng chung cho cả 2 tầng (`rtl/`)
+
+### 2.1. Khối 1: `p2s_4bit` (`rtl/p2s_4bit.v`)
+
+Bộ phát chuyển đổi dữ liệu song song 4-bit sang chuỗi nối tiếp 1-bit.
+
+#### Tham số (Parameters)
+| Tham số | Mặc định | Mô tả |
+| :--- | :--- | :--- |
+| `DATA_WIDTH` | `4` | Độ rộng từ dữ liệu song song (hỗ trợ ≥ 2, mặc định 4-bit). |
+| `LSB_FIRST` | `1` | `1`: dịch LSB `p_data_i[0]` trước; `0`: dịch MSB `p_data_i[DATA_WIDTH-1]` trước. |
+
+#### Giao diện cổng (`p2s_4bit`)
+| Tên tín hiệu | Độ rộng | Hướng | Kiểu mạch | Sau Reset | Mô tả chức năng & Timing |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `clk` | 1 bit | Input | — | — | Xung nhịp hệ thống (`posedge clk`). |
+| `rst_n` | 1 bit | Input | — | — | Reset tích cực mức thấp bất đồng bộ (`0`: xóa bộ đếm, thanh ghi dịch và ngõ ra về `0`). |
+| `load_i` | 1 bit | Input | — | — | Điều khiển nạp song song (*Parallel Load* / `valid`). Chốt `p_data_i` tại `posedge clk` khi `load_i && ready_o`. |
+| `p_data_i` | `[DATA_WIDTH-1:0]` | Input | — | — | Từ dữ liệu song song cần phát (ví dụ `4'b1101`). |
+| `ready_o` | 1 bit | Output | Tổ hợp từ FF (`~active_q \|\| (bit_cnt_q == LAST_BIT)`) | `1'b1` | Báo P2S sẵn sàng nhận lệnh `load_i` mới (khi đang rảnh hoặc đang xuất bit cuối cùng). Không phụ thuộc tổ hợp vào `load_i`. |
+| `serial_valid_o` | 1 bit | Output | Thanh ghi (`serial_valid_q`) | `1'b0` | Mức `1` trong suốt 4 chu kỳ xuất 4 bit hợp lệ của mỗi từ (giữ `1` liên tục `4*N` chu kỳ nếu nạp `N` từ back-to-back). |
+| `serial_o` | 1 bit | Output | Thanh ghi (từ `shift_reg_q`) | `1'b0` | Ngõ ra dữ liệu nối tiếp (`shift_reg_q[0]` nếu `LSB_FIRST=1`; `shift_reg_q[DATA_WIDTH-1]` nếu `LSB_FIRST=0`). Về `0` khi rảnh. |
+| `done_o` | 1 bit | Output | Tổ hợp từ FF (`active_q && (bit_cnt_q == LAST_BIT)`) | `1'b0` | Xung `1` đúng 1 chu kỳ tại bit thứ 4 của khung, trùng lúc `ready_o` bật lại lên `1`. |
+
+#### Nguyên lý hoạt động nội bộ (`p2s_4bit`)
+* Sử dụng duy nhất thanh ghi dịch `shift_reg_q[DATA_WIDTH-1:0]` (4 DFF, không dư FF hằng `0`), xuất trực tiếp bit đầu ra `serial_o`.
+* Đặt `do_load = load_i && ready_o` và `LAST_BIT = DATA_WIDTH - 1`:
+  * Khi `do_load == 1` tại `posedge clk`: nạp `shift_reg_q <= p_data_i`, `active_q <= 1'b1`, `serial_valid_q <= 1'b1`, `bit_cnt_q <= 0`.
+  * Ở 3 cạnh lên kế tiếp (`active_q && bit_cnt_q < LAST_BIT`): dịch `shift_reg_q` (`{1'b0, shift_reg_q[DATA_WIDTH-1:1]}` nếu `LSB_FIRST=1`; `{shift_reg_q[DATA_WIDTH-2:0], 1'b0}` nếu `LSB_FIRST=0`) và tăng `bit_cnt_q <= bit_cnt_q + 1'b1`.
+  * Tại cạnh lên thứ 4 (`active_q && bit_cnt_q == LAST_BIT`) nếu `load_i == 0`: trở về rảnh (`active_q <= 1'b0`, `serial_valid_q <= 1'b0`, `bit_cnt_q <= 0`, `shift_reg_q <= {DATA_WIDTH{1'b0}}`).
+
+---
+
+### 2.2. Khối 2: `s2p_4bit` (`rtl/s2p_4bit.v`)
+
+Bộ thu chuỗi nối tiếp 1-bit thành từ dữ liệu song song 4-bit kèm cờ `data_ready_o`.
+
+#### Tham số (Parameters)
+| Tham số | Mặc định | Mô tả |
+| :--- | :--- | :--- |
+| `DATA_WIDTH` | `4` | Độ rộng từ song song đầu ra (hỗ trợ ≥ 2, mặc định 4-bit). |
+| `LSB_FIRST` | `1` | `1`: bit đến đầu tiên đặt vào LSB `[0]`; `0`: bit đến đầu tiên đặt vào MSB `[DATA_WIDTH-1]`. |
+
+#### Giao diện cổng (`s2p_4bit`)
+| Tên tín hiệu | Độ rộng | Hướng | Kiểu mạch | Sau Reset | Mô tả chức năng & Timing |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `clk` | 1 bit | Input | — | — | Xung nhịp hệ thống (`posedge clk`). |
+| `rst_n` | 1 bit | Input | — | — | Reset tích cực mức thấp bất đồng bộ. |
+| `serial_valid_i` | 1 bit | Input | — | — | Cho phép dịch bit trên `serial_i`. Khi `serial_valid_i == 0`, S2P giữ nguyên bộ đếm và các bit đã thu trước đó. |
+| `serial_i` | 1 bit | Input | — | — | Ngõ vào dữ liệu nối tiếp 1-bit, lấy mẫu tại `posedge clk` khi `serial_valid_i == 1`. |
+| `data_ready_o` | 1 bit | Output | Thanh ghi (`data_ready_q`) | `1'b0` | Cờ **Data Ready** bật mức `1` đúng 1 chu kỳ ngay sau cạnh lên thu được bit thứ 4 hợp lệ. |
+| `p_data_o` | `[DATA_WIDTH-1:0]` | Output | Thanh ghi (`p_data_q`) | `{DATA_WIDTH{1'b0}}` | Từ dữ liệu song song 4-bit đã khôi phục, cập nhật cùng lúc `data_ready_o` lên `1` và giữ ổn định tới hết khung 4-bit kế tiếp. |
+
+#### Nguyên lý gom bit nội bộ (`s2p_4bit`)
+* Thanh ghi dịch tạm `shift_reg_q[DATA_WIDTH-2:0]` rộng `DATA_WIDTH - 1` bit (3 DFF cho 4-bit, không dư FF thừa).
+* Tổ hợp từ hoàn chỉnh `next_word` (`[DATA_WIDTH-1:0]`):
+  * `LSB_FIRST == 1`: `next_word = {serial_i, shift_reg_q}` (bit đến đầu tiên trôi dần về `[0]`, bit thứ 4 nằm ở `[3]`).
+  * `LSB_FIRST == 0`: `next_word = {shift_reg_q, serial_i}` (bit đến đầu tiên trôi dần về `[3]`, bit thứ 4 nằm ở `[0]`).
+* Tại mỗi `posedge clk`:
+  * Mặc định `data_ready_q <= 1'b0`.
+  * Khi `serial_valid_i == 1`:
+    * `shift_reg_q <= LSB_FIRST ? next_word[DATA_WIDTH-1:1] : next_word[DATA_WIDTH-2:0]`.
+    * Nếu `bit_cnt_q == LAST_BIT`: chốt `p_data_q <= next_word`, bật `data_ready_q <= 1'b1`, xóa `bit_cnt_q <= 0`.
+    * Ngược lại: `bit_cnt_q <= bit_cnt_q + 1'b1`.
+
+---
+
+### 2.3. Khối 3: `converter_top` (`rtl/converter_top.v`)
+
+Module đỉnh tích hợp `u_p2s` (`p2s_4bit`) và `u_s2p` (`s2p_4bit`) trên cùng xung nhịp `clk`.
+
+#### Giao diện cổng (`converter_top`)
+| Tên tín hiệu | Độ rộng | Hướng | Mô tả |
 | :--- | :--- | :--- | :--- |
-| `clk` | 1 bit | Input | Xung nhịp hệ thống (`posedge clk`). |
-| `rst_n` | 1 bit | Input | Reset bất đồng bộ mức thấp (`0` $\rightarrow$ `q_o <= 1'b0`). |
-| `sel_i` | 1 bit | Input | Chân chọn của MUX 2:1 (`0`: chọn `in0_i`; `1`: chọn `in1_i`). |
-| `in0_i` | 1 bit | Input | Ngõ vào dữ liệu kênh 0 của MUX. |
-| `in1_i` | 1 bit | Input | Ngõ vào dữ liệu kênh 1 của MUX. |
-| `q_o` | 1 bit | Output | Ngõ ra thanh ghi DFF (`q_o <= sel_i ? in1_i : in0_i` tại `posedge clk`). |
+| `clk`, `rst_n` | 1 bit | Input | Xung nhịp và reset bất đồng bộ mức thấp dùng chung cho P2S & S2P. |
+| `loopback_en_i` | 1 bit | Input | `1`: nối trực tiếp `tx_serial_o` → `u_s2p.serial_i` và `tx_serial_valid_o` → `u_s2p.serial_valid_i` (chế độ chuẩn của đề tài); `0`: tách độc lập kênh P2S và S2P. Chỉ đổi khi cả hai khối đang rảnh hoặc lúc reset. |
+| `tx_load_i` | 1 bit | Input | Ngõ điều khiển nạp từ song song vào `u_p2s`. |
+| `tx_p_data_i` | `[DATA_WIDTH-1:0]` | Input | Từ song song 4-bit nạp vào `u_p2s` (mẫu chuẩn: `4'b1101`). |
+| `tx_ready_o` | 1 bit | Output | Báo `u_p2s` sẵn sàng nạp từ mới. |
+| `tx_serial_valid_o` | 1 bit | Output | Khung hợp lệ của dòng bit nối tiếp phát ra từ `u_p2s`. |
+| `tx_serial_o` | 1 bit | Output | Dòng bit nối tiếp phát ra từ `u_p2s` (luôn đưa ra port để quan sát trên GTKWave). |
+| `tx_done_o` | 1 bit | Output | Xung báo `u_p2s` đang xuất bit thứ 4 cuối khung. |
+| `rx_serial_valid_i` | 1 bit | Input | Hiệu lực bit nối tiếp ngoài cho `u_s2p` (khi `loopback_en_i == 0`). |
+| `rx_serial_i` | 1 bit | Input | Dữ liệu nối tiếp ngoài cho `u_s2p` (khi `loopback_en_i == 0`). |
+| `rx_data_ready_o` | 1 bit | Output | Cờ **Data Ready** từ `u_s2p` báo từ 4-bit đã khôi phục xong. |
+| `rx_p_data_o` | `[DATA_WIDTH-1:0]` | Output | Từ dữ liệu 4-bit khôi phục tại `u_s2p` (khớp `4'b1101`). |
 
-### 2.2. Lõi PISO 4-bit: `piso_core_4bit` (`rtl/piso_core_4bit.v`)
-Ghép 4 khối `bitslice_1bit` (`slice[3:0]`) theo cấu trúc dịch phải LSB-first:
-* **Inputs:** `clk`, `rst_n`, `load_i`, `p_data_i[3:0]`.
-* **Output:** `s_data_o`.
-* **Kết nối nội bộ:**
-  * Với mọi `i = 0..3`: `sel_i = load_i`, `in1_i = p_data_i[i]`.
-  * Kênh dịch (`in0_i` khi `load_i == 0`): `slice[3].in0_i = 1'b0` (nối `VGND`), `slice[2].in0_i = q[3]`, `slice[1].in0_i = q[2]`, `slice[0].in0_i = q[1]`.
-  * Ngõ ra nối tiếp: `s_data_o = q[0]`. Ngay sau cạnh lên nạp (`load_i = 1`), `s_data_o` xuất `p_data_i[0]`; ở 3 cạnh lên kế tiếp (`load_i = 0`), lần lượt xuất `p_data_i[1]`, `p_data_i[2]`, `p_data_i[3]`; sau đó tự động dịch bit `0` ra ngoài khi rảnh mà không cần thêm cổng điều khiển phụ.
-
-### 2.3. Lõi SIPO 4-bit: `sipo_core_4bit` (`rtl/sipo_core_4bit.v`)
-Ghép 4 khối `bitslice_1bit` (`slice[3:0]`) thu nối tiếp LSB-first có giữ trạng thái:
-* **Inputs:** `clk`, `rst_n`, `shift_en_i`, `s_data_i`.
-* **Output:** `p_data_o[3:0]`.
-* **Kết nối nội bộ:**
-  * Với mọi `i = 0..3`: `sel_i = shift_en_i`, `in0_i = q[i]` (tự hồi tiếp giữ nguyên dữ liệu khi `shift_en_i == 0`, tránh dùng clock-gating gây xung nhọn trên mạch custom).
-  * Kênh dịch (`in1_i` khi `shift_en_i == 1`): `slice[3].in1_i = s_data_i`, `slice[2].in1_i = q[3]`, `slice[1].in1_i = q[2]`, `slice[0].in1_i = q[1]`.
-  * Ngõ ra song song: `p_data_o[3:0] = q[3:0]`. Sau 4 chu kỳ `shift_en_i == 1`, bit đến đầu tiên nằm tại `p_data_o[0]` và bit thứ 4 nằm tại `p_data_o[3]`.
-
-### 2.4. Lõi nối vòng đối chiếu PPA: `loopback_core_4bit` (`rtl/loopback_core_4bit.v`)
-* **Inputs:** `clk`, `rst_n`, `load_i`, `shift_en_i`, `p_data_i[3:0]`.
-* **Outputs:** `s_data_o`, `p_data_o[3:0]`.
-* **Kết nối:** Ghép `u_piso_core` (`piso_core_4bit`) nối trực tiếp `s_data_o` vào `s_data_i` của `u_sipo_core` (`sipo_core_4bit`). Tổng cấu trúc gồm đúng **8 `bitslice_1bit` (8 MUX 2:1 + 8 DFFR)**.
-
----
-
-## 3. Đặc tả Lớp 2: Hệ thống Bắt tay Hoàn chỉnh (RTL & Semi-Custom)
-
-Các module Lớp 2 viết bằng **Verilog-2001 nghiêm ngặt** (dùng `function integer clog2` nội bộ thay cho `$clog2`).
-
-### 3.1. Khối `piso_4bit` (`rtl/piso_4bit.v`)
-* **Tham số:** `DATA_WIDTH = 4` ($\ge 2$), `LSB_FIRST = 1` (`1`: xuất `p_data_i[0]` trước; `0`: xuất `p_data_i[DATA_WIDTH-1]` trước).
-* **Inputs:** `clk`, `rst_n`, `p_valid_i`, `p_data_i[DATA_WIDTH-1:0]`.
-* **Outputs:**
-  * `p_ready_o` (tổ hợp từ FF: `~active_q || (bit_cnt_q == LAST_BIT)`, sau reset bằng `1'b1`, không phụ thuộc tổ hợp vào `p_valid_i`).
-  * `s_valid_o` (thanh ghi, sau reset bằng `1'b0`, giữ `1` suốt 4 chu kỳ xuất khung 4-bit hoặc `4*N` chu kỳ khi nạp `N` từ back-to-back).
-  * `s_data_o` (nối từ bit đầu của `shift_reg_q`, về `0` khi rảnh).
-  * `done_o` (tổ hợp từ FF: `active_q && (bit_cnt_q == LAST_BIT)`, xung mức `1` đúng 1 chu kỳ tại bit cuối cùng của khung).
-* **Nguyên lý:** Dùng duy nhất thanh ghi `shift_reg_q[DATA_WIDTH-1:0]` (không tạo FF hằng số thừa). Khi `p_valid_i && p_ready_o` (kể cả tại chu kỳ `LAST_BIT` của từ trước): nạp `shift_reg_q <= p_data_i`, `bit_cnt_q <= 0`, `active_q <= 1'b1`, `s_valid_q <= 1'b1`. Ở 3 chu kỳ tiếp theo: dịch phải (`{1'b0, shift_reg_q[DATA_WIDTH-1:1]}`) nếu `LSB_FIRST==1` hoặc dịch trái (`{shift_reg_q[DATA_WIDTH-2:0], 1'b0}`) nếu `LSB_FIRST==0`, tăng `bit_cnt_q`. Tại `LAST_BIT` nếu `!p_valid_i`: xóa `active_q`, `s_valid_q`, `bit_cnt_q` và `shift_reg_q` về `0`.
-
-### 3.2. Khối `sipo_4bit` (`rtl/sipo_4bit.v`)
-* **Tham số:** `DATA_WIDTH = 4` ($\ge 2$), `LSB_FIRST = 1`.
-* **Inputs:** `clk`, `rst_n`, `s_valid_i`, `s_data_i`.
-* **Outputs:**
-  * `p_valid_o` (thanh ghi, xung mức `1` đúng 1 chu kỳ ngay sau cạnh lên thu được bit thứ 4 hợp lệ).
-  * `p_data_o[DATA_WIDTH-1:0]` (thanh ghi chốt từ hoàn chỉnh và **giữ ổn định** cho tới khi hoàn tất khung 4-bit kế tiếp hoặc reset).
-* **Nguyên lý:** Dùng thanh ghi tạm `shift_reg_q[DATA_WIDTH-2:0]` (`DATA_WIDTH - 1` bit, tránh dư FF). Tổ hợp `next_word = LSB_FIRST ? {s_data_i, shift_reg_q} : {shift_reg_q, s_data_i}`. Khi `s_valid_i == 1`: cập nhật `shift_reg_q`, nếu `bit_cnt_q == LAST_BIT` thì chốt `p_data_q <= next_word`, bật `p_valid_q <= 1'b1` và xóa `bit_cnt_q <= 0`; ngược lại tăng `bit_cnt_q`. Khi `s_valid_i == 0`: giữ nguyên `shift_reg_q`, `bit_cnt_q`, `p_data_q`, còn `p_valid_q` luôn tự về `0`.
-
-### 3.3. Khối đỉnh `converter_top` (`rtl/converter_top.v`)
-* **Tham số:** `DATA_WIDTH = 4`, `LSB_FIRST = 1` (truyền xuống `u_piso` và `u_sipo`).
-* **Inputs:** `clk`, `rst_n`, `loopback_en_i`, `tx_p_valid_i`, `tx_p_data_i[DATA_WIDTH-1:0]`, `rx_s_valid_i`, `rx_s_data_i`.
-* **Outputs:** `tx_p_ready_o`, `tx_s_valid_o`, `tx_s_data_o`, `tx_done_o`, `rx_p_valid_o`, `rx_p_data_o[DATA_WIDTH-1:0]`.
-* **Chế độ nối vòng:** Mux ngõ vào `u_sipo` nhận `(loopback_en_i ? tx_s_valid_o : rx_s_valid_i)` và `(loopback_en_i ? tx_s_data_o : rx_s_data_i)`. `loopback_en_i` chỉ thay đổi khi cả 2 khối đang rảnh hoặc trong lúc reset.
-
-#### Giản đồ thời gian chuẩn (`converter_top`, Loopback, `LSB_FIRST = 1`, nạp `4'b1011`)
+#### Giản đồ thời gian chuẩn & Phân tích căn chỉnh bit (`loopback_en_i = 1`, `LSB_FIRST = 1`, nạp `4'b1101`)
 ```text
-Cycle      : |  1  |  2  |  3  |  4  |  5  |  6  |
-Posedge #  : 0     1     2     3     4     5     6
-clk        : /‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\
-tx_p_valid : __/‾‾‾\_________________________________  (Bắt tay nạp 4'b1011 tại cạnh lên 1)
-tx_p_ready : ‾‾‾‾‾‾\_________________/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾  (Thấp suốt Cycle 2..4; bật lại ở Cycle 5)
-tx_s_valid : ______/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\_________  (Hợp lệ 4 chu kỳ Cycle 2..5, lấy mẫu tại cạnh 2..5)
-tx_s_data  : ______<  1  |  1  |  0  |  1  >_________  (b0=1, b1=1, b2=0, b3=1; về 0 khi rảnh)
-tx_done_o  : ________________________/‾‾‾‾‾\_________  (Xung done ở Cycle 5, trùng lúc tx_p_ready bật lại)
-rx_p_valid : ______________________________/‾‾‾‾‾\___  (Xung valid 1 chu kỳ ở Cycle 6 ngay sau cạnh 5)
-rx_p_data  : <            0000            ><  1011  =  (Cập nhật 4'b1011 sau cạnh 5 và giữ ổn định)
+Cycle            : |  1  |  2  |  3  |  4  |  5  |  6  |
+Posedge #        : 0     1     2     3     4     5     6
+clk              : /‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\__/‾‾\
+tx_load_i        : __/‾‾‾\_________________________________  (Nạp 4'b1101 tại cạnh lên 1)
+tx_ready_o       : ‾‾‾‾‾‾\_________________/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾  (Thấp suốt Cycle 2..4; bật lại ở Cycle 5)
+tx_serial_valid_o: ______/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\_________  (Định khung 4 bit hợp lệ Cycle 2..5)
+tx_serial_o      : ______<  1  |  0  |  1  |  1  >_________  (4'b1101 -> b0=1, b1=0, b2=1, b3=1)
+tx_done_o        : ________________________/‾‾‾‾‾\_________  (Xung done ở Cycle 5, trùng lúc tx_ready_o=1)
+rx_data_ready_o  : ______________________________/‾‾‾‾‾\___  (Data Ready bật 1 chu kỳ ở Cycle 6 sau cạnh 5)
+rx_p_data_o      : <            0000            ><  1101  =  (Khôi phục đúng 4'b1101 và giữ ổn định)
 ```
+* **Giải thích Bit Alignment cho báo cáo GTKWave:**
+  * Cạnh lên `1` chốt `4'b1101` vào `u_p2s`; ngay trong Cycle 2, `b0 = 1` xuất hiện trên `tx_serial_o` cùng `tx_serial_valid_o = 1`.
+  * `u_s2p` lấy mẫu 4 bit lần lượt tại các cạnh lên **`2, 3, 4, 5`** (`b0=1`, `b1=0`, `b2=1`, `b3=1`).
+  * Tại cạnh lên `5` (khi thu bit cuối `b3 = 1`), `u_s2p` chốt đồng thời `rx_p_data_o <= 4'b1101` và `rx_data_ready_o <= 1'b1`, do đó từ song song hoàn chỉnh xuất hiện ổn định ở Cycle 6 (trễ tổng cộng đúng **5 chu kỳ clock** tính từ cạnh nạp song song).
 
 ---
 
-## 4. Đặc tả Kiểm chứng Số (`Verilator` + `Icarus Verilog` + `GTKWave`)
+## 3. Đặc tả Tầng 1 — Core Verification: Icarus Verilog & GTKWave (`tb/verilog/`, `sim/icarus/`)
 
-Do loại bỏ Vivado/UVM để tối ưu tài nguyên máy ảo Linux, toàn bộ kiểm chứng RTL sử dụng công cụ mã nguồn mở gọn nhẹ trong `IIC-OSIC-TOOLS`:
+Thiết kế hoàn toàn bằng **Verilog-2001 thuần** (`reg`/`wire`, không dùng SystemVerilog `interface`/`logic`/`clocking`), đảm bảo chạy 100% trên mọi phiên bản **Icarus Verilog (`iverilog -g2001`)**.
 
-1. **Kiểm tra tĩnh (`Verilator` Lint):**
-   * Chạy `verilator --lint-only -Wall` trên toàn bộ `rtl/*.v` cho cả cấu hình `LSB_FIRST=1` và `LSB_FIRST=0`. Yêu cầu `0` lỗi, `0` cảnh báo.
-2. **Bộ giám sát giao thức di động (`tb/common/converter_checker.sv`):**
-   * Viết bằng SystemVerilog tương thích 100% với `iverilog -g2012` (dùng logic theo dõi trạng thái mỗi `posedge clk` thay cho cú pháp sequence `|=> [*3]` vốn không hỗ trợ trên Icarus), tự động báo `$fatal(1, ...)` nếu vi phạm bất kỳ điều kiện nào trong 6 quy tắc:
-     1. **TX Handshake Stability:** Khi `tx_p_valid_i && !tx_p_ready_o` và không reset, chu kỳ kế tiếp phải giữ nguyên `tx_p_valid_i == 1` và `tx_p_data_i` ổn định.
-     2. **Reset Values:** Khi `!rst_n`, bắt buộc `!tx_s_valid_o && !tx_done_o && !rx_p_valid_o && tx_p_ready_o`.
-     3. **PISO Frame & Done:** Sau mỗi bắt tay `tx_p_valid_i && tx_p_ready_o`, đúng 3 chu kỳ tiếp theo `tx_s_valid_o == 1 && tx_done_o == 0`, và chu kỳ thứ 4 `tx_s_valid_o == 1 && tx_done_o == 1 && tx_p_ready_o == 1`.
-     4. **PISO Done Implies Valid:** `tx_done_o == 1` bắt buộc kèm `tx_s_valid_o == 1`.
-     5. **SIPO Pulse & Data Hold:** `rx_p_valid_o` không bao giờ giữ mức `1` hai chu kỳ liên tiếp; khi `!rx_p_valid_o` (sau khi đã thoát reset) thì `rx_p_data_o` không đổi.
-     6. **Known Value Check:** Không có bit `X`/`Z` trên các tín hiệu điều khiển sau reset, cũng như trên `tx_s_data_o` (khi `tx_s_valid_o`) và `rx_p_data_o` (khi `rx_p_valid_o`).
-3. **Hai Testbench tự kiểm tra (`tb/sv/`):**
-   * `tb/sv/tb_core_sv.sv`: Kiểm chứng `bitslice_1bit`, `piso_core_4bit`, `sipo_core_4bit` và `loopback_core_4bit` (quét đủ 16 mẫu `4'h0..4'hF`, kiểm tra giữ dữ liệu khi `shift_en_i=0`, nạp liên tiếp back-to-back, reset bất đồng bộ; xuất `core_sv.vcd`).
-   * `tb/sv/tb_converter_sv.sv`: Khởi tạo đồng thời 2 instance của `converter_top` (`LSB_FIRST = 1` và `LSB_FIRST = 0`) gắn kèm `converter_checker`, chạy đủ **5 Test Suites**: (1) Exhaustive 16 giá trị `0..15` loopback, (2) Back-to-back 20 từ không chu kỳ nghỉ, (3) TX/RX độc lập (`loopback_en_i = 0`), (4) Chèn khoảng nghỉ ngẫu nhiên giữa các bit nối tiếp (`rx_s_valid_i = 0`), (5) Reset giữa khung đang dịch rồi phục hồi; xuất `converter_sv.vcd` và kết luận `PASS` / `$fatal`.
+### 3.1. Testbench chuẩn `tb/verilog/tb_converter_core.v`
+* Khởi tạo đồng thời 2 instance của `converter_top`:
+  * `u_dut_lsb` (`LSB_FIRST = 1` — chuẩn UART, instance chính để phân tích sóng).
+  * `u_dut_msb` (`LSB_FIRST = 0` — chuẩn SPI, đối chứng thứ tự bit ngược lại).
+* **5 kịch bản kiểm thử tự động (Self-checking):**
+  1. **Directed Reference Test (`4'b1101`):** Đúng yêu cầu đề bài — nạp `4'b1101`, in bảng theo dõi từng chu kỳ (`Cycle`, `load`, `serial_valid`, `serial_out`, `s2p_cnt`, `data_ready`, `rx_p_data`) ra console và kiểm tra cả `u_dut_lsb` lẫn `u_dut_msb` đều khôi phục đúng `4'b1101` tại đúng chu kỳ thứ 5 sau cạnh nạp.
+  2. **Exhaustive Loopback (`4'h0`..`4'hF`):** Quét toàn bộ 16 tổ hợp 4-bit có chu kỳ nghỉ xen kẽ.
+  3. **Back-to-Back Streaming (0-bubble):** Giữ `tx_load_i = 1` liên tục nạp nối tiếp 16 từ không khoảng trống, kiểm chứng `tx_ready_o` điều tiết đúng mỗi 4 chu kỳ/từ.
+  4. **Independent Full-Duplex & Bit-Gap (`loopback_en_i = 0`):** P2S phát một từ trong khi S2P thu chuỗi nối tiếp rời rạc có chèn `rx_serial_valid_i = 0` giữa các bit.
+  5. **Mid-Frame Async Reset Recovery:** Ngắt `rst_n = 0` khi đang dịch dở bit thứ 2, xác nhận `rx_data_ready_o` không phát xung giả, sau đó nạp lại `4'b1101` thành công.
+* **Xuất dạng sóng & Kết luận:**
+  * Ghi file `sim/icarus/converter_core.vcd` qua `$dumpfile` / `$dumpvars`.
+  * Tổng kết `PASS` / `FAIL`; trả mã lỗi khác `0` (`$finish(1)`) nếu có bất kỳ sai lệch nào.
 
----
-
-## 5. Đặc tả Luồng 2: Semi-Custom ASIC Flow (`asic/semi_custom/`)
-
-* **PDK & Standard Cell Library:** `sky130A`, thư viện `sky130_fd_sc_hd` ($V_{DD} = 1.8\text{ V}$, chiều cao track chuẩn $2.72\,\mu\text{m}$).
-* **Công cụ tổng hợp & PnR:** `LibreLane` / `OpenLane 2` (`Yosys` + `OpenROAD` + `OpenSTA` + `Magic` + `Netgen`) điều khiển bằng cấu hình JSON/YAML tái lập được.
-* **Hai đích vật lý độc lập:**
-  1. **`loopback_core_4bit` (`asic/semi_custom/loopback_core_4bit/`):** Chu kỳ clock ràng buộc `10.0 ns` (100 MHz) phục vụ đối chiếu trực tiếp với Full-Custom; xuất layout `.gds`/`.mag`, gate-level Verilog `.nl.v`, SPEF, báo cáo diện tích/timing/power từ `OpenSTA` và trích xuất netlist SPICE ký sinh RC từ `Magic`.
-  2. **`converter_top` (`asic/semi_custom/converter_top/`):** Chu kỳ clock ràng buộc `10.0 ns` (100 MHz), hoàn thiện toàn bộ quy trình RTL-to-GDSII cho hệ thống có bắt tay hoàn chỉnh.
-* **Tiêu chuẩn Signoff Semi-Custom:**
-  * `OpenSTA`: Setup WNS $\ge 0\text{ ns}$, Hold WNS $\ge 0\text{ ns}$ trên các góc chuẩn của `LibreLane`.
-  * `Magic` DRC: `0` lỗi; Antenna violation: `0` lỗi.
-  * `Netgen` LVS: `Circuits match uniquely` giữa layout trích xuất từ `Magic` và netlist cổng của `Yosys`/`OpenROAD`.
-  * `ngspice` Post-layout (`loopback_core_4bit`): Chạy mô phỏng transient với netlist `.pex.spice` (bao gồm tụ và điện trở ký sinh trích xuất từ `Magic` kèm thư viện `sky130.lib.spice` góc `tt`, $25^\circ\text{C}$, $1.8\text{ V}$, bật `option klu`), xác nhận truyền đúng các từ mẫu (`4'b1011`, `4'b0101`, `4'b1111`, `4'b0000`) và đo các chỉ số PPA thực tế.
+### 3.2. Script chạy & Cấu hình GTKWave (`sim/icarus/`)
+* `sim/icarus/run_icarus.ps1` (Windows PowerShell) và `sim/icarus/run_icarus.sh` (Linux/macOS/Git Bash):
+  * Chạy `iverilog -g2001 -Wall -o sim/icarus/converter_core.vvp rtl/p2s_4bit.v rtl/s2p_4bit.v rtl/converter_top.v tb/verilog/tb_converter_core.v`
+  * Chạy `vvp sim/icarus/converter_core.vvp` và tùy chọn mở `gtkwave sim/icarus/converter_core.vcd sim/icarus/signals.gtkw`.
+* `sim/icarus/signals.gtkw`: Chia sẵn 4 nhóm tín hiệu trực quan (`1_Clock_Reset`, `2_P2S_Parallel_Load`, `3_Serial_Link_Alignment`, `4_S2P_Data_Ready_Output`) phóng sẵn vào khung truyền `4'b1101`.
 
 ---
 
-## 6. Đặc tả Luồng 3: Full-Custom CMOS Flow (`asic/full_custom/`)
+## 4. Đặc tả Tầng 2 — Bonus Verification & FPGA Flow (`tb/common/`, `tb/uvm/`, `sim/vivado/`, `sim/modelsim/`)
 
-### 6.1. Quy ước thiết kế vật lý chung (Pitch & Abutment)
-* **Linh kiện MOSFET:** `sky130_fd_pr__pfet_01v8` ($L = 0.15\,\mu\text{m}$, $W_p = 1.00\,\mu\text{m}$) và `sky130_fd_pr__nfet_01v8` ($L = 0.15\,\mu\text{m}$, $W_n = 0.50\,\mu\text{m}$) cho các nhánh logic chuẩn (tỉ lệ $W_p / W_n = 2:1$ giúp cân bằng sườn lên/xuống).
-* **Cấu trúc hàng chuẩn để ghép sát (*Horizontal Abutment*):**
-  * Tất cả leaf cell có **cùng chiều cao cell** (khoảng cách tâm-tâm giữa thanh `VPWR` và `VGND`), cùng vị trí dải `nwell` phía trên và vùng `psub` phía dưới.
-  * Thanh nguồn `VPWR` ($1.8\text{ V}$) và đất `VGND` ($0\text{ V}$) chạy ngang liên tục trên lớp `met1` dọc mép trên/dưới cell, tích hợp sẵn tiếp xúc nền/giếng (`n+ tap` nối `VPWR` trong `nwell`, `p+ tap` nối `VGND` ở nền p) trong mỗi cell để không bao giờ vi phạm luật khoảng cách latch-up của `sky130A` khi ghép mảng.
-  * Đi dây nội bộ cell ưu tiên `poly`, `li1` và `met1`; đi dây liên kết ngang/dọc cấp macro ưu tiên `met1` và `met2`.
+Dùng lại nguyên vẹn `rtl/p2s_4bit.v`, `rtl/s2p_4bit.v`, `rtl/converter_top.v` để mở rộng kiểm chứng công nghiệp.
 
-### 6.2. Phân cấp Thư viện Cell & Macro Full-Custom
-| Cấp độ | Tên khối | Cấu trúc mạch CMOS tĩnh | Các chân giao tiếp |
-| :--- | :--- | :--- | :--- |
-| **Leaf 1** | `cmos_inv` | Inverter CMOS tĩnh chuẩn (1 PMOS + 1 NMOS = 2 MOSFET). | `A`, `Y`, `VPWR`, `VGND` |
-| **Leaf 2** | `cmos_mux2` | MUX 2:1 tĩnh dùng 2 nhánh tristate CMOS + `inv(S)` + `inv` đệm ngõ ra (hoặc đảo ngõ vào, tổng 10–12 MOSFET), đảm bảo mức logic đầy đủ $0\text{–}1.8\text{ V}$ không sụt áp $V_{th}$. | `D0`, `D1`, `S`, `Y`, `VPWR`, `VGND` |
-| **Leaf 3** | `cmos_dffr` | D-Flip-Flop Master-Slave tĩnh kích cạnh lên `CLK`, reset bất đồng bộ mức thấp `RST_N` (dùng cổng `NAND2` + nhánh hồi tiếp tristate tĩnh + bộ tạo pha xung nhịp `CLK`/`CLKB` nội bộ, 22–26 MOSFET). | `CLK`, `RST_N`, `D`, `Q`, `VPWR`, `VGND` |
-| **Mid** | `bitslice_1bit` | Ghép sát ngang `cmos_mux2` + `cmos_dffr` (`mux.Y` nối sang `dff.D`). | `clk`, `rst_n`, `sel_i`, `in0_i`, `in1_i`, `q_o`, `VPWR`, `VGND` |
-| **Macro 1** | `piso_core_4bit` | Ghép hàng ngang 4 khối `bitslice_1bit`, nối chuỗi dịch phải LSB-first (`slice[3].in0_i` nối `VGND`). | `clk`, `rst_n`, `load_i`, `p_data_i[3:0]`, `s_data_o`, `VPWR`, `VGND` |
-| **Macro 2** | `sipo_core_4bit` | Ghép hàng ngang 4 khối `bitslice_1bit`, nối chuỗi dịch phải + vòng hồi tiếp giữ `q[i]` khi `shift_en_i=0`. | `clk`, `rst_n`, `shift_en_i`, `s_data_i`, `p_data_o[3:0]`, `VPWR`, `VGND` |
-| **Macro 3** | `loopback_core_4bit` | Ghép `piso_core_4bit` và `sipo_core_4bit` (2 hàng hoặc 1 dải 8 `bitslice_1bit`), nối `s_data_o` sang `s_data_i`. | `clk`, `rst_n`, `load_i`, `shift_en_i`, `p_data_i[3:0]`, `s_data_o`, `p_data_o[3:0]`, `VPWR`, `VGND` |
+### 4.1. SystemVerilog Interface & SVA (`tb/common/converter_if.sv`)
+* **Port:** `converter_if (input logic clk)`; tín hiệu `logic rst_n` nằm nội bộ kèm task `apply_reset(int unsigned num_cycles = 2)` để tránh lỗi xung đột *continuous vs procedural assignment* khi tiêm reset từ UVM.
+* **Clocking Blocks chống Delta-Cycle Race:**
+  * `drv_cb @(posedge clk)`: `default input #1step output #1ns;` (Driver đọc `vif.drv_cb.*`, lái `vif.drv_cb.* <= ...`; xóa `valid/load` về `0` ngay khi `!vif.rst_n`).
+  * `mon_cb @(posedge clk)`: `default input #1step;` (Monitor lấy mẫu vùng Preponed đồng nhất giữa `xsim`, ModelSim và Questa).
+* **Assertions (bọc trong `` `ifdef ENABLE_SVA ``, dùng `assert property` để tương thích Vivado `xsim`):**
+  1. **TX Hold Stability (`disable iff (!rst_n)`):** `(tx_load_i && !tx_ready_o) |=> (tx_load_i && $stable(tx_p_data_i))`.
+  2. **Reset State:** `!rst_n |-> (!tx_serial_valid_o && !tx_done_o && !rx_data_ready_o && tx_ready_o)`.
+  3. **P2S 4-Bit Frame (`disable iff (!rst_n)`):** `(tx_load_i && tx_ready_o) |=> (tx_serial_valid_o && !tx_done_o)[*3] ##1 (tx_serial_valid_o && tx_done_o && tx_ready_o)`.
+  4. **Done Implies Valid (`disable iff (!rst_n)`):** `tx_done_o |-> tx_serial_valid_o`.
+  5. **S2P Data Ready Pulse & Data Hold (`disable iff (!rst_n)`):** `rx_data_ready_o |=> !rx_data_ready_o` và `($past(rst_n) && !rx_data_ready_o) |-> $stable(rx_p_data_o)`.
+  6. **No X/Z When Valid (`disable iff (!rst_n)`):** `(tx_serial_valid_o |-> !$isunknown(tx_serial_o))` và `(rx_data_ready_o |-> !$isunknown(rx_p_data_o))`.
 
-### 6.3. Quy trình Kiểm chứng Vật lý Full-Custom
-Mỗi một cell/macro từ `cmos_inv` đến `loopback_core_4bit` đều phải vượt qua đủ 4 cổng kiểm tra trước khi ghép lên cấp cao hơn:
-1. **Schematic (`Xschem`):** Sơ đồ nguyên lý sạch chân kết nối, xuất netlist `.spice` chuẩn cho LVS và mô phỏng Pre-layout.
-2. **Layout & DRC (`Magic`):** Báo cáo `drc count` = **`0` lỗi** trên techfile `sky130A.tech`; xuất `.gds`, `.lvs.spice` (`ext2spice lvs`) và `.pex.spice` (`ext2spice cthresh 0 rthresh 0`).
-3. **LVS (`Netgen`):** Chạy `netgen -batch lvs` với `sky130A_setup.tcl` đối chiếu giữa netlist `Xschem` và netlist trích xuất từ `Magic`, đạt kết quả **`Circuits match uniquely`**.
-4. **SPICE Simulation (`ngspice`):** Chạy cả Pre-layout và Post-layout (`.pex.spice`) kiểm chứng chức năng logic, sườn xung, thời gian thiết lập/trễ truyền và dòng tiêu thụ.
+### 4.2. Kiến trúc Môi trường UVM 1.2 (`tb/uvm/`)
+| Thành phần | Vai trò chính |
+| :--- | :--- |
+| `conv_env_cfg` | Nhận `lsb_first` (chỉ đọc từ elaboration parameter `LSB_FIRST` của `tb_top_uvm` qua `uvm_config_db`), cùng `loopback_en` và `s2p_active`. |
+| `p2s_seq_item` / `p2s_driver` / `p2s_monitor` / `p2s_agent` | Lái `tx_load_i`/`tx_p_data_i` (`idle_cycles [0:4]`), thu `ap_in` (từ nạp song song) và `ap_out` (4 bit gom từ `tx_serial_o`); tự giải phóng `item_done()` an toàn khi gặp `!vif.rst_n`. |
+| `s2p_seq_item` / `s2p_driver` / `s2p_monitor` / `s2p_agent` | Phát chuỗi bit kèm `bit_gap[0..3]` khi `loopback_en == 0`; monitor theo dõi `loopback_en_i ? tx_serial_* : rx_serial_*` (`ap_in` kèm `bit_gap`) và `rx_p_data_o` khi `rx_data_ready_o` (`ap_out`). |
+| `conv_scoreboard` | Đối chiếu 3 luồng: (1) P2S parallel in vs serial out; (2) S2P serial in vs parallel out; (3) End-to-end TX in vs RX out khi `loopback_en_i == 1`; tự dọn queue dở khi `rst_n == 0` và kiểm tra rỗng tại `check_phase`. |
+| `conv_coverage` | Nhận từ `p2s_monitor.ap_in`, `s2p_monitor.ap_in`, `s2p_monitor.ap_out` để đo đủ 16 giá trị `4'h0..4'hF` (đặc biệt bin riêng cho `4'b1101` và góc `0, F, 5, A`), back-to-back, `bit_gap > 0`, và `loopback_en_i = 0/1`. |
+| `conv_tests.svh` | Đặt `phase_done.set_drain_time(this, 100ns)` ở base test; gồm 5 test: `conv_sanity_test` (ưu tiên `4'b1101` + đủ `0..F`), `conv_back2back_test`, `conv_random_indep_test`, `conv_loopback_reset_test`, và `conv_full_cov_test` (chuyển chế độ khi rảnh, đạt 100% coverage trong 1 lần chạy). |
 
 ---
 
-## 7. Hạ tầng Thực thi VMware Linux, Đối chiếu PPA & Tổ chức Dự án
+## 5. Cấu trúc thư mục & Bảng luồng chạy công cụ
 
-### 7.1. Mô hình kết nối Windows $\leftrightarrow$ Linux VMware (`IIC-OSIC-TOOLS`)
-* **Trên Windows (`e:\Project\vlsi-1`):** Nơi lưu mã nguồn, quản lý Git và soạn thảo tài liệu. Thư mục này được chia sẻ vào máy ảo qua **VMware Shared Folder** (mặc định `/mnt/hgfs/vlsi-1`).
-* **Trên Linux VM (`~/vlsi_work/vlsi-1`):** Do `sky130A` chứa nhiều symlink POSIX và công cụ EDA tạo nhiều file tạm, mọi lệnh build/PnR/extract được gọi từ Windows qua **SSH** sẽ đồng bộ mã nguồn từ `/mnt/hgfs/vlsi-1` sang `~/vlsi_work/vlsi-1` (trên phân vùng `ext4` nội bộ của Linux), chạy bên trong container Docker **`hpretl/iic-osic-tools`**, rồi chép các file kết quả gọn nhẹ (`.gds`, `.mag`, `.sch`, `.spice`, `.rpt`, `.csv`, hình chụp layout/waveform) về lại repo.
-* Cấu hình kết nối được tập trung tại `sim/env.mk` (`VM_SSH_HOST`, `VM_SHARE_DIR`, `VM_WORK_DIR`, `DOCKER_IMAGE`) để dễ dàng thay đổi IP/user máy ảo mà không phải sửa từng script.
-
-### 7.2. Bộ chỉ tiêu đối chiếu PPA chuẩn hóa (`loopback_core_4bit`: Full-Custom vs. Semi-Custom)
-Cả 2 netlist hậu layout có ký sinh RC (`asic/full_custom/.../loopback_core_4bit.pex.spice` và `asic/semi_custom/.../loopback_core_4bit.pex.spice`) được đặt vào **cùng một testbench `ngspice` chuẩn hóa**:
-* **Điều kiện đo:** Góc công nghệ `tt`, nhiệt độ $25^\circ\text{C}$, $V_{DD} = 1.8\text{ V}$, sườn xung kích thích $t_r = t_f = 100\text{ ps}$, tụ tải gắn tại mọi ngõ ra $C_{\text{load}} = 10\text{ fF}$, kịch bản truyền nối tiếp chuỗi mẫu chuẩn (`4'hB` $\rightarrow$ `4'h5` $\rightarrow$ `4'hF` $\rightarrow$ `4'h0`).
-* **Các đại lượng trích xuất tự động ra bảng CSV/Markdown:**
-  1. **Area ($\mu\text{m}^2$) & Transistor Count:** Diện tích hộp bao (*bounding box* core layout trong `Magic`), mật độ transistor và số lượng MOSFET thực tế.
-  2. **Timing & Max Frequency:** Độ trễ truyền $t_{\text{clk}\to Q}$ (tại mức $50\%\,V_{DD} = 0.9\text{ V}$) của `s_data_o` & `p_data_o[3:0]`, thời gian tăng/giảm $t_r / t_f$ ($10\%\text{–}90\%$), và tần số hoạt động cực đại $f_{\max}$ (quét chu kỳ clock nhỏ nhất mà chuỗi nhận vẫn khớp 100%).
-  3. **Power & Energy:** Công suất động trung bình $P_{\text{dyn}}$ ($\mu\text{W}$) tại $100\text{ MHz}$, công suất rò tĩnh $P_{\text{leak}}$ ($\text{nW}$) khi giữ clock đứng yên, và tích công suất-trễ **PDP** ($\text{fJ}$).
-
-### 7.3. Cấu trúc thư mục dự án
 ```text
 vlsi-1/
-├── rtl/
-│   ├── bitslice_1bit.v
-│   ├── piso_core_4bit.v
-│   ├── sipo_core_4bit.v
-│   ├── loopback_core_4bit.v
-│   ├── piso_4bit.v
-│   ├── sipo_4bit.v
+├── rtl/                                # RTL Verilog-2001 dùng chung cho cả 2 tầng
+│   ├── p2s_4bit.v
+│   ├── s2p_4bit.v
 │   └── converter_top.v
 ├── tb/
-│   ├── common/
-│   │   └── converter_checker.sv
-│   └── sv/
-│       ├── tb_core_sv.sv
-│       └── tb_converter_sv.sv
-├── asic/
-│   ├── semi_custom/
-│   │   ├── loopback_core_4bit/
-│   │   │   └── config.json
-│   │   ├── converter_top/
-│   │   │   └── config.json
-│   │   └── scripts/
-│   │       ├── run_librelane.sh
-│   │       └── extract_and_lvs.sh
-│   └── full_custom/
-│       ├── xschem/          # .sch & .sym cho cmos_inv, cmos_mux2, cmos_dffr, bitslice_1bit, *_core_4bit
-│       ├── magic/           # .mag & script Tcl sinh/kiểm tra layout, DRC, GDS, RC extraction
-│       ├── lvs/             # Script chạy Netgen LVS & báo cáo đối chiếu từng cell/macro
-│       └── spice/           # Testbench ngspice Pre-layout & Post-layout từng cấp
-├── benchmark/
-│   ├── tb_ppa_compare.spice # Testbench ngspice chuẩn hóa đo đối đầu Full-Custom vs Semi-Custom
-│   ├── parse_ppa.py         # Script trích xuất số liệu PPA sang CSV & bảng Markdown
-│   └── results/             # Bảng tổng hợp PPA, log DRC/LVS, ảnh chụp layout & dạng sóng
+│   ├── verilog/                        # [Tầng 1 - Core] Verilog-2001 thuần cho Icarus Verilog
+│   │   └── tb_converter_core.v
+│   ├── common/                         # [Tầng 2 - Bonus] SV Interface & SVA
+│   │   └── converter_if.sv
+│   └── uvm/                            # [Tầng 2 - Bonus] UVM 1.2 Package & Testbench
+│       ├── conv_pkg.sv
+│       ├── conv_env_cfg.svh
+│       ├── p2s_seq_item.svh
+│       ├── p2s_driver.svh
+│       ├── p2s_monitor.svh
+│       ├── p2s_agent.svh
+│       ├── s2p_seq_item.svh
+│       ├── s2p_driver.svh
+│       ├── s2p_monitor.svh
+│       ├── s2p_agent.svh
+│       ├── conv_scoreboard.svh
+│       ├── conv_coverage.svh
+│       ├── conv_env.svh
+│       ├── conv_sequences.svh
+│       ├── conv_tests.svh
+│       └── tb_top_uvm.sv
+├── constraints/                        # [Tầng 2 - Bonus] Ràng buộc FPGA Artix-7 Basys3
+│   └── converter_top.xdc
 ├── sim/
-│   ├── env.mk               # Cấu hình SSH VM, đường dẫn /mnt/hgfs, ~/vlsi_work, Docker image
-│   ├── setup_vm.sh          # Script tự động cài Docker, kéo IIC-OSIC-TOOLS & kiểm tra sky130A trên VM
-│   └── Makefile             # Điểm vào điều phối lint, sim_rtl, semi_custom, full_custom, ppa_report
+│   ├── icarus/                         # [Tầng 1 - Core] Icarus Verilog + GTKWave
+│   │   ├── run_icarus.ps1
+│   │   ├── run_icarus.sh
+│   │   └── signals.gtkw
+│   ├── vivado/                         # [Tầng 2 - Bonus] Vivado xsim (Core + UVM) & Synth/Impl
+│   │   ├── run_sim_core.tcl
+│   │   ├── run_sim_uvm.tcl
+│   │   └── synth_impl.tcl
+│   └── modelsim/                       # [Tầng 2 - Bonus] ModelSim / Questa
+│       ├── run_core.do
+│       └── run_uvm.do
 └── docs/
-    ├── superpowers/
-    │   ├── specs/
-    │   │   └── 2026-12-03-4bit-piso-sipo-design.md
-    │   └── plans/           # 4 file Implementation Plan theo giai đoạn
+    ├── superpowers/specs/
+    │   └── 2026-12-03-4bit-piso-sipo-design.md
     └── README.md
 ```
 
-### 7.4. Lộ trình 4 Bản Kế hoạch Triển khai (Implementation Plans)
-1. **Plan 1 (`2026-12-03-plan-1-env-and-rtl.md`):** Thiết lập kết nối SSH + VMware Shared Folder + Docker `IIC-OSIC-TOOLS` trên máy ảo Linux; hiện thực toàn bộ `rtl/*.v` và kiểm chứng sạch bằng `Verilator` + `Icarus Verilog` + `GTKWave`.
-2. **Plan 2 (`2026-12-03-plan-2-semi-custom-sky130.md`):** Chạy luồng Semi-Custom RTL-to-GDSII (`LibreLane`/`OpenROAD` + `Magic` DRC/PEX + `Netgen` LVS + `OpenSTA` + `ngspice`) cho cả `loopback_core_4bit` và `converter_top`.
-3. **Plan 3 (`2026-12-03-plan-3-full-custom-sky130.md`):** Thiết kế Full-Custom từ mức MOSFET (`cmos_inv`, `cmos_mux2`, `cmos_dffr` $\rightarrow$ `bitslice_1bit` $\rightarrow$ `piso_core_4bit`, `sipo_core_4bit`, `loopback_core_4bit`) trên `Xschem` + `Magic`, đạt 100% DRC/LVS clean và chạy `ngspice` Pre/Post-layout.
-4. **Plan 4 (`2026-12-03-plan-4-ppa-benchmark-and-docs.md`):** Chạy đo đạc đối chiếu PPA chuẩn hóa trên `ngspice` giữa Full-Custom và Semi-Custom, xuất biểu đồ/dạng sóng/ảnh layout và hoàn thiện báo cáo kỹ thuật `docs/README.md`.
+| Tầng | Công cụ & Script | Input biên dịch | Output mong đợi |
+| :--- | :--- | :--- | :--- |
+| **Tầng 1 (Core)** | **Icarus Verilog + GTKWave:** `sim/icarus/run_icarus.ps1` / `.sh` | `rtl/*.v`, `tb/verilog/tb_converter_core.v` (`iverilog -g2001 -Wall`) | In bảng chu kỳ truyền `4'b1101`, `PASS` toàn bộ 5 suites cho cả `LSB_FIRST=1/0`, xuất `converter_core.vcd` mở sẵn với `signals.gtkw`. |
+| **Tầng 2 (Bonus)** | **ModelSim Free / Vivado Core:** `run_core.do`, `run_sim_core.tcl` | `rtl/*.v`, `tb/verilog/tb_converter_core.v` | Chạy lại chính testbench chuẩn đề bài trên ModelSim Student và Vivado `xsim` với `0` lỗi. |
+| **Tầng 2 (Bonus)** | **Vivado UVM 1.2 + SVA:** `sim/vivado/run_sim_uvm.tcl` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`-i tb/uvm -d ENABLE_SVA`) | Elaborate cả `LSB_FIRST=1` và `0`, chạy đủ 5 UVM tests; `UVM_ERROR = 0`, `UVM_FATAL = 0`, `conv_full_cov_test` đạt coverage 100%. |
+| **Tầng 2 (Bonus)** | **Questa / ModelSim SE UVM 1.2:** `sim/modelsim/run_uvm.do` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`+incdir+tb/uvm +define+ENABLE_SVA`) | Chạy đủ 5 UVM tests (gồm lượt `-gLSB_FIRST=0`), `UVM_ERROR = 0`, coverage 100%. |
+| **Tầng 2 (Bonus)** | **Vivado Synth & Impl:** `sim/vivado/synth_impl.tcl` | `rtl/*.v`, `constraints/converter_top.xdc` (100 MHz `clk` + 18 chân `LVCMOS33` Basys3 `xc7a35tcpg236-1`) | Xuất `utilization.rpt` (sạch warning `Synth 8-3332`), `timing_summary.rpt` (WNS ≥ 0, TNS = 0), `drc.rpt` sạch `UCIO-1`/`NSTD-1`. |
 
 ---
 
-## 8. Tiêu chí Nghiệm thu Tổng thể (Acceptance Criteria)
-1. **Digital RTL:** `0` cảnh báo `verilator --lint-only -Wall`; vượt qua 100% bài kiểm tra trên `tb_core_sv` và 5 test suites trên `tb_converter_sv` (cho cả `LSB_FIRST = 1` và `0`) với `0` lỗi giao thức.
-2. **Semi-Custom (`sky130_fd_sc_hd`):** Cả `loopback_core_4bit` và `converter_top` xuất ra GDSII hoàn chỉnh, đạt `Setup/Hold WNS >= 0` ở $100\text{ MHz}$, `Magic DRC = 0`, `Netgen LVS = Match`, và `loopback_core_4bit` chạy đúng dạng sóng trên `ngspice` hậu layout.
-3. **Full-Custom (`sky130_fd_pr`):** Toàn bộ 7 khối phân cấp (`cmos_inv`, `cmos_mux2`, `cmos_dffr`, `bitslice_1bit`, `piso_core_4bit`, `sipo_core_4bit`, `loopback_core_4bit`) đều đạt `Magic DRC = 0`, `Netgen LVS = Circuits match uniquely`, xuất GDSII hợp lệ và mô phỏng đúng trên `ngspice` cả trước lẫn sau khi trích xuất RC ký sinh.
-4. **Đối chiếu PPA:** Có bảng số liệu định lượng đầy đủ và nhất quán về Diện tích ($\mu\text{m}^2$), Số lượng transistor, Độ trễ $t_{\text{clk}\to Q}$, $f_{\max}$, Công suất động $P_{\text{dyn}}$, Công suất rò $P_{\text{leak}}$ và PDP giữa Full-Custom và Semi-Custom dưới cùng một điều kiện biên vật lý.
+## 6. Tiêu chí nghiệm thu (Acceptance Criteria)
+1. **Đúng trọng tâm đề bài (Tầng 1 Core):** Biên dịch sạch bằng `iverilog -g2001 -Wall`, có tín hiệu `load_i` ở P2S, `data_ready_o` ở S2P, chứng minh truyền nhận trực tiếp từ mẫu **`4'b1101`** (và đủ 16 giá trị `4'h0..4'hF`), kèm file `.vcd`/`.gtkw` và hướng dẫn phân tích bit alignment & clock synchronization theo *Weste & Harris*.
+2. **Chất lượng RTL dùng chung:** Không latch ẩn, không combinational loop, không dư FF hằng số, hoạt động chuẩn với cả `LSB_FIRST = 1` và `LSB_FIRST = 0`.
+3. **Điểm cộng nâng cao (Tầng 2 Bonus):** Đầy đủ SVA (6 nhóm luật), UVM 1.2 (5 testcases đạt 100% functional coverage trong `conv_full_cov_test`, không treo giao dịch cuối test) và script tổng hợp FPGA Artix-7.
+4. **Rà soát cú pháp tĩnh:** Do máy hiện chưa cài sẵn `iverilog`/`gtkwave`/`vivado`/`vsim`, toàn bộ mã nguồn và script phải tuân thủ nghiêm ngặt chuẩn IEEE 1364-2001 (Tầng 1) và IEEE 1800-2017 / UVM 1.2 (Tầng 2) kèm hướng dẫn cài nhanh `iverilog` + `gtkwave` trên Windows trong `docs/README.md`.
