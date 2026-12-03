@@ -46,3 +46,20 @@
   - None.
 - **Immediate Next Action**:
   - Triển khai **Phase 3**: viết `tb/verilog/tb_converter_core.v`, `sim/icarus/run_icarus.ps1`, `sim/icarus/run_icarus.sh`, `sim/icarus/signals.gtkw`, chạy `iverilog -g2001 -Wall` + `vvp` trên VM và kéo `sim/icarus/converter_core.vcd` về máy.
+
+---
+
+## Session Log: 2026-12-04 03:20 – 03:27 (+07:00) — Phase 3 Complete
+- **Actions Completed**:
+  - Xây dựng `tb/verilog/tb_converter_core.v` thuần IEEE 1364-2001 với monitor bất biến liên tục + đủ 5 Test Suites và 5 tình huống biên (*Review Focus* #1..#5) chạy song song trên `u_dut_lsb` (`LSB_FIRST=1`) và `u_dut_msb` (`LSB_FIRST=0`).
+  - Tạo `sim/icarus/run_icarus.ps1`, `sim/icarus/run_icarus.sh` và `sim/icarus/signals.gtkw` (chia sẵn 4 nhóm tín hiệu phân tích *bit alignment*).
+  - Chạy thực tế `bash sim/icarus/run_icarus.sh` trên VM Linux (`hrexz@192.168.1.6`, `Icarus Verilog 14.0`) và kéo file sóng thật `sim/icarus/converter_core.vcd` (`167 KB`) về Windows.
+- **Verification & Test Outcomes**:
+  - `iverilog -g2001 -Wall` -> **0 warnings, 0 errors**.
+  - `vvp sim/icarus/converter_core.vvp` -> **`TOTAL CHECKS = 1840 | PASS = 1840 | FAIL = 0 | RESULT: PASS`**.
+  - Parse kiểm tra `run_icarus.ps1` bằng PowerShell AST Parser -> **`PS1_SYNTAX_OK`**.
+  - Kiểm tra tự động `signals.gtkw` đối chiếu `$scope`/`$var` trong `converter_core.vcd` -> **`19/19` tín hiệu khớp 100%**, `0` từ khóa SystemVerilog lọt vào các file `.v` Tầng 1.
+- **Blockers / Issues Encountered**:
+  - None.
+- **Immediate Next Action**:
+  - Dừng tại mốc hoàn thành **Phase 3** theo yêu cầu của người dùng. Khi tiếp tục dự án, bắt đầu từ **Phase 4: Kiểm chứng Tầng 2 — Bonus SVA & UVM 1.2 (`tb/common/converter_if.sv`, `tb/uvm/*`)**.

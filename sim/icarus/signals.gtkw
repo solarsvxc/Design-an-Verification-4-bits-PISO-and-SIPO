@@ -1,0 +1,58 @@
+[*]
+[*] GTKWave Save File for 4-bit P2S & S2P Converter (Tier 1 Core)
+[*] Focus: Suite 1 Directed Reference Frame 4'b1101 (0 ns .. 110 ns)
+[*]
+[timestart] 0
+[size] 1440 860
+[pos] -1 -1
+*-14.500000 35000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_converter_core.
+[treeopen] tb_converter_core.u_dut_lsb.
+[treeopen] tb_converter_core.u_dut_msb.
+[sst_width] 260
+[signals_width] 250
+[sst_expanded] 1
+[sst_vpaned_height] 260
+@200
+-1_Clock_Reset
+@28
+tb_converter_core.clk
+tb_converter_core.rst_n
+tb_converter_core.loopback_en_i
+@200
+-2_P2S_Parallel_Load
+@28
+tb_converter_core.tx_load_i
+@22
+tb_converter_core.tx_p_data_i[3:0]
+@28
+tb_converter_core.lsb_tx_ready_o
+tb_converter_core.u_dut_lsb.u_p2s.do_load
+@22
+tb_converter_core.u_dut_lsb.u_p2s.shift_reg_q[3:0]
+@200
+-3_Serial_Link_Alignment
+@28
+tb_converter_core.lsb_tx_serial_valid_o
+tb_converter_core.lsb_tx_serial_o
+tb_converter_core.lsb_tx_done_o
+@22
+tb_converter_core.u_dut_lsb.u_s2p.bit_cnt_q[1:0]
+@28
+tb_converter_core.msb_tx_serial_valid_o
+tb_converter_core.msb_tx_serial_o
+tb_converter_core.msb_tx_done_o
+@22
+tb_converter_core.u_dut_msb.u_s2p.bit_cnt_q[1:0]
+@200
+-4_S2P_Data_Ready_Output
+@28
+tb_converter_core.lsb_rx_data_ready_o
+@22
+tb_converter_core.lsb_rx_p_data_o[3:0]
+@28
+tb_converter_core.msb_rx_data_ready_o
+@22
+tb_converter_core.msb_rx_p_data_o[3:0]
+[pattern_trace] 1
+[pattern_trace] 0

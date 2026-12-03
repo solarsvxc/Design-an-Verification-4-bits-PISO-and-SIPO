@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Phase 3 (Kiểm chứng Tầng 1 — Core Icarus Verilog & GTKWave)
-- **Overall Status**: In Progress (Phase 2 hoàn tất; đang triển khai Phase 3 trên nhánh `feat/p2s-s2p-core`)
+- **Current Phase**: Phase 4 (Đã hoàn thành trọn vẹn Phase 1 → Phase 3; tạm dừng theo yêu cầu người dùng)
+- **Overall Status**: Phase 1–3 Completed & Verified (`1840/1840 PASS` trên `iverilog -g2001 -Wall`)
 
 ---
 
@@ -53,7 +53,7 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 ---
 
 ### Phase 3: Kiểm chứng Tầng 1 — Core Icarus Verilog & GTKWave (`tb/verilog/`, `sim/icarus/`)
-- [ ] **Task 3.1 — Viết Testbench tự kiểm `tb/verilog/tb_converter_core.v`:**
+- [x] **Task 3.1 — Viết Testbench tự kiểm `tb/verilog/tb_converter_core.v`:**
   - Thuần IEEE 1364-2001, khởi tạo đồng thời `u_dut_lsb` (`LSB_FIRST=1`) và `u_dut_msb` (`LSB_FIRST=0`), chu kỳ clock `10 ns`.
   - Cài đặt đủ 5 Test Suites + khóa đủ 5 ca biên ở mục *Review Focus*:
     1. **Suite 1 — Directed `4'b1101`:** Nạp `4'b1101`, in bảng chu kỳ (`Cycle`, `tx_load_i`, `tx_ready_o`, `tx_serial_valid_o`, `tx_serial_o`, `tx_done_o`, `rx_data_ready_o`, `rx_p_data_o`), xác nhận `rx_data_ready_o` bật đúng 1 chu kỳ ở chu kỳ thứ 5 sau cạnh nạp và giữ ổn định `rx_p_data_o == 4'b1101`.
@@ -62,10 +62,10 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
     4. **Suite 4 — Independent Full-Duplex & Bit-Gap (`loopback_en_i = 0`):** Chờ rảnh rồi gạt `loopback_en_i = 0`; phát đồng thời P2S và chuỗi S2P có `rx_serial_valid_i = 0` kéo dài 1–3 chu kỳ giữa các bit và sau bit thứ 4.
     5. **Suite 5 — Mid-Frame Reset Recovery:** Kéo `rst_n = 0` ngay sau bit thứ 3 của một khung dở, kiểm tra không có xung giả `rx_data_ready_o`, giải phóng reset và truyền lại `4'b1101` chuẩn xác.
   - Xuất `sim/icarus/converter_core.vcd` và báo tổng kết `TOTAL CHECKS / PASS / FAIL` (`$finish(1)` nếu `fail_count > 0`).
-- [ ] **Task 3.2 — Tạo Script Icarus Verilog & Cấu hình sóng GTKWave (`sim/icarus/`):**
+- [x] **Task 3.2 — Tạo Script Icarus Verilog & Cấu hình sóng GTKWave (`sim/icarus/`):**
   - Tạo `sim/icarus/run_icarus.ps1` (PowerShell) và `sim/icarus/run_icarus.sh` (Bash) biên dịch với `iverilog -g2001 -Wall`, chạy `vvp`, hỗ trợ cờ `-Wave` / `--wave` mở GTKWave.
   - Tạo `sim/icarus/signals.gtkw` chia sẵn 4 nhóm tín hiệu của `u_dut_lsb` và `u_dut_msb` phục vụ chụp hình báo cáo phân tích *bit alignment*.
-- **Status**: in_progress
+- **Status**: completed
 
 ---
 
