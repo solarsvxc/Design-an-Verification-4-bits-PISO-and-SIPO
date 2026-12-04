@@ -63,3 +63,17 @@
   - None.
 - **Immediate Next Action**:
   - Dừng tại mốc hoàn thành **Phase 3** theo yêu cầu của người dùng. Khi tiếp tục dự án, bắt đầu từ **Phase 4: Kiểm chứng Tầng 2 — Bonus SVA & UVM 1.2 (`tb/common/converter_if.sv`, `tb/uvm/*`)**.
+
+---
+
+## Session Log: 2026-12-04 08:30 – 08:42 (+07:00) — Phase 4 Complete
+- **Actions Completed**:
+  - Xây dựng `tb/common/converter_if.sv` gồm `drv_cb`, `mon_cb`, `apply_reset`, `set_loopback`, `wait_idle` và đủ 6 nhóm SVA (`ENABLE_SVA`).
+  - Xây dựng trọn bộ 16 file môi trường UVM 1.2 tại `tb/uvm/` (`conv_pkg.sv`, `conv_env_cfg.svh`, `p2s_*`, `s2p_*`, `conv_scoreboard.svh`, `conv_coverage.svh`, `conv_env.svh`, `conv_sequences.svh`, `conv_tests.svh`, `tb_top_uvm.sv`).
+- **Verification & Test Outcomes**:
+  - Chạy mô phỏng nhị phân `Verilator 5.054 --binary --timing --assert -DENABLE_SVA` trên `converter_if.sv` + `converter_top.v` -> **`SVA_IF_SIM_PASS rx=1101` (`0` lỗi SVA)**.
+  - Chạy elaborate & kiểm tra kiểu đầy đủ `Verilator 5.054` kèm thư viện UVM (`/foss/tools/verilator/share/uvm/uvm_pkg_nodpi.svh`) trên `conv_pkg.sv` + `tb_top_uvm.sv` cho cả `LSB_FIRST=1` và `LSB_FIRST=0` -> **`UVM_ELAB_OK LSB_FIRST=1` & `UVM_ELAB_OK LSB_FIRST=0` (`0` errors)**.
+- **Blockers / Issues Encountered**:
+  - Sửa lỗi gán biến `output` bên trong `fork ... join_any` tại `s2p_driver.svh` theo chuẩn IEEE 1800-2023 §13.2.2.
+- **Immediate Next Action**:
+  - Triển khai **Phase 5**: tạo `constraints/converter_top.xdc`, `sim/vivado/{synth_impl.tcl, run_sim_core.tcl, run_sim_uvm.tcl}` và `sim/modelsim/{run_core.do, run_uvm.do}`.

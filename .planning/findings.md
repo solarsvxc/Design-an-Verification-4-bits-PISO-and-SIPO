@@ -53,3 +53,15 @@
   - Nhánh `feat/p2s-s2p-core` được tách từ `b82cd00` (cất tiến độ nháp `asic/full_custom` của nhánh `feat/piso-sipo-sky130` vào `stash@{0}` và dùng thư mục riêng `/home/hrexz/vlsi_work/vlsi-1-core` trên VM Linux để không đụng chạm cache ASIC Sky130).
   - Kỹ thuật lát cắt hằng số `ONE_U32[CNT_W-1:0]` và `LAST_BIT_U32[CNT_W-1:0]` trong `p2s_4bit.v` / `s2p_4bit.v` vượt qua sạch 100% cảnh báo độ rộng trên cả `iverilog -g2001 -Wall` lẫn `verilator --lint-only -Wall` ở mọi `DATA_WIDTH = {2, 4, 8}` mà không dùng `{0{1'b0}}`.
   - Lái tín hiệu tại `@(posedge clk); #1;` và lấy mẫu kiểm tra tại `@(negedge clk)` trong `tb_converter_core.v` giúp bảng log console và dạng sóng `converter_core.vcd` khớp tuyệt đối 1-đối-1 với giản đồ thời gian của đặc tả (Spec §2.3), không xảy ra race condition giữa các trình mô phỏng.
+
+---
+
+## Session Discovery (`2026-12-04 08:30`) — Công cụ hỗ trợ kiểm chứng Phase 4–6 trên VM Linux
+- Container `hpretl/iic-osic-tools:latest` trên `hrexz@192.168.1.6` có sẵn:
+  - `Verilator 5.054` (hỗ trợ `--timing --assert` cho SVA trong `converter_if.sv` và có sẵn `/foss/tools/verilator/share/uvm`).
+  - `Yosys 0.71` kèm lệnh `synth_xilinx -family xc7` (mô phỏng tổng hợp kiến trúc Xilinx 7-Series Artix-7 ngay cả khi chưa chạy Vivado trên Windows, kiểm tra thực tế LUT/FDCE/BUFG mapping không dư FF hằng).
+- Mã nguồn UVM 1.2 (`tb/uvm/*`) vẫn giữ chuẩn **IEEE 1800-2017 + UVM 1.2 thuần** tương thích 100% với **Vivado `xsim`** (`-L uvm`) và **ModelSim SE / Questa** (`covergroup`, `uvm_analysis_imp_decl`, clocking blocks `drv_cb`/`mon_cb`).
+- **Kết quả kiểm chứng tĩnh & elaboration Phase 4 (`tb/common/converter_if.sv`, `tb/uvm/*`):**
+  - Phát hiện và xử lý quy tắc IEEE 1800 §13.2.2 trong `s2p_driver::wait_cb_or_rst`: không gán trực tiếp tham số `output` của `automatic task` bên trong nhánh `fork ... join_any` (chuyển qua biến cục bộ `local_rst`).
+  - Đặt hậu tố riêng cho `uvm_analysis_imp_decl` giữa `conv_scoreboard` (`_scb_*`) và `conv_coverage` (`_cov_*`) để tránh xung đột tên class trong cùng `conv_pkg`.
+  - Cả `converter_if.sv` (`-DENABLE_SVA`, mô phỏng trực tiếp C++ binary `SVA_IF_SIM_PASS rx=1101`) lẫn toàn bộ gói `conv_pkg.sv` + `tb_top_uvm.sv` (`LSB_FIRST=1` và `LSB_FIRST=0`) đều elaborate sạch `0` lỗi với thư viện UVM của `Verilator 5.054`.

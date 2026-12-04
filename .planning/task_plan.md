@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Phase 4 (Đã hoàn thành trọn vẹn Phase 1 → Phase 3; tạm dừng theo yêu cầu người dùng)
-- **Overall Status**: Phase 1–3 Completed & Verified (`1840/1840 PASS` trên `iverilog -g2001 -Wall`)
+- **Current Phase**: Phase 5 (Kịch bản EDA Vivado / ModelSim & Ràng buộc FPGA Artix-7 Basys3)
+- **Overall Status**: In Progress (Phase 1–4 hoàn tất; đang triển khai Phase 5 → Phase 6)
 
 ---
 
@@ -70,16 +70,16 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 ---
 
 ### Phase 4: Kiểm chứng Tầng 2 — Bonus SVA & UVM 1.2 (`tb/common/`, `tb/uvm/`)
-- [ ] **Task 4.1 — Xây dựng `tb/common/converter_if.sv`:**
+- [x] **Task 4.1 — Xây dựng `tb/common/converter_if.sv`:**
   - Cổng `converter_if #(parameter int DATA_WIDTH = 4) (input logic clk)`, nội bộ `logic rst_n`, task `apply_reset(int unsigned num_cycles = 2)`.
   - Khai báo `drv_cb` (`default input #1step output #1ns`) và `mon_cb` (`default input #1step`).
   - Cài đặt đủ 6 nhóm `assert property` bọc trong `` `ifdef ENABLE_SVA `` (tương thích `xsim`, ModelSim SE, Questa).
-- [ ] **Task 4.2 — Xây dựng UVM Config, Sequence Items & Agents (`tb/uvm/*.svh`):**
+- [x] **Task 4.2 — Xây dựng UVM Config, Sequence Items & Agents (`tb/uvm/*.svh`):**
   - Tạo `conv_env_cfg.svh`, `p2s_seq_item.svh`, `p2s_driver.svh`, `p2s_monitor.svh`, `p2s_agent.svh`, `s2p_seq_item.svh`, `s2p_driver.svh`, `s2p_monitor.svh`, `s2p_agent.svh`.
   - Đảm bảo cả 2 driver đều giám sát `!vif.rst_n` để hạ `tx_load_i`/`rx_serial_valid_i` về `0` và gọi `item_done()` an toàn không treo sequencer khi tiêm reset giữa khung.
-- [ ] **Task 4.3 — Xây dựng Scoreboard, Coverage, Env, Sequences, 5 Tests & Top (`tb/uvm/`):**
+- [x] **Task 4.3 — Xây dựng Scoreboard, Coverage, Env, Sequences, 5 Tests & Top (`tb/uvm/`):**
   - Tạo `conv_scoreboard.svh` (3 luồng kiểm tra + xóa queue khi `!vif.rst_n` + kiểm tra queue rỗng tại `check_phase`), `conv_coverage.svh` (nhận `p2s_monitor.ap_in`, `s2p_monitor.ap_in`, `s2p_monitor.ap_out`), `conv_env.svh`, `conv_sequences.svh`, `conv_tests.svh` (`100ns` drain time; 5 tests gồm `conv_sanity_test`, `conv_back2back_test`, `conv_random_indep_test`, `conv_loopback_reset_test`, `conv_full_cov_test`), `conv_pkg.sv` và `tb_top_uvm.sv` (`parameter bit LSB_FIRST = 1`).
-- **Status**: pending
+- **Status**: completed
 
 ---
 
@@ -90,7 +90,7 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 - [ ] **Task 5.2 — Script mô phỏng Vivado `xsim` & ModelSim/Questa:**
   - Tạo `sim/vivado/run_sim_core.tcl` và `sim/modelsim/run_core.do` (chạy `tb_converter_core.v`).
   - Tạo `sim/vivado/run_sim_uvm.tcl` và `sim/modelsim/run_uvm.do` (biên dịch đúng `conv_pkg.sv` + `tb_top_uvm.sv`, chạy đủ 5 UVM tests cho cả `LSB_FIRST=1` và `LSB_FIRST=0`).
-- **Status**: pending
+- **Status**: in_progress
 
 ---
 
