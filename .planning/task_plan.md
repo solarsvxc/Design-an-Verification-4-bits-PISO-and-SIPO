@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Phase 6 (Tài liệu lý thuyết, Hướng dẫn GTKWave & Nghiệm thu toàn cục)
-- **Overall Status**: In Progress (Phase 1–5 hoàn tất; đang hoàn thiện Phase 6)
+- **Current Phase**: Completed (Hoàn thành trọn vẹn Phase 1 → Phase 6)
+- **Overall Status**: Completed & Verified (`33/33` files, `1840/1840` Core checks PASS, SVA/UVM 1.2 & Xilinx `xc7` synthesis clean)
 
 ---
 
@@ -95,8 +95,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 ---
 
 ### Phase 6: Tài liệu lý thuyết, Hướng dẫn GTKWave & Kiểm tra tĩnh toàn cục (`docs/README.md`)
-- [ ] **Task 6.1 — Soạn `docs/README.md`:**
+- [x] **Task 6.1 — Soạn `docs/README.md`:**
   - Sơ đồ khối kiến trúc P2S–S2P, liên hệ lý thuyết CMOS MUX2 + DFF và bất đẳng thức setup/hold (*Weste & Harris Ch. 1–4*), hướng dẫn đọc dạng sóng `4'b1101` trên GTKWave, hướng dẫn cài nhanh Icarus Verilog + GTKWave trên Windows (winget/scoop/installer), và bảng lệnh chạy cho cả Tầng 1 & Tầng 2.
-- [ ] **Task 6.2 — Kiểm tra chéo & Nghiệm thu tĩnh toàn dự án:**
-  - Chạy script kiểm tra tự động đối chiếu khớp 100% tên module/port/parameter, thứ tự `` `include `` trong `conv_pkg.sv`, cân bằng `module`/`endmodule` – `class`/`endclass` – `package`/`endpackage`, không lẫn cú pháp SystemVerilog vào file `.v` Tầng 1 (và chạy thực tế `iverilog`/`vvp` ngay nếu người dùng cài công cụ trên máy).
-- **Status**: in_progress
+- [x] **Task 6.2 — Kiểm tra chéo & Nghiệm thu tĩnh toàn dự án:**
+  - Chạy script kiểm tra tự động đối chiếu khớp 100% tên module/port/parameter, thứ tự `` `include `` trong `conv_pkg.sv`, cân bằng `module`/`endmodule` – `class`/`endclass` – `package`/`endpackage`, không lẫn cú pháp SystemVerilog vào file `.v` Tầng 1 (và chạy thực tế `iverilog`/`vvp`, `Verilator` UVM/SVA, `Yosys synth_xilinx` qua VM Linux).
+- **Status**: completed

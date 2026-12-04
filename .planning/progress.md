@@ -92,3 +92,16 @@
   - Phát hiện và sửa `echo "[PASS]"` thành `echo "\[PASS\]"` trong `sim/modelsim/run_uvm.do`.
 - **Immediate Next Action**:
   - Hoàn thành **Phase 6**: biên soạn `docs/README.md` và chạy kiểm tra nghiệm thu toàn cục toàn dự án.
+
+---
+
+## Session Log: 2026-12-04 08:45 – 08:49 (+07:00) — Phase 6 Complete (Project Done)
+- **Actions Completed**:
+  - Biên soạn đầy đủ `docs/README.md` (sơ đồ khối Mermaid, cơ sở lý thuyết CMOS MUX2 + DFF & bất đẳng thức setup/hold theo *Weste & Harris Ch. 1–4*, phân tích căn chỉnh bit `4'b1101` trên GTKWave, hướng dẫn cài nhanh `iverilog`/`gtkwave` trên Windows và bảng lệnh thực thi Tầng 1 & Tầng 2 + bảng ánh xạ 19 chân Basys3).
+  - Chạy kiểm tra nghiệm thu tự động toàn dự án (33/33 file đặc tả).
+- **Verification & Test Outcomes**:
+  - `STATIC_ACCEPTANCE_AUDIT_PASS`: Đủ `33/33` file không rỗng, cân bằng 100% cặp khóa cấu trúc (`module`, `interface`, `package`, `class`, `clocking`, `property`, `covergroup`), `15/15` thứ tự `` `include `` trong `conv_pkg.sv`, không biên dịch trực tiếp `.svh` trong script EDA, `19/19` chân FPGA Basys3 duy nhất khớp toàn bộ cổng `converter_top`, `0` từ khóa SystemVerilog lọt vào file `.v` Tầng 1.
+- **Blockers / Issues Encountered**:
+  - None.
+- **Immediate Next Action**:
+  - Toàn bộ 6 Phase trong `.planning/task_plan.md` đã hoàn thành 100% và sẵn sàng nghiệm thu / nộp bài.
