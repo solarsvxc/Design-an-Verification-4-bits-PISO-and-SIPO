@@ -65,3 +65,7 @@
   - Phát hiện và xử lý quy tắc IEEE 1800 §13.2.2 trong `s2p_driver::wait_cb_or_rst`: không gán trực tiếp tham số `output` của `automatic task` bên trong nhánh `fork ... join_any` (chuyển qua biến cục bộ `local_rst`).
   - Đặt hậu tố riêng cho `uvm_analysis_imp_decl` giữa `conv_scoreboard` (`_scb_*`) và `conv_coverage` (`_cov_*`) để tránh xung đột tên class trong cùng `conv_pkg`.
   - Cả `converter_if.sv` (`-DENABLE_SVA`, mô phỏng trực tiếp C++ binary `SVA_IF_SIM_PASS rx=1101`) lẫn toàn bộ gói `conv_pkg.sv` + `tb_top_uvm.sv` (`LSB_FIRST=1` và `LSB_FIRST=0`) đều elaborate sạch `0` lỗi với thư viện UVM của `Verilator 5.054`.
+- **Kết quả kiểm chứng Phase 5 (`constraints/`, `sim/vivado/`, `sim/modelsim/`):**
+  - `converter_top` ở `DATA_WIDTH=4` có tổng cộng **19 cổng** (`1` chân clock `W5` + `9` ngõ vào điều khiển/dữ liệu + `9` ngõ ra trạng thái/dữ liệu = `18` chân I/O `LVCMOS33` trên kit Basys3 `xc7a35tcpg236-1`), bổ sung `CFGBVS VCCO` & `CONFIG_VOLTAGE 3.3` triệt tiêu cảnh báo `DRC CFGBVS-1`.
+  - Trong `sim/modelsim/run_uvm.do`, bật `onfinish stop` + `quit -sim` để vòng lặp `foreach` chạy trọn vẹn 10 lượt UVM mà không bị `$finish` thoát sớm ở lượt đầu; escape `\[PASS\]` chuẩn xác cho trình thông dịch Tcl.
+  - Tổng hợp kiến trúc Xilinx 7-Series bằng `yosys synth_xilinx -family xc7 -top converter_top` xác nhận ánh xạ đúng **`17 FDCE`**, **`14 LUT`** (`2 LUT2 + 6 LUT3 + 2 LUT4 + 4 LUT6`), **`1 BUFG`**, **`10 IBUF`**, **`9 OBUF`** (không dư bất kỳ FF hằng nào).

@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Phase 5 (Kịch bản EDA Vivado / ModelSim & Ràng buộc FPGA Artix-7 Basys3)
-- **Overall Status**: In Progress (Phase 1–4 hoàn tất; đang triển khai Phase 5 → Phase 6)
+- **Current Phase**: Phase 6 (Tài liệu lý thuyết, Hướng dẫn GTKWave & Nghiệm thu toàn cục)
+- **Overall Status**: In Progress (Phase 1–5 hoàn tất; đang hoàn thiện Phase 6)
 
 ---
 
@@ -84,13 +84,13 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 ---
 
 ### Phase 5: Kịch bản EDA Vivado / ModelSim & Ràng buộc FPGA (`constraints/`, `sim/vivado/`, `sim/modelsim/`)
-- [ ] **Task 5.1 — Ràng buộc & Tổng hợp Vivado Artix-7 Basys3:**
-  - Tạo `constraints/converter_top.xdc` (`create_clock -period 10.000` trên chân `W5` + đủ 17 chân I/O `LVCMOS33` hợp lệ của kit Basys3 `xc7a35tcpg236-1`).
+- [x] **Task 5.1 — Ràng buộc & Tổng hợp Vivado Artix-7 Basys3:**
+  - Tạo `constraints/converter_top.xdc` (`create_clock -period 10.000` trên chân `W5` + đủ 18 chân I/O `LVCMOS33` hợp lệ của kit Basys3 `xc7a35tcpg236-1`).
   - Tạo `sim/vivado/synth_impl.tcl` chạy synthesis + implementation và xuất `utilization.rpt`, `timing_summary.rpt`, `drc.rpt`.
-- [ ] **Task 5.2 — Script mô phỏng Vivado `xsim` & ModelSim/Questa:**
+- [x] **Task 5.2 — Script mô phỏng Vivado `xsim` & ModelSim/Questa:**
   - Tạo `sim/vivado/run_sim_core.tcl` và `sim/modelsim/run_core.do` (chạy `tb_converter_core.v`).
   - Tạo `sim/vivado/run_sim_uvm.tcl` và `sim/modelsim/run_uvm.do` (biên dịch đúng `conv_pkg.sv` + `tb_top_uvm.sv`, chạy đủ 5 UVM tests cho cả `LSB_FIRST=1` và `LSB_FIRST=0`).
-- **Status**: in_progress
+- **Status**: completed
 
 ---
 
@@ -99,4 +99,4 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
   - Sơ đồ khối kiến trúc P2S–S2P, liên hệ lý thuyết CMOS MUX2 + DFF và bất đẳng thức setup/hold (*Weste & Harris Ch. 1–4*), hướng dẫn đọc dạng sóng `4'b1101` trên GTKWave, hướng dẫn cài nhanh Icarus Verilog + GTKWave trên Windows (winget/scoop/installer), và bảng lệnh chạy cho cả Tầng 1 & Tầng 2.
 - [ ] **Task 6.2 — Kiểm tra chéo & Nghiệm thu tĩnh toàn dự án:**
   - Chạy script kiểm tra tự động đối chiếu khớp 100% tên module/port/parameter, thứ tự `` `include `` trong `conv_pkg.sv`, cân bằng `module`/`endmodule` – `class`/`endclass` – `package`/`endpackage`, không lẫn cú pháp SystemVerilog vào file `.v` Tầng 1 (và chạy thực tế `iverilog`/`vvp` ngay nếu người dùng cài công cụ trên máy).
-- **Status**: pending
+- **Status**: in_progress

@@ -77,3 +77,18 @@
   - Sửa lỗi gán biến `output` bên trong `fork ... join_any` tại `s2p_driver.svh` theo chuẩn IEEE 1800-2023 §13.2.2.
 - **Immediate Next Action**:
   - Triển khai **Phase 5**: tạo `constraints/converter_top.xdc`, `sim/vivado/{synth_impl.tcl, run_sim_core.tcl, run_sim_uvm.tcl}` và `sim/modelsim/{run_core.do, run_uvm.do}`.
+
+---
+
+## Session Log: 2026-12-04 08:42 – 08:45 (+07:00) — Phase 5 Complete
+- **Actions Completed**:
+  - Tạo `constraints/converter_top.xdc` gán đủ 19 cổng (`W5` 100 MHz + 18 chân `LVCMOS33` Basys3 `xc7a35tcpg236-1`) kèm `CFGBVS`/`CONFIG_VOLTAGE` và ràng buộc `input/output delay`.
+  - Tạo `sim/vivado/synth_impl.tcl`, `sim/vivado/run_sim_core.tcl`, `sim/vivado/run_sim_uvm.tcl`.
+  - Tạo `sim/modelsim/run_core.do` và `sim/modelsim/run_uvm.do`.
+- **Verification & Test Outcomes**:
+  - Kiểm tra cú pháp Tcl (`info complete` + rà soát dấu ngoặc vuông không escape) bằng `tclsh` trên cả 6 file `.xdc`/`.tcl`/`.do` -> **`TCL_SYNTAX_OK` 6/6 file**.
+  - Tổng hợp thử nghiệm kiến trúc Artix-7 bằng `yosys synth_xilinx -family xc7 -top converter_top` -> **`17 FDCE`, `14 LUT`, `1 BUFG`, `10 IBUF`, `9 OBUF` (`0` warnings/errors)**.
+- **Blockers / Issues Encountered**:
+  - Phát hiện và sửa `echo "[PASS]"` thành `echo "\[PASS\]"` trong `sim/modelsim/run_uvm.do`.
+- **Immediate Next Action**:
+  - Hoàn thành **Phase 6**: biên soạn `docs/README.md` và chạy kiểm tra nghiệm thu toàn cục toàn dự án.
