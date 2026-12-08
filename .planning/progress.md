@@ -225,3 +225,25 @@
   - `verify_cell.sh converter_top` -> `DRC_ERRORS=0`, Netgen LVS **`Circuits match uniquely`** (`4/4` blocks, `23/23` nets, full-chip hierarchical match xuống mức MOSFET); trích xuất RC PEX (`converter_top.pex.spice`) gồm `782` MOSFET, `6,258` tụ ký sinh và `3,984` điện trở ký sinh.
 - **Immediate Next Action**:
   - Triển khai **Phase D**: viết & chạy `tb_fc_converter_top_post.spice` (`ngspice` KLU trên RC PEX `4'b1101` + independent mode + mid-frame reset), xuất ảnh GDSII PNG bằng `klayout -b`, mở rộng `run_vm_asic.ps1/.sh -Stage full_custom`, chạy lại signoff Semi-Custom + Phase 5 cho RTL thuần LSB-first và cập nhật `docs/README.md`.
+
+
+---
+
+## Session Log: 2026-12-09 00:14 – 00:25 (+07:00) — Phase D Complete (Project 100% Verified & Signed Off)
+- **Actions Completed**:
+  - Tạo testbench SPICE hậu layout `asic/full_custom/spice/tb_fc_converter_top_post.spice` kiểm chứng đầy đủ reset bất đồng bộ, loopback `4'b1101` (`1 -> 0 -> 1 -> 1`), chế độ độc lập `4'b1010` và phục hồi mid-frame reset trên netlist RC PEX `converter_top.pex.spice`.
+  - Tạo `asic/full_custom/scripts/render_gds.sh` (headless KLayout + `sky130A.lyp`, `save_image_with_options` toàn khung), `asic/full_custom/scripts/run_full_custom.sh`, và mở rộng `sim/asic/run_vm_asic.ps1` / `.sh` thêm `-Stage full_custom` + tích hợp vào `-Stage all`.
+  - Chạy nghiệm thu trọn gói 1 lệnh `.\sim\asic\run_vm_asic.ps1 -Stage all` trên VM Linux `192.168.1.7` cho bản RTL thuần LSB-first cuối cùng và kéo toàn bộ kết quả + ảnh GDSII về Windows.
+  - Cập nhật `docs/README.md` (kiến trúc thuần LSB-first, Mục 8 Full-Custom CMOS kèm ảnh GDSII) và đóng toàn bộ `.planning/{task_plan.md,findings.md,progress.md}`.
+- **Verification & Test Outcomes**:
+  - **Semi-Custom Phase 6 (LibreLane trên RTL thuần LSB-first):** `Magic DRC = 0`, `KLayout DRC = 0`, `Netgen LVS = 0`, `Antenna = 0`, `Setup/Hold WNS = 0.0000 ns`, `164` stdcells (`1,236.19 µm²`, Die `85 × 85 µm²`) -> **`SIGNOFF PASS`**.
+  - **Phase 5A (Yosys Miter + ABC IC3/PDR LEC):** `Invariant F[4]` (34 clauses), `Property proved.` (`0.02 s`) -> **`LEC_PASS`**.
+  - **Phase 5B (OpenSTA 3.2.0 + SPEF + SDF):** `tt_025C_1v80` (`+6.2114 / +0.3205 ns`, `251.84 µW`), `ss_100C_1v60` (`+4.7255 / +0.7074 ns`, `200.00 µW`), `ff_n40C_1v95` (`+6.7176 / +0.1247 ns`) -> **`STA_PASS`**.
+  - **Phase 5C (Icarus GLS Functional & SDF):** **`TOTAL=760 PASS=760 FAIL=0` -> `GLS_RESULT: PASS`**.
+  - **Full-Custom (`10/10` cells):** Tất cả `cmos_inv`..`converter_top` đạt **Magic DRC = `0`** & **Netgen LVS = `Circuits match uniquely`**.
+  - **Post-Layout RC PEX `ngspice`:** **`CMOS_NOR2_POST: PASS`**, **`BITSLICE_POST: PASS`**, **`FC_CONVERTER_TOP_POST: PASS`** (`t_cq_tx_sv = 563.29 ps`, `t_cq_rx_rdy = 452.16 ps`, `P_avg = 295.73 µW`).
+  - **KLayout GDSII PNGs:** Xuất và kiểm tra trực quan thành công `docs/report/images/{converter_top_fc.png, bitslice_1bit_fc.png, converter_top_semi.png}`.
+- **Blockers / Issues Encountered**:
+  - None (toàn bộ sự cố `via3` width, `ngspice` nutmega `==`, Docker `HOME` và KLayout crop đã được khắc phục triệt để và xác minh lại).
+- **Immediate Next Action**:
+  - Toàn bộ 4 Phase (Phase A → Phase D) trong `.planning/task_plan.md` đã hoàn thành 100%, sẵn sàng commit Phase D và bàn giao kết quả cuối cùng cho người dùng.

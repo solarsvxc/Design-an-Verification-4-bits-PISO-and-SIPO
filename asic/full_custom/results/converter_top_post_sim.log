@@ -1,0 +1,2898 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * post-layout rc pex ngspice signoff testbench for full-custom converter_top (skywater 130nm)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+clk                                          0
+rst_n                                        0
+loopback_en_i                              1.8
+tx_load_i                                    0
+tx_p_data_3                                1.8
+tx_p_data_2                                1.8
+tx_p_data_1                                  0
+tx_p_data_0                                1.8
+rx_serial_valid_i                            0
+rx_serial_i                                  0
+rx_p_data_3                        6.29831e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t502                        1.8
+xdut.xext.vpwr.t501                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t0     5.70884e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t600                        1.8
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_p2s.u_do_load.y.t15     5.60526e-07
+xdut.xext.vpwr.t308                        1.8
+xdut.xext.vpwr.t307                        1.8
+xdut.xext.vpwr.t73                         1.8
+xdut.xext.rst_n.t19                          0
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t72                         1.8
+xdut.xext.u_s2p.serial_i.t0         5.2216e-07
+xdut.xext.u_mux_sd.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t65                 1.14231e-07
+xdut.xext.vgnd.t72                 1.48926e-07
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t4     6.05567e-07
+xdut.xext.vgnd.t241                1.93295e-07
+xdut.xext.vgnd.t256                1.94747e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t16                            0
+xdut.xext.vgnd.t26                 2.31669e-07
+xdut.xext.vgnd.t25                 2.34979e-07
+tx_serial_o                        5.78824e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t86                 1.70895e-07
+xdut.xext.vgnd.t85                 1.72689e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_bs0.u_mux.y.t2     6.58374e-07
+xdut.xext.vgnd.t78                 1.68374e-07
+xdut.xext.vgnd.t89                 1.70015e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t3     5.47439e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t3     6.20367e-07
+xdut.xext.vgnd.t432                1.38001e-07
+xdut.xext.vpwr.t49                         1.8
+xdut.xext.rst_n.t25                          0
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t48                         1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t9     6.03783e-07
+xdut.xext.vgnd.t418                2.07109e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t0     6.14114e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t611                        1.8
+xdut.xext.u_s2p.serial_valid_i.t1      7.9224e-07
+xdut.xext.u_mux_sv.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t151                        1.8
+xdut.xext.vpwr.t150                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t474                        1.8
+xdut.xext.vpwr.t473                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t2     7.71084e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t2     7.64998e-07
+xdut.xext.vpwr.t677                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t5     6.09898e-07
+xdut.xext.vpwr.t582                        1.8
+xdut.xext.vpwr.t581                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t1     5.11729e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t447                1.44091e-07
+xdut.xext.vpwr.t51                         1.8
+xdut.xext.rst_n.t35                          0
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t50                         1.8
+xdut.xext.u_s2p.u_c0_t2.y.t0               1.8
+xdut.xext.u_s2p.u_c0_t2.a.t3               1.8
+xdut.xext.vpwr.t338                        1.8
+xdut.xext.vpwr.t337                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t4     6.34411e-07
+xdut.xext.vgnd.t322                2.22744e-07
+xdut.xext.vgnd.t328                2.23898e-07
+xdut.xext.u_s2p.u_dff_cnt0.d.t0     2.34058e-06
+xdut.xext.u_s2p.u_c0_t1.y.t4               1.8
+xdut.xext.vpwr.t336                        1.8
+xdut.xext.vpwr.t335                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t180                        1.8
+xdut.xext.vpwr.t179                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t5     6.87418e-07
+xdut.xext.vpwr.t444                        1.8
+xdut.xext.vpwr.t443                        1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t1     8.97357e-07
+xdut.xext.u_s2p.u_drdy_d.a.t4              1.8
+xdut.xext.vpwr.t426                        1.8
+xdut.xext.vpwr.t425                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_dff_cnt0.d.t4     1.64658e-07
+xdut.xext.vpwr.t264                        1.8
+xdut.xext.vpwr.t263                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t54                          0
+xdut.xext.vgnd.t482                2.68413e-07
+tx_done_o                          4.75405e-07
+xdut.xext.u_p2s.u_done.a.t4                1.8
+xdut.xext.vpwr.t316                        1.8
+xdut.xext.vpwr.t315                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t0     4.55396e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t14                 4.74671e-08
+xdut.xext.vgnd.t171                4.95684e-08
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t174                5.25748e-08
+xdut.xext.vgnd.t173                5.45776e-08
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t654                        1.8
+xdut.xext.u_mux_sd.u_tri1.enb.t0     5.21434e-07
+xdut.xext.vgnd.t36                 1.13506e-07
+xdut.xext.vgnd.t35                 1.16148e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t3     4.62171e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t3     5.38417e-07
+xdut.xext.vgnd.t440                5.49778e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t5     4.42859e-07
+xdut.xext.vpwr.t280                        1.8
+xdut.xext.vpwr.t279                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t2     5.96501e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t2     5.83593e-07
+xdut.xext.vpwr.t601                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t252                        1.8
+xdut.xext.vpwr.t251                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t184                        1.8
+xdut.xext.vpwr.t183                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t6                             0
+xdut.xext.vgnd.t28                 1.89947e-07
+xdut.xext.vgnd.t27                 1.96093e-07
+xdut.xext.u_s2p.u_sr1.in0_i.t0     6.24564e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t346                2.16635e-07
+xdut.xext.vgnd.t347                 2.1905e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t392                        1.8
+xdut.xext.vpwr.t391                        1.8
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t0             1.8
+xdut.xext.vgnd.t10                 7.14825e-09
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t1     4.23783e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t596                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t0     6.06366e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t304                1.98437e-07
+xdut.xext.vgnd.t303                1.99165e-07
+xdut.xext.u_s2p.u_inc1.a.t5                1.8
+xdut.xext.vgnd.t261                2.16333e-07
+xdut.xext.vgnd.t260                2.18471e-07
+xdut.xext.vpwr.t350                        1.8
+xdut.xext.u_s2p.u_c1_t2.y.t4               1.8
+xdut.xext.u_s2p.u_dff_cnt1.d.t2      2.3312e-06
+xdut.xext.vpwr.t349                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t5     6.21567e-07
+xdut.xext.vpwr.t560                        1.8
+xdut.xext.vpwr.t559                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t0     3.79531e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t372                8.24298e-09
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t456                        1.8
+xdut.xext.vpwr.t455                        1.8
+rx_p_data_0                        6.84471e-07
+xdut.xext.vgnd.t40                  2.7114e-07
+xdut.xext.vgnd.t39                 2.74894e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t0     5.23341e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t610                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t500                        1.8
+xdut.xext.vpwr.t499                        1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t673                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t2                             0
+xdut.xext.vgnd.t9                  8.41475e-08
+xdut.xext.vgnd.t8                  9.04546e-08
+xdut.xext.u_mux_sv.u_tri1.y.t0             1.8
+xdut.xext.vpwr.t595                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t296                2.45232e-07
+xdut.xext.vgnd.t295                2.45243e-07
+xdut.xext.vpwr.t91                         1.8
+xdut.xext.rst_n.t39                          0
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t90                         1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t80                 1.69481e-07
+xdut.xext.vgnd.t81                 1.70579e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t4     5.51765e-07
+xdut.xext.vgnd.t114                1.39485e-07
+xdut.xext.vgnd.t119                1.41545e-07
+xdut.xext.vgnd.t47                 1.19427e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t0                             0
+xdut.xext.vgnd.t16                  1.3717e-07
+xdut.xext.vgnd.t15                 1.38652e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t2     5.66761e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t4      6.2812e-07
+xdut.xext.vgnd.t381                1.53338e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t4     5.12835e-07
+xdut.xext.vgnd.t125                1.00562e-07
+xdut.xext.vgnd.t132                1.01745e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_p2s.u_do_load.y.t8     5.60526e-07
+xdut.xext.vpwr.t621                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t11                            0
+xdut.xext.vpwr.t19                         1.8
+xdut.xext.vpwr.t18                         1.8
+xdut.xext.u_p2s.u_cnt_eq3.y.t1     7.44374e-07
+xdut.xext.u_p2s.u_cnt_eq3.a.t4             1.8
+xdut.xext.vpwr.t242                        1.8
+xdut.xext.vpwr.t241                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.d.t0     7.36267e-08
+tx_ready_o                                 1.8
+xdut.xext.vgnd.t63                 7.08453e-08
+xdut.xext.vgnd.t62                 7.68538e-08
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t18                          0
+xdut.xext.vgnd.t409                1.72257e-07
+xdut.xext.u_s2p.u_c1_t1.a.t1        8.9397e-07
+xdut.xext.u_s2p.u_inc1.a.t4                1.8
+xdut.xext.vpwr.t428                        1.8
+xdut.xext.vpwr.t427                        1.8
+xdut.xext.u_p2s.u_cnt1_d.b.t3              1.8
+xdut.xext.u_p2s.u_dff_cnt1.d.t1     7.36267e-08
+xdut.xext.vgnd.t136                7.89088e-08
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t418                        1.8
+xdut.xext.vpwr.t417                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t2     6.80859e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t2     6.72681e-07
+xdut.xext.vpwr.t602                        1.8
+xdut.xext.u_p2s.u_bs1.q_o.t1       8.43578e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t186                        1.8
+xdut.xext.vpwr.t185                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_bs1.u_mux.y.t3      6.4338e-07
+xdut.xext.vpwr.t192                        1.8
+xdut.xext.vpwr.t191                        1.8
+rx_p_data_1                        6.77793e-07
+xdut.xext.vpwr.t111                        1.8
+xdut.xext.vpwr.t110                        1.8
+xdut.xext.vpwr.t133                        1.8
+xdut.xext.vpwr.t132                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t4     4.62071e-07
+xdut.xext.vgnd.t180                5.51962e-08
+xdut.xext.u_s2p.u_dff_cnt1.q.t1     8.65214e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t394                        1.8
+xdut.xext.vpwr.t393                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t0     5.76303e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t77                 1.69405e-07
+xdut.xext.u_p2s.u_bs0.u_mux.y.t0     5.75353e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t3                  1.67424e-07
+xdut.xext.vgnd.t90                 1.68693e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t0      4.7541e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t644                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.d.t2     1.99237e-07
+xdut.xext.u_p2s.u_dff_cnt0.q.t5     5.38417e-07
+xdut.xext.vpwr.t671                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t30                          0
+xdut.xext.vgnd.t435                5.64667e-08
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t476                        1.8
+xdut.xext.vpwr.t475                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t0      6.6831e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t278                2.60382e-07
+xdut.xext.vgnd.t277                2.61529e-07
+xdut.xext.u_s2p.u_c0_t1.y.t3               1.8
+xdut.xext.vgnd.t204                2.11961e-07
+xdut.xext.vgnd.t203                2.13612e-07
+xdut.xext.u_s2p.u_c0_t2.a.t2               1.8
+xdut.xext.vgnd.t206                2.10011e-07
+xdut.xext.vgnd.t205                2.12897e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t556                        1.8
+xdut.xext.vpwr.t555                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t309                2.12628e-07
+xdut.xext.vgnd.t308                2.12383e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t522                        1.8
+xdut.xext.vpwr.t521                        1.8
+xdut.xext.vpwr.t340                        1.8
+xdut.xext.u_s2p.u_c0_t2.y.t4               1.8
+xdut.xext.u_s2p.u_dff_cnt0.d.t2     2.32586e-06
+xdut.xext.vpwr.t339                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t228                        1.8
+xdut.xext.vpwr.t227                        1.8
+xdut.xext.vpwr.t95                         1.8
+xdut.xext.rst_n.t15                          0
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t94                         1.8
+xdut.xext.u_s2p.u_pd2.u_mux.y.t3     7.22619e-07
+xdut.xext.vpwr.t488                        1.8
+xdut.xext.vpwr.t487                        1.8
+xdut.xext.vpwr.t358                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t7     6.54591e-07
+xdut.xext.u_s2p.u_inc1.a.t2                1.8
+xdut.xext.vpwr.t357                        1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t0      6.2588e-07
+xdut.xext.u_s2p.u_drdy_d.a.t3              1.8
+xdut.xext.vgnd.t259                2.17951e-07
+xdut.xext.vgnd.t258                 2.1759e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t283                2.66298e-07
+xdut.xext.vgnd.t284                 2.6875e-07
+xdut.xext.vgnd.t58                 1.19972e-07
+xdut.xext.vgnd.t57                 1.24679e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t128                1.06846e-07
+xdut.xext.vgnd.t127                 1.0663e-07
+xdut.xext.u_s2p.u_sr1.u_mux.y.t1     8.86795e-07
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t566                        1.8
+xdut.xext.vpwr.t565                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t48                          0
+xdut.xext.vgnd.t468                2.65553e-07
+xdut.xext.u_p2s.u_bs3.u_mux.y.t1     7.63555e-07
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t238                        1.8
+xdut.xext.vpwr.t237                        1.8
+xdut.xext.vpwr.t115                        1.8
+xdut.xext.vpwr.t114                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t0     4.35234e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t12                 2.73051e-08
+xdut.xext.vgnd.t155                2.98427e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t158                3.45718e-08
+xdut.xext.vgnd.t157                3.70902e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t3     4.42959e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t3     5.18255e-07
+xdut.xext.vgnd.t410                3.77355e-08
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t234                1.78611e-07
+xdut.xext.vgnd.t235                1.83052e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t247                2.21902e-07
+xdut.xext.vgnd.t311                2.22353e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_p2s.u_do_load.y.t14     5.60526e-07
+xdut.xext.vgnd.t101                1.64171e-07
+xdut.xext.vgnd.t183                1.66697e-07
+xdut.xext.u_s2p.u_dff_cnt1.d.t1     1.84901e-06
+xdut.xext.u_s2p.u_c1_t2.y.t3               1.8
+xdut.xext.vgnd.t493                2.18255e-07
+xdut.xext.u_s2p.u_sr1.in0_i.t5     7.07585e-07
+xdut.xext.vpwr.t536                        1.8
+xdut.xext.vpwr.t535                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t24                          0
+xdut.xext.vgnd.t427                1.36714e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t5     6.18623e-07
+xdut.xext.vpwr.t504                        1.8
+xdut.xext.vpwr.t503                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t2     7.18078e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t2     7.12464e-07
+xdut.xext.vpwr.t658                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t2     6.09991e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t4     6.72681e-07
+xdut.xext.vgnd.t397                1.95263e-07
+xdut.xext.u_s2p.serial_valid_i.t0     5.20762e-07
+xdut.xext.u_mux_sv.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t74                 1.12833e-07
+xdut.xext.vgnd.t73                 1.15694e-07
+xdut.xext.vgnd.t293                2.40819e-07
+xdut.xext.vgnd.t292                2.40424e-07
+xdut.xext.vpwr.t89                         1.8
+xdut.xext.rst_n.t29                          0
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t88                         1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t0     6.47389e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t496                2.75888e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t29                            0
+xdut.xext.vpwr.t3                          1.8
+xdut.xext.vpwr.t2                          1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t1      6.0979e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t643                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t4     6.09898e-07
+xdut.xext.vgnd.t360                1.97619e-07
+xdut.xext.vgnd.t363                1.97595e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t34                          0
+xdut.xext.vgnd.t442                1.42067e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t10                            0
+xdut.xext.vgnd.t18                 1.67473e-07
+xdut.xext.vgnd.t17                 1.67362e-07
+xdut.xext.u_p2s.u_do_load.a.t0             1.8
+xdut.xext.vpwr.t123                        1.8
+xdut.xext.vpwr.t122                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t95                 1.58039e-07
+xdut.xext.vgnd.t96                 1.59838e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t4     6.87418e-07
+xdut.xext.vgnd.t266                2.75146e-07
+xdut.xext.vgnd.t273                2.76452e-07
+xdut.xext.u_s2p.u_c1_t1.a.t0       6.22492e-07
+xdut.xext.u_s2p.u_inc1.a.t3                1.8
+xdut.xext.vgnd.t208                2.14563e-07
+xdut.xext.vgnd.t262                2.16253e-07
+xdut.xext.u_s2p.u_c1_t1.b.t1               1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t3     6.76757e-07
+xdut.xext.vpwr.t378                        1.8
+xdut.xext.vpwr.t377                        1.8
+xdut.xext.vpwr.t139                        1.8
+xdut.xext.u_p2s.u_do_load.a.t1             1.8
+xdut.xext.vpwr.t138                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t253                1.96836e-07
+xdut.xext.vgnd.t254                2.00137e-07
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t8     6.03783e-07
+xdut.xext.vpwr.t622                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.d.t3     1.64658e-07
+xdut.xext.vgnd.t151                3.05864e-08
+xdut.xext.vgnd.t150                3.35437e-08
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t3     6.92774e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t5     6.79665e-07
+xdut.xext.vpwr.t650                        1.8
+xdut.xext.u_p2s.u_done.a.t3                1.8
+xdut.xext.vgnd.t69                 6.74756e-08
+xdut.xext.vgnd.t187                6.91136e-08
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_p2s.u_do_load.y.t13     5.60526e-07
+xdut.xext.vgnd.t457                1.52849e-07
+xdut.xext.u_s2p.u_dff_cnt1.q.t0     5.93736e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t237                1.85807e-07
+xdut.xext.vgnd.t236                1.86846e-07
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t592                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t1     5.17058e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t606                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t1     6.01416e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t607                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t4     4.42859e-07
+xdut.xext.vgnd.t164                3.71684e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t274                        1.8
+xdut.xext.vpwr.t273                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t0     4.72806e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t382                9.95079e-08
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t139                 7.2875e-09
+xdut.xext.vgnd.t142                1.14539e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t98                 1.60594e-07
+xdut.xext.vgnd.t99                 1.63239e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t1     8.34068e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t176                        1.8
+xdut.xext.vpwr.t175                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t0      4.6017e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t624                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t31                            0
+xdut.xext.vpwr.t23                         1.8
+xdut.xext.vpwr.t22                         1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t3      4.1966e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t3      4.9095e-07
+xdut.xext.vgnd.t377                1.28178e-08
+xdut.xext.vpwr.t156                        1.8
+xdut.xext.vpwr.t155                        1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_p2s.u_do_load.y.t3     5.60526e-07
+xdut.xext.vpwr.t314                        1.8
+xdut.xext.vpwr.t313                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t3     6.66111e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t5     6.59324e-07
+xdut.xext.vpwr.t682                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.d.t1     1.84367e-06
+xdut.xext.u_s2p.u_c0_t2.y.t3               1.8
+xdut.xext.vgnd.t474                2.13811e-07
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t13     7.08901e-07
+xdut.xext.vpwr.t404                        1.8
+xdut.xext.vpwr.t403                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_d.y             1.8
+xdut.xext.u_s2p.u_sr0.u_mux.y.t3     7.12464e-07
+xdut.xext.vpwr.t532                        1.8
+xdut.xext.vpwr.t531                        1.8
+xdut.xext.u_s2p.u_inc1.a.t1                1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t6     6.54591e-07
+xdut.xext.vgnd.t479                2.15504e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t4     6.21567e-07
+xdut.xext.vgnd.t342                2.11531e-07
+xdut.xext.vgnd.t348                2.12669e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t2     5.19218e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t4     5.83593e-07
+xdut.xext.vgnd.t396                1.07109e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t0     6.82794e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t665                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t310                2.17488e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t280                2.63751e-07
+xdut.xext.vgnd.t281                2.65517e-07
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t19     7.08901e-07
+xdut.xext.vgnd.t492                2.74971e-07
+xdut.xext.u_mux_sv.u_tri1.y.t2             1.8
+xdut.xext.u_mux_sv.u_tri1.enb.t2      6.0156e-07
+xdut.xext.vgnd.t376                1.18692e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t38                          0
+xdut.xext.vgnd.t444                2.47802e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t160                        1.8
+xdut.xext.vpwr.t159                        1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t412                 1.2316e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t15                            0
+xdut.xext.vpwr.t33                         1.8
+xdut.xext.vpwr.t32                         1.8
+xdut.xext.u_p2s.u_cnt_eq3.y.t0     4.72896e-07
+xdut.xext.u_p2s.u_cnt_eq3.a.t3             1.8
+xdut.xext.vgnd.t67                 6.49669e-08
+xdut.xext.vgnd.t137                6.58325e-08
+xdut.xext.u_s2p.u_sr1.in1_i.t7     6.88568e-07
+xdut.xext.vpwr.t546                        1.8
+xdut.xext.vpwr.t545                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t298                        1.8
+xdut.xext.vpwr.t297                        1.8
+xdut.xext.vgnd.t0                  7.64844e-08
+xdut.xext.vpwr.t1                          1.8
+xdut.xext.vpwr.t0                          1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t5     6.09115e-07
+xdut.xext.vpwr.t424                        1.8
+xdut.xext.vpwr.t423                        1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t3     7.08901e-07
+xdut.xext.vpwr.t408                        1.8
+xdut.xext.vpwr.t407                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t0     5.57163e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t383                 1.8788e-07
+xdut.xext.u_p2s.u_bs1.q_o.t0         5.721e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t100                1.65068e-07
+xdut.xext.u_p2s.u_bs1.u_mux.y.t2      6.4338e-07
+xdut.xext.vgnd.t93                 1.54661e-07
+xdut.xext.vgnd.t104                1.57161e-07
+xdut.xext.vgnd.t42                  2.5421e-07
+xdut.xext.vgnd.t41                  2.5784e-07
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t656                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t2     4.71287e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t4     5.38417e-07
+xdut.xext.vgnd.t445                5.76977e-08
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t254                        1.8
+xdut.xext.vpwr.t253                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t3     6.05667e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t3     6.79665e-07
+xdut.xext.vgnd.t441                1.95929e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t294                2.43292e-07
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t0     4.38799e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t599                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t345                2.17801e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t438                        1.8
+xdut.xext.vpwr.t437                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t324                2.23433e-07
+xdut.xext.vgnd.t323                2.24386e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t5     5.19125e-07
+xdut.xext.vpwr.t234                        1.8
+xdut.xext.vpwr.t233                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t14                          0
+xdut.xext.vgnd.t402                2.15652e-07
+xdut.xext.vpwr.t99                         1.8
+xdut.xext.rst_n.t53                          0
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t98                         1.8
+xdut.xext.vpwr.t135                        1.8
+xdut.xext.vpwr.t134                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t129                 1.1212e-07
+tx_serial_valid_o                  4.35234e-07
+xdut.xext.vpwr.t143                        1.8
+xdut.xext.vpwr.t142                        1.8
+xdut.xext.u_s2p.u_c1_t1.b.t0               1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t2     6.76757e-07
+xdut.xext.vgnd.t192                2.08059e-07
+xdut.xext.vgnd.t229                2.09946e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t3     7.71767e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t5     7.64998e-07
+xdut.xext.vpwr.t683                        1.8
+xdut.xext.u_s2p.u_pd2.u_mux.y.t2     7.22619e-07
+xdut.xext.vgnd.t291                2.35178e-07
+xdut.xext.vgnd.t301                2.38939e-07
+xdut.xext.vpwr.t69                         1.8
+xdut.xext.rst_n.t1                           0
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t68                         1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t388                        1.8
+xdut.xext.vpwr.t387                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t1     5.69079e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t453                2.00617e-07
+xdut.xext.u_p2s.u_dff_cnt1.d.t2     7.69268e-08
+xdut.xext.u_p2s.u_cnt1_d.b.t4              1.8
+xdut.xext.vpwr.t675                        1.8
+xdut.xext.u_s2p.u_sr1.u_mux.y.t0     6.15317e-07
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t32                 2.07388e-07
+xdut.xext.vgnd.t351                2.07935e-07
+xdut.xext.u_p2s.u_bs3.u_mux.y.t0     4.92077e-07
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t135                8.77113e-08
+xdut.xext.u_s2p.u_c1_t1.y.t0               1.8
+xdut.xext.u_s2p.u_c1_t1.a.t3       7.05513e-07
+xdut.xext.vpwr.t342                        1.8
+xdut.xext.vpwr.t341                        1.8
+xdut.xext.vgnd.t46                 1.83431e-07
+xdut.xext.vgnd.t45                 1.90081e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t5                             0
+xdut.xext.vpwr.t35                         1.8
+xdut.xext.vpwr.t34                         1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t1     8.61138e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t568                        1.8
+xdut.xext.vpwr.t567                        1.8
+xdut.xext.vpwr.t71                         1.8
+xdut.xext.rst_n.t3                           0
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t70                         1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t2      6.6542e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t2     6.59324e-07
+xdut.xext.vpwr.t676                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t5     4.71194e-07
+xdut.xext.vpwr.t304                        1.8
+xdut.xext.vpwr.t303                        1.8
+xdut.xext.u_s2p.u_sr1.in0_i.t4     7.07585e-07
+xdut.xext.vgnd.t198                2.18906e-07
+xdut.xext.vgnd.t332                2.22282e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t1     8.46879e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t384                        1.8
+xdut.xext.vpwr.t383                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t554                        1.8
+xdut.xext.vpwr.t553                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t1     8.08824e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t200                        1.8
+xdut.xext.vpwr.t199                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t4     6.18623e-07
+xdut.xext.vgnd.t306                 2.0635e-07
+xdut.xext.vgnd.t312                2.07866e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t0     5.94382e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t464                2.23414e-07
+xdut.xext.u_p2s.u_dff_act.d.t2     2.18466e-06
+xdut.xext.u_p2s.u_active_d.a.t3             1.8
+xdut.xext.vpwr.t137                        1.8
+xdut.xext.vpwr.t152                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t28                          0
+xdut.xext.vgnd.t429                2.42804e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t3     7.62237e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t5     7.51332e-07
+xdut.xext.vpwr.t668                        1.8
+xdut.xext.u_p2s.u_dff_act.d.t0     2.19938e-06
+xdut.xext.vpwr.t136                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t28                            0
+xdut.xext.vgnd.t2                  1.69258e-07
+xdut.xext.vpwr.t77                         1.8
+xdut.xext.rst_n.t33                          0
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t76                         1.8
+xdut.xext.u_s2p.u_pd3.u_mux.y.t1     8.69354e-07
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t510                        1.8
+xdut.xext.vpwr.t509                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t182                        1.8
+xdut.xext.vpwr.t181                        1.8
+xdut.xext.vgnd.t50                  6.8528e-08
+xdut.xext.vgnd.t49                 7.92994e-08
+xdut.xext.u_p2s.u_do_load.a.t2             1.8
+xdut.xext.vgnd.t475                8.13399e-08
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t1     5.85977e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t678                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t4     6.09115e-07
+xdut.xext.vgnd.t257                1.98694e-07
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t413                2.05907e-07
+xdut.xext.u_mux_sd.u_tri1.y.t0             1.8
+xdut.xext.vpwr.t609                        1.8
+xdut.xext.vpwr.t79                         1.8
+xdut.xext.rst_n.t43                          0
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t78                         1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t5     7.08901e-07
+xdut.xext.vgnd.t371                1.92548e-07
+xdut.xext.u_p2s.u_bs2.q_o.t1       8.25321e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t210                        1.8
+xdut.xext.vpwr.t209                        1.8
+xdut.xext.vpwr.t53                         1.8
+xdut.xext.rst_n.t5                           0
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t52                         1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t3     5.97292e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t3     6.72681e-07
+xdut.xext.vgnd.t393                1.92333e-07
+xdut.xext.u_p2s.u_done.a.t0                1.8
+xdut.xext.vpwr.t147                        1.8
+xdut.xext.vpwr.t146                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t160                3.91233e-08
+xdut.xext.vgnd.t159                4.07434e-08
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t3     5.12935e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t3     5.83593e-07
+xdut.xext.vgnd.t392                1.04386e-07
+xdut.xext.u_p2s.u_bs1.q_o.t3       6.55121e-07
+xdut.xext.vpwr.t174                        1.8
+xdut.xext.vpwr.t173                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t1      9.0092e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t516                        1.8
+xdut.xext.vpwr.t515                        1.8
+xdut.xext.vpwr.t244                        1.8
+xdut.xext.u_p2s.u_cnt_eq3.y.t3     5.55917e-07
+xdut.xext.u_p2s.u_done.a.t2                1.8
+xdut.xext.vpwr.t243                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t2     4.56047e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t4     5.18255e-07
+xdut.xext.vgnd.t415                4.16787e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t0      5.6259e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t92                 1.55782e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t30                            0
+xdut.xext.vgnd.t22                 2.73103e-07
+xdut.xext.vgnd.t21                 2.75156e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t574                        1.8
+xdut.xext.vpwr.t573                        1.8
+xdut.xext.vgnd.t79                 1.70097e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t524                        1.8
+xdut.xext.vpwr.t523                        1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_p2s.u_do_load.y.t2     5.60526e-07
+xdut.xext.vgnd.t186                8.13591e-08
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t1     5.42416e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t505                 1.7192e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t228                1.73693e-07
+xdut.xext.vgnd.t232                1.74644e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t434                        1.8
+xdut.xext.vpwr.t433                        1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t12     7.08901e-07
+xdut.xext.vgnd.t245                2.51652e-07
+xdut.xext.vgnd.t244                2.55116e-07
+xdut.xext.vpwr.t97                         1.8
+xdut.xext.rst_n.t47                          0
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t96                         1.8
+xdut.xext.u_s2p.u_sr0.u_mux.y.t2     7.12464e-07
+xdut.xext.vgnd.t320                2.22139e-07
+xdut.xext.vgnd.t330                2.23361e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t0                           0
+xdut.xext.vgnd.t375                 1.4198e-07
+xdut.xext.u_mux_sv.u_tri1.y.t3             1.8
+xdut.xext.u_mux_sv.u_tri1.enb.t3      6.0156e-07
+xdut.xext.vpwr.t598                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t2     6.78671e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t4     7.51332e-07
+xdut.xext.vgnd.t478                2.66763e-07
+xdut.xext.u_s2p.u_c1_t1.a.t2       7.05513e-07
+xdut.xext.vgnd.t207                2.18145e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t83                 1.70172e-07
+xdut.xext.vgnd.t82                 1.70816e-07
+xdut.xext.vpwr.t380                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t5     6.76757e-07
+xdut.xext.u_s2p.u_c1_t2.y.t0               1.8
+xdut.xext.vpwr.t379                        1.8
+xdut.xext.vpwr.t63                         1.8
+xdut.xext.rst_n.t21                          0
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t62                         1.8
+xdut.xext.u_s2p.u_sr1.in1_i.t1     8.77025e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t578                        1.8
+xdut.xext.vpwr.t577                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t5     5.82452e-07
+xdut.xext.vpwr.t168                        1.8
+xdut.xext.vpwr.t167                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t2                           0
+xdut.xext.vgnd.t386                1.57096e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t626                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t27                            0
+xdut.xext.vpwr.t25                         1.8
+xdut.xext.vpwr.t24                         1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t14                            0
+xdut.xext.vgnd.t31                 2.08872e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t0     5.75401e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t230                1.67842e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t178                5.89144e-08
+xdut.xext.vgnd.t177                6.07204e-08
+xdut.xext.vgnd.t1                  8.35574e-08
+xdut.xext.u_s2p.u_sr1.in1_i.t6     6.88568e-07
+xdut.xext.vgnd.t44                 2.25743e-07
+xdut.xext.vgnd.t337                2.30815e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t550                        1.8
+xdut.xext.vpwr.t549                        1.8
+xdut.xext.vpwr.t131                        1.8
+xdut.xext.vpwr.t130                        1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t2     7.08901e-07
+xdut.xext.vgnd.t248                1.87135e-07
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t18     7.08901e-07
+xdut.xext.vpwr.t670                        1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t15     7.08901e-07
+xdut.xext.vgnd.t459                2.59078e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t0     6.61727e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t641                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t442                        1.8
+xdut.xext.vpwr.t441                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t144                1.63708e-08
+xdut.xext.vgnd.t143                1.80928e-08
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t32                          0
+xdut.xext.vgnd.t436                1.95074e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t1     6.80247e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t662                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t2     4.34676e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t4      4.9095e-07
+xdut.xext.vgnd.t380                1.93341e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t23                            0
+xdut.xext.vpwr.t5                          1.8
+xdut.xext.vpwr.t4                          1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t296                        1.8
+xdut.xext.vpwr.t295                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t5     6.57511e-07
+xdut.xext.vpwr.t486                        1.8
+xdut.xext.vpwr.t485                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t269                2.75828e-07
+xdut.xext.vgnd.t268                2.76143e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t52                          0
+xdut.xext.vgnd.t481                2.25465e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t5     5.85966e-07
+xdut.xext.vpwr.t396                        1.8
+xdut.xext.vpwr.t395                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t4     5.19125e-07
+xdut.xext.vgnd.t133                1.09331e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t1     6.48071e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t506                2.75023e-07
+xdut.xext.vgnd.t71                 1.11902e-07
+xdut.xext.vgnd.t70                 1.17826e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t42                          0
+xdut.xext.vgnd.t451                1.99119e-07
+xdut.xext.vpwr.t356                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t5     6.54591e-07
+xdut.xext.u_s2p.u_c0_t2.y.t1               1.8
+xdut.xext.vpwr.t355                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.t1     7.26874e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t278                        1.8
+xdut.xext.vpwr.t277                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t4                             0
+xdut.xext.vgnd.t34                 1.81731e-07
+xdut.xext.vgnd.t33                 1.83458e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t0      5.8966e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t352                1.84497e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t5     5.90891e-07
+xdut.xext.vpwr.t398                        1.8
+xdut.xext.vpwr.t397                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t2     6.89234e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t2     6.79665e-07
+xdut.xext.vpwr.t635                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t0     5.41725e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t495                1.70161e-07
+xdut.xext.vpwr.t178                        1.8
+xdut.xext.vpwr.t177                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t576                        1.8
+xdut.xext.vpwr.t575                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t520                        1.8
+xdut.xext.vpwr.t519                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t4     4.71194e-07
+xdut.xext.vgnd.t181                6.13889e-08
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t17     7.08901e-07
+xdut.xext.vpwr.t402                        1.8
+xdut.xext.vpwr.t401                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t344                2.14084e-07
+xdut.xext.vgnd.t343                2.15204e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t0     5.37346e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t109                1.29417e-07
+xdut.xext.vgnd.t108                1.30625e-07
+xdut.xext.vpwr.t103                        1.8
+xdut.xext.rst_n.t37                          0
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t102                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t3      6.7455e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t5     6.58423e-07
+xdut.xext.vpwr.t630                        1.8
+xdut.xext.u_p2s.u_active_d.a.t2             1.8
+xdut.xext.vgnd.t76                 7.07544e-08
+xdut.xext.vgnd.t75                 7.12523e-08
+xdut.xext.u_s2p.u_c1_t2.y.t1               1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t4     6.76757e-07
+xdut.xext.vgnd.t490                2.18631e-07
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t0     6.13331e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t645                        1.8
+xdut.xext.u_p2s.u_dff_act.d.t1     1.70247e-06
+xdut.xext.vgnd.t486                7.12325e-08
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t5     4.34583e-07
+xdut.xext.vpwr.t262                        1.8
+xdut.xext.vpwr.t261                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t1     6.38542e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t485                2.69136e-07
+xdut.xext.vpwr.t59                         1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t0             1.8
+xdut.xext.vpwr.t58                         1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t5     6.88107e-07
+xdut.xext.vpwr.t446                        1.8
+xdut.xext.vpwr.t445                        1.8
+xdut.xext.u_s2p.u_pd3.u_mux.y.t0     5.97876e-07
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t315                1.92971e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_d.y             1.8
+xdut.xext.u_s2p.u_dff_cnt0.d.t4     1.99039e-06
+xdut.xext.vpwr.t352                        1.8
+xdut.xext.vpwr.t351                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t97                 1.60917e-07
+xdut.xext.u_s2p.u_c0_t1.y.t0               1.8
+xdut.xext.u_s2p.serial_valid_i.t17     6.03783e-07
+xdut.xext.vpwr.t322                        1.8
+xdut.xext.vpwr.t321                        1.8
+xdut.xext.u_s2p.u_sr0.in0_i.t3     7.15436e-07
+xdut.xext.vpwr.t512                        1.8
+xdut.xext.vpwr.t511                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t19                            0
+xdut.xext.vpwr.t15                         1.8
+xdut.xext.vpwr.t14                         1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t3     5.81854e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t3     6.59324e-07
+xdut.xext.vgnd.t499                1.70606e-07
+xdut.xext.u_mux_sd.u_tri1.y.t2             1.8
+xdut.xext.u_mux_sd.u_tri1.enb.t2     6.04455e-07
+xdut.xext.vgnd.t395                1.20995e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t494                        1.8
+xdut.xext.vpwr.t493                        1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t590                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t552                        1.8
+xdut.xext.vpwr.t551                        1.8
+xdut.xext.u_p2s.u_bs2.q_o.t0       5.53843e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t117                1.45915e-07
+xdut.xext.vgnd.t116                1.46568e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t2     7.36758e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t2     7.26128e-07
+xdut.xext.vpwr.t633                        1.8
+xdut.xext.vgnd.t66                 6.92473e-08
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t4                           0
+xdut.xext.vgnd.t387                1.02329e-07
+xdut.xext.u_p2s.u_bs1.q_o.t2       6.55121e-07
+xdut.xext.vgnd.t54                 1.65452e-07
+xdut.xext.vgnd.t91                  1.6821e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t3      7.4117e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t5     7.26128e-07
+xdut.xext.vpwr.t648                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t0     6.29442e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t30                 2.21514e-07
+xdut.xext.vgnd.t318                2.22882e-07
+xdut.xext.u_p2s.u_done.a.t1                1.8
+xdut.xext.u_p2s.u_cnt_eq3.y.t2     5.55917e-07
+xdut.xext.vgnd.t461                7.11248e-08
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t5     5.81754e-07
+xdut.xext.vpwr.t166                        1.8
+xdut.xext.vpwr.t165                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t358                1.93203e-07
+xdut.xext.vgnd.t357                1.94641e-07
+xdut.xext.vpwr.t107                        1.8
+xdut.xext.rst_n.t13                          0
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t106                        1.8
+xdut.xext.u_s2p.u_sr1.u_mux.y.t3     6.98338e-07
+xdut.xext.vpwr.t564                        1.8
+xdut.xext.vpwr.t563                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t326                2.24486e-07
+xdut.xext.vgnd.t325                2.25342e-07
+xdut.xext.u_s2p.u_c0_t2.a.t1               1.8
+xdut.xext.u_s2p.serial_valid_i.t15     6.03783e-07
+xdut.xext.vpwr.t324                        1.8
+xdut.xext.vpwr.t323                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t4     5.85966e-07
+xdut.xext.vgnd.t238                 1.7129e-07
+xdut.xext.vgnd.t265                2.75834e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t46                          0
+xdut.xext.vgnd.t467                2.24092e-07
+xdut.xext.u_p2s.u_bs1.u_mux.y.t1     8.31836e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t194                        1.8
+xdut.xext.vpwr.t193                        1.8
+xdut.xext.vpwr.t81                         1.8
+xdut.xext.rst_n.t59                          0
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t80                         1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t13                            0
+xdut.xext.vpwr.t7                          1.8
+xdut.xext.vpwr.t6                          1.8
+xdut.xext.u_mux_sv.u_tri1.y.t1             1.8
+xdut.xext.vgnd.t379                1.18033e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.y.t3     6.16855e-07
+xdut.xext.vpwr.t216                        1.8
+xdut.xext.vpwr.t215                        1.8
+xdut.xext.u_s2p.u_sr1.in1_i.t3     6.88568e-07
+xdut.xext.vpwr.t542                        1.8
+xdut.xext.vpwr.t541                        1.8
+xdut.xext.u_s2p.u_c0_t2.y.t2               1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t4     6.54591e-07
+xdut.xext.vgnd.t469                 2.1319e-07
+xdut.xext.u_s2p.u_pd1.u_mux.y.t1     9.37562e-07
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t470                        1.8
+xdut.xext.vpwr.t469                        1.8
+xdut.xext.u_s2p.u_sr1.in1_i.t0     6.05547e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t361                 2.0117e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t20                          0
+xdut.xext.vgnd.t420                4.74093e-08
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t4     5.82452e-07
+xdut.xext.vgnd.t88                 1.71501e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t3     6.02784e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t5     5.83593e-07
+xdut.xext.vpwr.t614                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t258                        1.8
+xdut.xext.vpwr.t257                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t4     5.90891e-07
+xdut.xext.vgnd.t239                 1.8057e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_p2s.u_do_load.y.t9     5.60526e-07
+xdut.xext.vgnd.t417                1.25382e-07
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t0     5.65538e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t431                1.93728e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t26                            0
+xdut.xext.vgnd.t24                 2.58155e-07
+xdut.xext.vgnd.t23                 2.60837e-07
+xdut.xext.u_s2p.serial_i.t5        6.05181e-07
+xdut.xext.vpwr.t320                        1.8
+xdut.xext.vpwr.t319                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t5     5.97193e-07
+xdut.xext.vpwr.t580                        1.8
+xdut.xext.vpwr.t579                        1.8
+xdut.xext.vpwr.t141                        1.8
+xdut.xext.vpwr.t140                        1.8
+xdut.xext.vgnd.t340                2.09295e-07
+xdut.xext.vgnd.t339                2.11107e-07
+xdut.xext.vgnd.t59                 8.59593e-08
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t454                        1.8
+xdut.xext.vpwr.t453                        1.8
+xdut.xext.vpwr.t101                        1.8
+xdut.xext.rst_n.t27                          0
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t100                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t364                        1.8
+xdut.xext.vpwr.t363                        1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t489                2.75418e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t1     5.50855e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t423                1.83825e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t3     7.08566e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t5     6.89387e-07
+xdut.xext.vpwr.t616                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_d.y             1.8
+xdut.xext.vpwr.t386                        1.8
+xdut.xext.vpwr.t385                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t2     6.57604e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t4     7.26128e-07
+xdut.xext.vgnd.t439                2.45549e-07
+xdut.xext.vpwr.t202                        1.8
+xdut.xext.vpwr.t201                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.t2     6.09208e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t4     6.79665e-07
+xdut.xext.vgnd.t446                1.97363e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t272                2.76543e-07
+xdut.xext.vgnd.t271                2.72645e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_p2s.u_do_load.y.t11     5.60526e-07
+xdut.xext.vpwr.t310                        1.8
+xdut.xext.vpwr.t309                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t3     6.76123e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t3     7.51332e-07
+xdut.xext.vgnd.t473                2.65728e-07
+xdut.xext.u_s2p.u_c0_t1.b.t1               1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t3     6.54591e-07
+xdut.xext.vpwr.t354                        1.8
+xdut.xext.vpwr.t353                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.d.t3     1.99039e-06
+xdut.xext.vgnd.t214                1.44806e-07
+xdut.xext.vgnd.t213                1.39681e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t22                            0
+xdut.xext.vgnd.t5                  1.52429e-07
+xdut.xext.vgnd.t4                  1.54907e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t368                        1.8
+xdut.xext.vpwr.t367                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t176                5.57448e-08
+xdut.xext.vgnd.t175                5.70065e-08
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t4     6.57511e-07
+xdut.xext.vgnd.t300                2.47208e-07
+xdut.xext.u_s2p.serial_valid_i.t16     6.03783e-07
+xdut.xext.vgnd.t191                2.12045e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t390                        1.8
+xdut.xext.vpwr.t389                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t3     5.54853e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t5     5.38417e-07
+xdut.xext.vpwr.t649                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t206                        1.8
+xdut.xext.vpwr.t205                        1.8
+rx_p_data_2                        6.59581e-07
+xdut.xext.vpwr.t113                        1.8
+xdut.xext.vpwr.t112                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t591                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t9                             0
+xdut.xext.vpwr.t13                         1.8
+xdut.xext.vpwr.t12                         1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t496                        1.8
+xdut.xext.vpwr.t495                        1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t14     7.08901e-07
+xdut.xext.vpwr.t653                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.t0     4.55396e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t163                 4.7841e-08
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t462                        1.8
+xdut.xext.vpwr.t461                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t1     6.57315e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t638                        1.8
+xdut.xext.u_p2s.u_bs2.q_o.t3       6.36865e-07
+xdut.xext.vpwr.t198                        1.8
+xdut.xext.vpwr.t197                        1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t11     6.03783e-07
+xdut.xext.vpwr.t328                        1.8
+xdut.xext.vpwr.t327                        1.8
+xdut.xext.u_s2p.u_drdy_d.a.t0              1.8
+xdut.xext.u_s2p.u_c1_t1.a.t5       7.05513e-07
+xdut.xext.vpwr.t344                        1.8
+xdut.xext.vpwr.t343                        1.8
+xdut.xext.u_s2p.u_pd3.u_mux.y.t3     6.80898e-07
+xdut.xext.vpwr.t508                        1.8
+xdut.xext.vpwr.t507                        1.8
+xdut.xext.u_s2p.u_c0_t2.a.t0               1.8
+xdut.xext.u_s2p.serial_valid_i.t14     6.03783e-07
+xdut.xext.vgnd.t196                2.01921e-07
+xdut.xext.vgnd.t195                2.04885e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t436                        1.8
+xdut.xext.vpwr.t435                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t359                1.99015e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t321                2.23968e-07
+xdut.xext.vgnd.t94                 1.57975e-07
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t16     7.08901e-07
+xdut.xext.vgnd.t243                2.69864e-07
+xdut.xext.vgnd.t242                2.72837e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t0     6.40982e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t664                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t36                          0
+xdut.xext.vgnd.t443                2.17417e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t5     5.70312e-07
+xdut.xext.vpwr.t188                        1.8
+xdut.xext.vpwr.t187                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t208                        1.8
+xdut.xext.vpwr.t207                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t1     8.43047e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t370                        1.8
+xdut.xext.vpwr.t369                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t4     4.34583e-07
+xdut.xext.vgnd.t146                2.23035e-08
+xdut.xext.vgnd.t149                2.45958e-08
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t4     7.08901e-07
+xdut.xext.vpwr.t589                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t1             1.8
+xdut.xext.vgnd.t385                2.60097e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t5     5.72874e-07
+xdut.xext.vpwr.t190                        1.8
+xdut.xext.vpwr.t189                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t4     6.88107e-07
+xdut.xext.vgnd.t274                2.76568e-07
+xdut.xext.u_s2p.u_sr1.in1_i.t5     6.88568e-07
+xdut.xext.vpwr.t544                        1.8
+xdut.xext.vpwr.t543                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t276                        1.8
+xdut.xext.vpwr.t275                        1.8
+xdut.xext.vpwr.t67                         1.8
+xdut.xext.rst_n.t41                          0
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t66                         1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t0     5.86668e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t680                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t3     6.03783e-07
+xdut.xext.vpwr.t332                        1.8
+xdut.xext.vpwr.t331                        1.8
+xdut.xext.u_s2p.u_sr0.in0_i.t2     7.15436e-07
+xdut.xext.vgnd.t316                2.22002e-07
+xdut.xext.u_p2s.u_cnt1_d.b.t2              1.8
+xdut.xext.u_p2s.u_dff_cnt1.q.t4     5.52817e-07
+xdut.xext.vgnd.t153                 7.0838e-08
+xdut.xext.vgnd.t170                7.87418e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t3     5.39614e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t5     5.18255e-07
+xdut.xext.vpwr.t629                        1.8
+xdut.xext.u_mux_sd.u_tri1.y.t3             1.8
+xdut.xext.u_mux_sd.u_tri1.enb.t3     6.04455e-07
+xdut.xext.vpwr.t613                        1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t655                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t219                1.46773e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t18                            0
+xdut.xext.vgnd.t13                 5.05972e-08
+xdut.xext.vgnd.t305                2.05292e-07
+xdut.xext.u_p2s.u_dff_cnt0.q.t6     5.38417e-07
+xdut.xext.u_p2s.u_cnt1_d.b.t0              1.8
+xdut.xext.vgnd.t152                7.97735e-08
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_p2s.u_do_load.y.t5     5.60526e-07
+xdut.xext.vgnd.t369                8.64426e-08
+xdut.xext.vpwr.t93                         1.8
+xdut.xext.rst_n.t9                           0
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t92                         1.8
+xdut.xext.vgnd.t231                1.64779e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t341                2.13606e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t0     6.13063e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t426                2.40741e-07
+xdut.xext.vpwr.t125                        1.8
+xdut.xext.vpwr.t124                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t1      7.7205e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t220                        1.8
+xdut.xext.vpwr.t219                        1.8
+xdut.xext.u_s2p.u_c0_t1.b.t0               1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t2     6.54591e-07
+xdut.xext.vgnd.t216                2.04858e-07
+xdut.xext.vgnd.t215                 2.0758e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.t4     5.81754e-07
+xdut.xext.vgnd.t87                 1.70593e-07
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_p2s.u_do_load.y.t4     5.60526e-07
+xdut.xext.vpwr.t587                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.t1     6.17475e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t449                2.49603e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t221                1.54389e-07
+xdut.xext.vgnd.t222                1.59237e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t12                          0
+xdut.xext.vgnd.t401                1.98106e-07
+xdut.xext.u_s2p.u_sr1.u_mux.y.t2     6.98338e-07
+xdut.xext.vgnd.t350                2.10507e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t233                1.77843e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t5     6.78578e-07
+xdut.xext.vpwr.t466                        1.8
+xdut.xext.vpwr.t465                        1.8
+rx_data_ready_o                    6.09849e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t420                        1.8
+xdut.xext.vpwr.t419                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t58                          0
+xdut.xext.vgnd.t498                2.76735e-07
+xdut.xext.u_p2s.u_bs1.u_mux.y.t0     5.60358e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t105                1.53658e-07
+xdut.xext.u_p2s.u_bs2.u_mux.y.t2     6.16855e-07
+xdut.xext.vgnd.t120                1.32777e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t12                            0
+xdut.xext.vgnd.t7                  1.25904e-07
+xdut.xext.vgnd.t6                  1.29017e-07
+xdut.xext.u_s2p.u_sr1.in1_i.t2     6.88568e-07
+xdut.xext.vgnd.t202                1.71104e-07
+xdut.xext.vgnd.t335                  1.774e-07
+xdut.xext.u_s2p.u_pd1.u_mux.y.t0     6.66084e-07
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t289                2.59411e-07
+xdut.xext.vpwr.t55                         1.8
+xdut.xext.rst_n.t11                          0
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t54                         1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t147                2.76055e-08
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.t1     4.79089e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t403                1.13047e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t1     5.90189e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t620                        1.8
+xdut.xext.u_p2s.u_bs2.in0_i.t1     7.95534e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t230                        1.8
+xdut.xext.vpwr.t229                        1.8
+xdut.xext.u_s2p.u_c1_t1.a.t4       7.05513e-07
+xdut.xext.vgnd.t210                2.17628e-07
+xdut.xext.vgnd.t209                2.18442e-07
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t7     7.08901e-07
+xdut.xext.vpwr.t406                        1.8
+xdut.xext.vpwr.t405                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t1     9.14584e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t472                        1.8
+xdut.xext.vpwr.t471                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t2     5.45737e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t2     5.38417e-07
+xdut.xext.vpwr.t634                        1.8
+xdut.xext.u_s2p.serial_i.t4        6.05181e-07
+xdut.xext.vgnd.t190                1.92084e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.t4     5.97193e-07
+xdut.xext.vgnd.t356                1.88787e-07
+xdut.xext.vgnd.t362                1.89949e-07
+xdut.xext.vpwr.t346                        1.8
+xdut.xext.u_s2p.u_c1_t1.b.t3               1.8
+xdut.xext.u_s2p.u_c1_t1.y.t2               1.8
+xdut.xext.vpwr.t345                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.q.t1     7.41274e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t300                        1.8
+xdut.xext.vpwr.t299                        1.8
+xdut.xext.vgnd.t64                 1.28686e-07
+xdut.xext.vgnd.t279                2.63901e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t26                          0
+xdut.xext.vgnd.t428                2.13037e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t1     5.84871e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t405                2.18533e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t3     7.20425e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t5     7.12464e-07
+xdut.xext.vpwr.t667                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t204                        1.8
+xdut.xext.vpwr.t203                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.t0     5.71569e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t224                1.63641e-07
+xdut.xext.vgnd.t223                1.64551e-07
+xdut.xext.vgnd.t111                1.35066e-07
+xdut.xext.vgnd.t110                1.34326e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_p2s.u_do_load.y.t10     5.60526e-07
+xdut.xext.vgnd.t184                1.48904e-07
+xdut.xext.u_s2p.u_sr2.u_mux.y.t1     8.61138e-07
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t586                        1.8
+xdut.xext.vpwr.t585                        1.8
+xdut.xext.u_p2s.u_cnt_eq3.a.t2             1.8
+xdut.xext.u_p2s.u_dff_cnt1.q.t3     5.52817e-07
+xdut.xext.vpwr.t288                        1.8
+xdut.xext.vpwr.t287                        1.8
+xdut.xext.vpwr.t266                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.t3     5.38417e-07
+xdut.xext.u_p2s.u_cnt_eq3.a.t0             1.8
+xdut.xext.vpwr.t265                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.t1     4.31158e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t452                6.10436e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t5     4.55954e-07
+xdut.xext.vpwr.t282                        1.8
+xdut.xext.vpwr.t281                        1.8
+xdut.xext.vpwr.t145                        1.8
+xdut.xext.vpwr.t144                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t256                        1.8
+xdut.xext.vpwr.t255                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t113                1.39547e-07
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t628                        1.8
+xdut.xext.vgnd.t43                 2.29248e-07
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t5     6.03783e-07
+xdut.xext.vgnd.t370                1.80754e-07
+xdut.xext.vpwr.t240                        1.8
+xdut.xext.u_p2s.u_cnt_eq3.a.t6             1.8
+xdut.xext.vpwr.t239                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t3     5.18243e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t5      4.9095e-07
+xdut.xext.vpwr.t604                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t8                             0
+xdut.xext.vgnd.t11                 3.04974e-08
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t456                2.58512e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t0      5.7709e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t663                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t307                2.09515e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t285                2.70738e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t3     6.53192e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t3     7.26128e-07
+xdut.xext.vgnd.t434                2.43717e-07
+xdut.xext.u_p2s.u_bs2.q_o.t2       6.36865e-07
+xdut.xext.vgnd.t56                 1.48477e-07
+xdut.xext.vgnd.t107                  1.511e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t10     6.03783e-07
+xdut.xext.vgnd.t197                 2.2064e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t255                 2.0248e-07
+xdut.xext.u_s2p.u_pd3.u_mux.y.t2     6.80898e-07
+xdut.xext.vgnd.t314                2.02869e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t5     6.76024e-07
+xdut.xext.vpwr.t464                        1.8
+xdut.xext.vpwr.t463                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t0     6.92323e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t681                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t267                 2.7614e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t2     6.36858e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t4     7.12464e-07
+xdut.xext.vgnd.t477                2.24541e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t4     5.70312e-07
+xdut.xext.vgnd.t102                1.59193e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_p2s.u_do_load.y.t16     5.60526e-07
+xdut.xext.vpwr.t669                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t115                1.43448e-07
+xdut.xext.u_s2p.u_pd0.u_mux.y.t1      9.5251e-07
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t450                        1.8
+xdut.xext.vpwr.t449                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t3     5.86065e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t3     6.58423e-07
+xdut.xext.vgnd.t411                1.75338e-07
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t368                1.91179e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t25                            0
+xdut.xext.vpwr.t31                         1.8
+xdut.xext.vpwr.t30                         1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t4     5.72874e-07
+xdut.xext.vgnd.t103                 1.6222e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t482                        1.8
+xdut.xext.vpwr.t481                        1.8
+xdut.xext.u_s2p.u_sr1.in1_i.t4     6.88568e-07
+xdut.xext.vgnd.t200                 2.0216e-07
+xdut.xext.vgnd.t336                 2.0661e-07
+xdut.xext.vpwr.t270                        1.8
+xdut.xext.vpwr.t269                        1.8
+xdut.xext.u_s2p.u_c1_t1.y.t1               1.8
+xdut.xext.u_s2p.u_c1_t1.b.t2               1.8
+xdut.xext.vgnd.t487                2.18534e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t162                4.36745e-08
+xdut.xext.vgnd.t161                4.57499e-08
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t40                          0
+xdut.xext.vgnd.t450                6.26811e-08
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.t2     5.82544e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t4     6.59324e-07
+xdut.xext.vgnd.t501                1.70913e-07
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t2     6.03783e-07
+xdut.xext.vgnd.t201                 1.7496e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t1     4.15918e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t422                4.62085e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t2     5.26525e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t2     5.18255e-07
+xdut.xext.vpwr.t617                        1.8
+xdut.xext.u_mux_sd.u_tri1.y.t1             1.8
+xdut.xext.vgnd.t399                1.31817e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t13     6.03783e-07
+xdut.xext.vgnd.t458                2.22526e-07
+xdut.xext.vpwr.t43                         1.8
+xdut.xext.rst_n.t61                          0
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t42                         1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t0     6.33131e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t640                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t8                           0
+xdut.xext.vgnd.t389                2.08487e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t1     6.38634e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t661                        1.8
+xdut.xext.vgnd.t53                  1.6852e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.t0     5.00572e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t123                 9.2643e-08
+xdut.xext.vgnd.t122                9.33418e-08
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t366                 8.4413e-08
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t5     6.28915e-07
+xdut.xext.vpwr.t562                        1.8
+xdut.xext.vpwr.t561                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.t4     6.78578e-07
+xdut.xext.vgnd.t287                2.67956e-07
+xdut.xext.u_p2s.u_dff_cnt1.q.t5     5.52817e-07
+xdut.xext.vpwr.t286                        1.8
+xdut.xext.vpwr.t285                        1.8
+xdut.xext.u_p2s.u_do_load.y.t1     7.48983e-07
+xdut.xext.u_p2s.u_do_load.a.t4             1.8
+xdut.xext.vpwr.t306                        1.8
+xdut.xext.vpwr.t305                        1.8
+xdut.xext.u_p2s.u_cnt1_d.b.t1              1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.t7     5.38417e-07
+xdut.xext.vpwr.t674                        1.8
+xdut.xext.vpwr.t362                        1.8
+xdut.xext.vpwr.t361                        1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t10                          0
+xdut.xext.vgnd.t400                1.10013e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t21                            0
+xdut.xext.vpwr.t21                         1.8
+xdut.xext.vpwr.t20                         1.8
+xdut.xext.u_s2p.u_dff_drdy.u_inv_d.y             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t11     7.08901e-07
+xdut.xext.vpwr.t400                        1.8
+xdut.xext.vpwr.t399                        1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t6     7.08901e-07
+xdut.xext.vgnd.t246                2.25858e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.t0     6.43106e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t290                 2.3642e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t0     4.22042e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t430                 5.2127e-08
+xdut.xext.u_p2s.u_bs2.in0_i.t0     5.24056e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t131                1.16128e-07
+xdut.xext.vgnd.t130                1.16531e-07
+xdut.xext.u_p2s.u_dff_cnt1.q.t0     4.69796e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t169                6.18668e-08
+xdut.xext.vgnd.t179                6.22977e-08
+xdut.xext.u_p2s.u_dff_act.u_inv_d.y             1.8
+xdut.xext.vpwr.t250                        1.8
+xdut.xext.vpwr.t249                        1.8
+xdut.xext.u_s2p.u_sr0.in0_i.t5     7.15436e-07
+xdut.xext.vpwr.t514                        1.8
+xdut.xext.vpwr.t513                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t366                        1.8
+xdut.xext.vpwr.t365                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t1      5.9673e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t484                 2.2537e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t112                1.37592e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t5     5.47339e-07
+xdut.xext.vpwr.t212                        1.8
+xdut.xext.vpwr.t211                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t2     6.53978e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t2     6.45611e-07
+xdut.xext.vpwr.t657                        1.8
+xdut.xext.u_p2s.u_bs2.u_mux.y.t1     8.05311e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t218                        1.8
+xdut.xext.vpwr.t217                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.y.t0      5.8966e-07
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t365                1.82136e-07
+xdut.xext.u_p2s.u_dff_cnt1.q.t2     5.52817e-07
+xdut.xext.vgnd.t168                6.61403e-08
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_bs3.u_mux.y.t3     5.75098e-07
+xdut.xext.vpwr.t236                        1.8
+xdut.xext.vpwr.t235                        1.8
+xdut.xext.u_p2s.u_cnt_eq3.a.t1             1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.t2     5.38417e-07
+xdut.xext.vgnd.t460                6.80731e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t1     5.74535e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t660                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_d.y             1.8
+xdut.xext.vpwr.t570                        1.8
+xdut.xext.vpwr.t569                        1.8
+xdut.xext.vpwr.t412                        1.8
+xdut.xext.vpwr.t411                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.t4     4.55954e-07
+xdut.xext.vgnd.t165                4.60647e-08
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_d.y             1.8
+xdut.xext.u_p2s.u_dff_cnt1.d.t4     7.45072e-08
+xdut.xext.vpwr.t284                        1.8
+xdut.xext.vpwr.t283                        1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t145                 2.4771e-08
+xdut.xext.vgnd.t68                 7.78532e-08
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t0     6.29123e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t612                        1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t9     7.08901e-07
+xdut.xext.vgnd.t419                2.31647e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t2     7.05234e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t2     6.98338e-07
+xdut.xext.vpwr.t632                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.t1     3.94547e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t390                2.54243e-08
+xdut.xext.u_p2s.u_cnt_eq3.a.t5             1.8
+xdut.xext.vgnd.t470                8.05499e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t3     6.56533e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t5     6.45611e-07
+xdut.xext.vpwr.t666                        1.8
+xdut.xext.u_mux_sv.u_tri1.enb.t1     7.90016e-07
+xdut.xext.vpwr.t39                         1.8
+xdut.xext.vpwr.t38                         1.8
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t1     6.79407e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t248                        1.8
+xdut.xext.vpwr.t247                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t2     5.72967e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t4     6.45611e-07
+xdut.xext.vgnd.t476                1.61133e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t3     7.12574e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t5     6.98338e-07
+xdut.xext.vpwr.t647                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t416                        1.8
+xdut.xext.vpwr.t415                        1.8
+xdut.xext.vpwr.t334                        1.8
+xdut.xext.u_s2p.u_c0_t1.b.t3               1.8
+xdut.xext.u_s2p.u_c0_t1.y.t2               1.8
+xdut.xext.vpwr.t333                        1.8
+xdut.xext.vpwr.t127                        1.8
+xdut.xext.vpwr.t126                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t5     6.24907e-07
+xdut.xext.vpwr.t506                        1.8
+xdut.xext.vpwr.t505                        1.8
+xdut.xext.vpwr.t222                        1.8
+xdut.xext.vpwr.t221                        1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_p2s.u_do_load.y.t7     5.60526e-07
+xdut.xext.vpwr.t312                        1.8
+xdut.xext.vpwr.t311                        1.8
+xdut.xext.u_s2p.u_pd0.u_mux.y.t3     7.64054e-07
+xdut.xext.vpwr.t448                        1.8
+xdut.xext.vpwr.t447                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t4     6.76024e-07
+xdut.xext.vgnd.t286                2.65155e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.t2       6.882e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t4     7.64998e-07
+xdut.xext.vgnd.t502                 2.7619e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t488                 1.6858e-07
+xdut.xext.vpwr.t41                         1.8
+xdut.xext.rst_n.t57                          0
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t40                         1.8
+xdut.xext.u_s2p.u_sr0.u_mux.y.t1      9.0092e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t534                        1.8
+xdut.xext.vpwr.t533                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.d.t0     2.34592e-06
+xdut.xext.u_s2p.u_c1_t1.y.t4               1.8
+xdut.xext.vpwr.t348                        1.8
+xdut.xext.vpwr.t347                        1.8
+xdut.xext.vgnd.t218                1.36914e-07
+xdut.xext.u_s2p.u_pd0.u_mux.y.t0     6.81032e-07
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t276                 2.7441e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t2     6.40745e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t2      6.2812e-07
+xdut.xext.vpwr.t594                        1.8
+xdut.xext.vpwr.t119                        1.8
+xdut.xext.vpwr.t118                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t20                            0
+xdut.xext.vgnd.t20                 1.88715e-07
+xdut.xext.vgnd.t19                 1.89262e-07
+xdut.xext.u_s2p.serial_i.t3        6.05181e-07
+xdut.xext.vpwr.t318                        1.8
+xdut.xext.vpwr.t317                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.t0             1.8
+xdut.xext.clk.t24                            0
+xdut.xext.vgnd.t29                 2.22898e-07
+xdut.xext.u_s2p.u_dff_drdy.d.t10     7.08901e-07
+xdut.xext.vgnd.t240                1.92796e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t298                2.52314e-07
+xdut.xext.vgnd.t156                3.28547e-08
+xdut.xext.vpwr.t518                        1.8
+xdut.xext.vpwr.t517                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t220                 1.5267e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t0      4.0283e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t406                3.35099e-08
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t3     6.93557e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.t5     6.72681e-07
+xdut.xext.vpwr.t615                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t60                          0
+xdut.xext.vgnd.t503                1.71732e-07
+xdut.xext.u_p2s.u_bs2.in0_i.t3     6.07078e-07
+xdut.xext.vpwr.t196                        1.8
+xdut.xext.vpwr.t195                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t5     6.53092e-07
+xdut.xext.vpwr.t484                        1.8
+xdut.xext.vpwr.t483                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t2     6.29008e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t4     6.98338e-07
+xdut.xext.vgnd.t438                 2.1558e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t3     6.34511e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.t3     7.12464e-07
+xdut.xext.vgnd.t472                2.24022e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t4     6.28915e-07
+xdut.xext.vgnd.t349                 2.1706e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t1     5.61301e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t597                        1.8
+xdut.xext.vpwr.t83                         1.8
+xdut.xext.rst_n.t63                          0
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t82                         1.8
+xdut.xext.u_s2p.u_sr1.in0_i.t3     7.07585e-07
+xdut.xext.vpwr.t540                        1.8
+xdut.xext.vpwr.t539                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t2     6.69632e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t2     6.58423e-07
+xdut.xext.vpwr.t618                        1.8
+xdut.xext.vgnd.t250                1.93517e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t2     6.31005e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t2     6.20367e-07
+xdut.xext.vpwr.t631                        1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t12     6.03783e-07
+xdut.xext.vpwr.t652                        1.8
+xdut.xext.u_p2s.u_do_load.y.t0     4.77504e-07
+xdut.xext.u_p2s.u_do_load.a.t3             1.8
+xdut.xext.vgnd.t52                 6.95755e-08
+xdut.xext.vgnd.t182                7.14816e-08
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t572                        1.8
+xdut.xext.vpwr.t571                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t2     7.02289e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t2     6.89387e-07
+xdut.xext.vpwr.t603                        1.8
+xdut.xext.u_s2p.u_inc1.a.t0                1.8
+xdut.xext.u_s2p.serial_valid_i.t19     6.03783e-07
+xdut.xext.vpwr.t326                        1.8
+xdut.xext.vpwr.t325                        1.8
+xdut.xext.u_s2p.u_sr0.in0_i.t1     9.03892e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t526                        1.8
+xdut.xext.vpwr.t525                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t3     6.50327e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t5      6.2812e-07
+xdut.xext.vpwr.t605                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t1      6.2579e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t637                        1.8
+xdut.xext.u_s2p.u_c0_t1.y.t1               1.8
+xdut.xext.u_s2p.u_c0_t1.b.t2               1.8
+xdut.xext.vgnd.t462                  2.125e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t252                1.97086e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t0     5.95107e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t625                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t0     5.55981e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t6             1.8
+xdut.xext.vpwr.t639                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.y.t3     6.72682e-07
+xdut.xext.vpwr.t584                        1.8
+xdut.xext.vpwr.t583                        1.8
+xdut.xext.vgnd.t141                8.18163e-09
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t480                        1.8
+xdut.xext.vpwr.t479                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t458                        1.8
+xdut.xext.vpwr.t457                        1.8
+xdut.xext.u_s2p.u_sr0.in0_i.t4     7.15436e-07
+xdut.xext.vgnd.t317                2.74654e-07
+xdut.xext.vpwr.t61                         1.8
+xdut.xext.rst_n.t17                          0
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t60                         1.8
+xdut.xext.u_p2s.u_active_d.a.t1             1.8
+xdut.xext.vpwr.t121                        1.8
+xdut.xext.vpwr.t120                        1.8
+xdut.xext.vpwr.t292                        1.8
+xdut.xext.vpwr.t291                        1.8
+xdut.xext.u_s2p.u_c1_t1.y.t3               1.8
+xdut.xext.vgnd.t212                2.17304e-07
+xdut.xext.vgnd.t211                2.18243e-07
+xdut.xext.u_s2p.u_pd2.u_mux.y.t1     9.11076e-07
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t490                        1.8
+xdut.xext.vpwr.t489                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t4     5.47339e-07
+xdut.xext.vgnd.t118                1.36274e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_p2s.u_do_load.y.t12     5.60526e-07
+xdut.xext.vpwr.t651                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t4     6.03783e-07
+xdut.xext.vpwr.t588                        1.8
+xdut.xext.vpwr.t382                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t7     6.76757e-07
+xdut.xext.u_s2p.u_drdy_d.a.t2              1.8
+xdut.xext.vpwr.t381                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t0     5.17049e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t373                1.35667e-07
+xdut.xext.u_p2s.u_bs2.u_mux.y.t0     5.33833e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t121                1.27075e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t0     5.30283e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t463                 1.5819e-07
+xdut.xext.u_p2s.u_bs3.u_mux.y.t2     5.75098e-07
+xdut.xext.vgnd.t134                9.65431e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.t3     5.70412e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.t3     6.45611e-07
+xdut.xext.vgnd.t471                1.60053e-07
+xdut.xext.vpwr.t45                         1.8
+xdut.xext.rst_n.t45                          0
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t44                         1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t414                        1.8
+xdut.xext.vpwr.t413                        1.8
+xdut.xext.vgnd.t354                 1.8492e-07
+xdut.xext.vgnd.t353                1.87381e-07
+xdut.xext.vpwr.t105                        1.8
+xdut.xext.rst_n.t7                           0
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t104                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.d.t3     7.45072e-08
+xdut.xext.vgnd.t167                4.97984e-08
+xdut.xext.vgnd.t166                5.27786e-08
+xdut.xext.u_s2p.u_sr1.in0_i.t7     7.07585e-07
+xdut.xext.vpwr.t538                        1.8
+xdut.xext.vpwr.t537                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t2      7.5969e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t2     7.51332e-07
+xdut.xext.vpwr.t659                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t2        6.25e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t4     6.89387e-07
+xdut.xext.vgnd.t398                2.12795e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t0     5.81538e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t425                2.11395e-07
+xdut.xext.u_s2p.u_dff_cnt1.d.t4     1.99573e-06
+xdut.xext.vpwr.t376                        1.8
+xdut.xext.vpwr.t375                        1.8
+xdut.xext.vpwr.t47                         1.8
+xdut.xext.rst_n.t51                          0
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t46                         1.8
+xdut.xext.u_mux_sv.u_tri1.enb.t0     5.18539e-07
+xdut.xext.vgnd.t38                 1.10611e-07
+xdut.xext.vgnd.t37                 1.23705e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t0     4.07929e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t140                4.94122e-09
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.t1     5.32838e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t483                1.63598e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.t1     5.88879e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t448                2.17985e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t1     8.16577e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t360                        1.8
+xdut.xext.vpwr.t359                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t1     9.53455e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t432                        1.8
+xdut.xext.vpwr.t431                        1.8
+xdut.xext.vpwr.t75                         1.8
+xdut.xext.rst_n.t23                          0
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t74                         1.8
+xdut.xext.u_p2s.u_dff_act.d.t4     1.84919e-06
+xdut.xext.vpwr.t246                        1.8
+xdut.xext.vpwr.t245                        1.8
+xdut.xext.vgnd.t55                 1.52384e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t3     5.57178e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t3      6.2812e-07
+xdut.xext.vgnd.t378                1.48165e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t224                        1.8
+xdut.xext.vpwr.t223                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.t4     6.24907e-07
+xdut.xext.vgnd.t313                2.14921e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t5     6.36765e-07
+xdut.xext.vpwr.t530                        1.8
+xdut.xext.vpwr.t529                        1.8
+xdut.xext.vgnd.t124                9.89648e-08
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t440                        1.8
+xdut.xext.vpwr.t439                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t1     8.68122e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t410                        1.8
+xdut.xext.vpwr.t409                        1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.t0     5.45937e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t407                1.66219e-07
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t5      4.1956e-07
+xdut.xext.vpwr.t260                        1.8
+xdut.xext.vpwr.t259                        1.8
+xdut.xext.u_s2p.u_pd0.u_mux.y.t2     7.64054e-07
+xdut.xext.vgnd.t264                2.74048e-07
+xdut.xext.vgnd.t275                2.75957e-07
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_p2s.u_do_load.y.t6     5.60526e-07
+xdut.xext.vgnd.t185                 1.1957e-07
+xdut.xext.vpwr.t57                         1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t0             1.8
+xdut.xext.vpwr.t56                         1.8
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t1             1.8
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t672                        1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.t8     7.08901e-07
+xdut.xext.vpwr.t623                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t56                          0
+xdut.xext.vgnd.t497                1.70772e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t162                        1.8
+xdut.xext.vpwr.t161                        1.8
+xdut.xext.u_s2p.u_sr0.u_mux.y.t0     6.29443e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t331                2.22477e-07
+xdut.xext.u_s2p.serial_valid_i.t18     6.03783e-07
+xdut.xext.vgnd.t194                2.13263e-07
+xdut.xext.vgnd.t193                2.15143e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t1     5.26632e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t391                1.60354e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.t2     5.90983e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.t4     6.58423e-07
+xdut.xext.vgnd.t416                1.78351e-07
+xdut.xext.vgnd.t48                 1.18808e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t1     6.22846e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t608                        1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.enb.t1             1.8
+xdut.xext.u_s2p.serial_valid_i.t7     6.03783e-07
+xdut.xext.vpwr.t330                        1.8
+xdut.xext.vpwr.t329                        1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t1     8.86795e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t548                        1.8
+xdut.xext.vpwr.t547                        1.8
+xdut.xext.u_s2p.serial_i.t2        6.05181e-07
+xdut.xext.vgnd.t189                1.76847e-07
+xdut.xext.vgnd.t188                1.80099e-07
+xdut.xext.vgnd.t319                2.23337e-07
+xdut.xext.u_s2p.u_pd1.u_mux.y.t3     7.49105e-07
+xdut.xext.vpwr.t468                        1.8
+xdut.xext.vpwr.t467                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t1     6.91641e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t679                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.t1     5.69862e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.t7             1.8
+xdut.xext.vgnd.t404                1.99352e-07
+xdut.xext.u_p2s.u_bs2.in0_i.t2     6.07078e-07
+xdut.xext.vgnd.t106                1.22442e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.t4     6.53092e-07
+xdut.xext.vgnd.t299                2.42298e-07
+xdut.xext.u_s2p.u_drdy_d.a.t1              1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.t6     6.76757e-07
+xdut.xext.vgnd.t494                2.18534e-07
+xdut.xext.u_s2p.serial_i.t1        7.93638e-07
+xdut.xext.u_mux_sd.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t149                        1.8
+xdut.xext.vpwr.t148                        1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t164                        1.8
+xdut.xext.vpwr.t163                        1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t251                1.95632e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t17                            0
+xdut.xext.vpwr.t27                         1.8
+xdut.xext.vpwr.t26                         1.8
+xdut.xext.u_s2p.u_sr1.in0_i.t2     7.07585e-07
+xdut.xext.vgnd.t334                2.05395e-07
+xdut.xext.u_p2s.u_bs0.u_mux.y.t3     6.58374e-07
+xdut.xext.vpwr.t170                        1.8
+xdut.xext.vpwr.t169                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t1     5.51562e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t636                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t62                          0
+xdut.xext.vgnd.t504                2.76738e-07
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.enb.t3             1.8
+xdut.xext.vpwr.t627                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.t0      5.0731e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t424                1.34693e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t455                2.22355e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t355                1.91782e-07
+xdut.xext.u_s2p.u_dff_cnt1.d.t3     1.99573e-06
+xdut.xext.vgnd.t227                1.66337e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t0     5.78594e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t384                 2.0576e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t5     5.57078e-07
+xdut.xext.vpwr.t372                        1.8
+xdut.xext.vpwr.t371                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.t0     5.45099e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t217                1.39376e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.t3     6.21667e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t3     6.98338e-07
+xdut.xext.vgnd.t433                2.13902e-07
+xdut.xext.u_s2p.u_sr0.in0_i.t0     6.32415e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.t5             1.8
+xdut.xext.vgnd.t327                2.25664e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t22                          0
+xdut.xext.vgnd.t421                1.81201e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t3     6.35424e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t5     6.20367e-07
+xdut.xext.vpwr.t646                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t2     5.51858e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.t4     6.20367e-07
+xdut.xext.vgnd.t437                1.39894e-07
+xdut.xext.u_s2p.u_sr2.u_mux.y.t2     6.72682e-07
+xdut.xext.vgnd.t364                1.86167e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.t0     5.96644e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t249                 1.9097e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.t5     6.34411e-07
+xdut.xext.vpwr.t528                        1.8
+xdut.xext.vpwr.t527                        1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t297                2.48888e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.t2             1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t5     5.66668e-07
+xdut.xext.vpwr.t374                        1.8
+xdut.xext.vpwr.t373                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t16                          0
+xdut.xext.vgnd.t408                3.85001e-08
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t5             1.8
+xdut.xext.vgnd.t282                2.66561e-07
+xdut.xext.vpwr.t87                         1.8
+xdut.xext.rst_n.t55                          0
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t1             1.8
+xdut.xext.vpwr.t86                         1.8
+xdut.xext.u_p2s.u_active_d.a.t0             1.8
+xdut.xext.vgnd.t51                 7.38026e-08
+xdut.xext.vgnd.t172                5.16692e-08
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t294                        1.8
+xdut.xext.vpwr.t293                        1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.t1     7.26874e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t290                        1.8
+xdut.xext.vpwr.t289                        1.8
+xdut.xext.u_mux_sd.u_tri1.enb.t1     7.92911e-07
+xdut.xext.vpwr.t37                         1.8
+xdut.xext.vpwr.t36                         1.8
+xdut.xext.u_s2p.u_pd2.u_mux.y.t0     6.39598e-07
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t4             1.8
+xdut.xext.vgnd.t302                2.32876e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.t0             1.8
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t454                1.51645e-07
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t367                1.78267e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t1     4.66294e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t642                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t7                             0
+xdut.xext.vpwr.t29                         1.8
+xdut.xext.vpwr.t28                         1.8
+xdut.xext.u_s2p.u_sr1.in0_i.t1     8.96041e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.t6             1.8
+xdut.xext.vpwr.t558                        1.8
+xdut.xext.vpwr.t557                        1.8
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.t1             1.8
+xdut.xext.vpwr.t11                         1.8
+xdut.xext.vpwr.t10                         1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t1     8.77844e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t492                        1.8
+xdut.xext.vpwr.t491                        1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t44                          0
+xdut.xext.vgnd.t466                1.59501e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.t2             1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.t5     6.05567e-07
+xdut.xext.vpwr.t422                        1.8
+xdut.xext.vpwr.t421                        1.8
+xdut.xext.vpwr.t109                        1.8
+xdut.xext.vpwr.t108                        1.8
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t2     5.03227e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.t2      4.9095e-07
+xdut.xext.vpwr.t593                        1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.t0             1.8
+xdut.xext.rst_n.t6                           0
+xdut.xext.vgnd.t388                1.90494e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t3                             0
+xdut.xext.vpwr.t9                          1.8
+xdut.xext.vpwr.t8                          1.8
+xdut.xext.u_s2p.u_sr1.in0_i.t6     7.07585e-07
+xdut.xext.vgnd.t333                2.58503e-07
+xdut.xext.u_p2s.u_dff_cnt0.d.t0     1.50327e-07
+xdut.xext.vgnd.t61                 7.08278e-08
+xdut.xext.vgnd.t60                 7.16918e-08
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t478                        1.8
+xdut.xext.vpwr.t477                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.t0     6.35994e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t4             1.8
+xdut.xext.vgnd.t465                2.64088e-07
+xdut.xext.u_p2s.u_dff_cnt0.q.t4     5.38417e-07
+xdut.xext.u_p2s.u_dff_cnt0.d.t1     1.53823e-07
+xdut.xext.vgnd.t154                 7.2058e-08
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.t0             1.8
+xdut.xext.rst_n.t50                          0
+xdut.xext.vgnd.t480                1.62584e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t158                        1.8
+xdut.xext.vpwr.t157                        1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.t2             1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.t5     5.51765e-07
+xdut.xext.vpwr.t214                        1.8
+xdut.xext.vpwr.t213                        1.8
+xdut.xext.vpwr.t117                        1.8
+xdut.xext.vpwr.t116                        1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t0     6.81977e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t263                  2.751e-07
+xdut.xext.u_p2s.u_dff_act.d.t3     1.84919e-06
+xdut.xext.vgnd.t138                9.74368e-09
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.t5     5.12835e-07
+xdut.xext.vpwr.t232                        1.8
+xdut.xext.vpwr.t231                        1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.t4     6.36765e-07
+xdut.xext.vgnd.t329                2.25252e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t3             1.8
+xdut.xext.vgnd.t126                1.03778e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t270                2.75398e-07
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.t4      4.1956e-07
+xdut.xext.vgnd.t148                1.04248e-08
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.t1             1.8
+xdut.xext.vgnd.t374                1.17738e-08
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t3             1.8
+xdut.xext.u_p2s.u_do_load.y.t17     5.60526e-07
+xdut.xext.vgnd.t491                1.68745e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t2             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.t5     4.62071e-07
+xdut.xext.vpwr.t302                        1.8
+xdut.xext.vpwr.t301                        1.8
+xdut.xext.u_p2s.u_bs0.u_mux.y.t1     8.46831e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.t5             1.8
+xdut.xext.vpwr.t172                        1.8
+xdut.xext.vpwr.t171                        1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.t2             1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.enb.t2             1.8
+xdut.xext.vgnd.t414                2.30069e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.t3             1.8
+xdut.xext.vgnd.t84                  1.7179e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.t1     8.47781e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t154                        1.8
+xdut.xext.vpwr.t153                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.t4     5.57078e-07
+xdut.xext.vgnd.t225                1.39989e-07
+xdut.xext.vpwr.t65                         1.8
+xdut.xext.rst_n.t31                          0
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t64                         1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.t3     6.18723e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.t3     6.89387e-07
+xdut.xext.vgnd.t394                2.10156e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.t1     9.39788e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t452                        1.8
+xdut.xext.vpwr.t451                        1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.enb.t0             1.8
+xdut.xext.u_s2p.serial_valid_i.t6     6.03783e-07
+xdut.xext.vgnd.t199                2.03482e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.t0     6.15317e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.t2             1.8
+xdut.xext.vgnd.t338                2.09417e-07
+xdut.xext.u_s2p.u_c1_t2.y.t2               1.8
+xdut.xext.u_s2p.u_inc1.a.t6                1.8
+xdut.xext.vpwr.t430                        1.8
+xdut.xext.vpwr.t429                        1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t498                        1.8
+xdut.xext.vpwr.t497                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.t4     5.66668e-07
+xdut.xext.vgnd.t226                1.56263e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.t6             1.8
+xdut.xext.vpwr.t226                        1.8
+xdut.xext.vpwr.t225                        1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.t4             1.8
+xdut.xext.vpwr.t460                        1.8
+xdut.xext.vpwr.t459                        1.8
+xdut.xext.vpwr.t129                        1.8
+xdut.xext.vpwr.t128                        1.8
+xdut.xext.u_s2p.u_pd1.u_mux.y.t2     7.49105e-07
+xdut.xext.vgnd.t288                2.63218e-07
+xdut.xext.vpwr.t85                         1.8
+xdut.xext.rst_n.t49                          0
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.t1             1.8
+xdut.xext.vpwr.t84                         1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.t3     6.87518e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.t3     7.64998e-07
+xdut.xext.vgnd.t500                2.76121e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.t4             1.8
+xdut.xext.vpwr.t272                        1.8
+xdut.xext.vpwr.t271                        1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.t1     7.06712e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t3             1.8
+xdut.xext.vpwr.t268                        1.8
+xdut.xext.vpwr.t267                        1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.t1             1.8
+xdut.xext.clk.t1                             0
+xdut.xext.vpwr.t17                         1.8
+xdut.xext.vpwr.t16                         1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.t1     4.47082e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.t5             1.8
+xdut.xext.vpwr.t619                        1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_sr2.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_sr2.u_mux.y.n0     6.72682e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_sin.y.n0     6.09898e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_tri_min.y.n0     5.97193e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clki.y.n0     6.72681e-07
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_sr2.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_sr1.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_sr1.u_mux.y.n0     6.98338e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_sin.y.n0     6.28915e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_tri_min.y.n0     6.21567e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clki.y.n0     6.98338e-07
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_sr1.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_sr1.in1_i.n1     6.88568e-07
+xdut.xext.u_s2p.u_sr1.in1_i.n0     6.88568e-07
+xdut.xext.u_s2p.u_sr1.in0_i.n1     7.07585e-07
+xdut.xext.u_s2p.u_sr1.in0_i.n0     7.07585e-07
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_sr0.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_sr0.u_mux.y.n0     7.12464e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_sin.y.n0     6.36765e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_tri_min.y.n0     6.34411e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clki.y.n0     7.12464e-07
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_sr0.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_sr0.in0_i.n0     7.15436e-07
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_pd3.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_pd3.u_mux.y.n0     6.80898e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_sin.y.n0     6.24907e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_tri_min.y.n0     6.18623e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clki.y.n0     6.89387e-07
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_pd3.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_pd2.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_pd2.u_mux.y.n0     7.22619e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_sin.y.n0     6.57511e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_tri_min.y.n0     6.53092e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clki.y.n0     7.26128e-07
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_pd2.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_pd1.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_pd1.u_mux.y.n0     7.49105e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_sin.y.n0     6.78578e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_tri_min.y.n0     6.76024e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clki.y.n0     7.51332e-07
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_pd1.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_s2p.u_pd0.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_s2p.u_pd0.u_mux.y.n0     7.64054e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_sin.y.n0     6.88107e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_tri_min.y.n0     6.87418e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clki.y.n0     7.64998e-07
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_pd0.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_inc1.a.n0                1.8
+xdut.xext.u_s2p.u_drdy_d.a.n0              1.8
+xdut.xext.u_s2p.u_dff_drdy.u_tri_sin.y.n0     6.09115e-07
+xdut.xext.u_s2p.u_dff_drdy.u_tri_min.y.n0     6.05567e-07
+xdut.xext.u_s2p.u_dff_drdy.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_dff_drdy.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clki.y.n0     6.79665e-07
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_dff_drdy.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_dff_drdy.d.n0     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n1     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n3     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n5     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n7     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n6     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n4     7.08901e-07
+xdut.xext.u_s2p.u_dff_drdy.d.n2     7.08901e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_sin.y.n0     5.90891e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_tri_min.y.n0     5.85966e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clki.y.n0     6.58423e-07
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_dff_cnt1.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt1.q.n1     6.76757e-07
+xdut.xext.u_s2p.u_dff_cnt1.q.n0     6.76757e-07
+xdut.xext.u_s2p.u_dff_cnt1.d.n0     1.99573e-06
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_sin.y.n0     5.66668e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_tri_min.y.n0     5.57078e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_s.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_nand_m.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clki.y.n0      6.2812e-07
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.n1             1.8
+xdut.xext.u_s2p.u_dff_cnt0.u_inv_clkb.y.n0             1.8
+xdut.xext.u_s2p.u_dff_cnt0.q.n1     6.54591e-07
+xdut.xext.u_s2p.u_dff_cnt0.q.n0     6.54591e-07
+xdut.xext.u_s2p.u_dff_cnt0.d.n0     1.99039e-06
+xdut.xext.u_s2p.u_c1_t2.y.n0               1.8
+xdut.xext.u_s2p.u_c1_t1.y.n0               1.8
+xdut.xext.u_s2p.u_c1_t1.b.n0               1.8
+xdut.xext.u_s2p.u_c1_t1.a.n0       7.05513e-07
+xdut.xext.u_s2p.u_c0_t2.y.n0               1.8
+xdut.xext.u_s2p.u_c0_t2.a.n0               1.8
+xdut.xext.u_s2p.u_c0_t1.y.n0               1.8
+xdut.xext.u_s2p.u_c0_t1.b.n0               1.8
+xdut.xext.u_s2p.serial_valid_i.n0     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n3     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n5     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n7     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n6     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n4     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n2     6.03783e-07
+xdut.xext.u_s2p.serial_valid_i.n1     6.03783e-07
+xdut.xext.u_s2p.serial_i.n0        6.05181e-07
+xdut.xext.u_p2s.u_done.a.n0                1.8
+xdut.xext.u_p2s.u_do_load.y.n0     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n1     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n2     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n4     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n5     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n3     5.60526e-07
+xdut.xext.u_p2s.u_do_load.y.n6     5.60526e-07
+xdut.xext.u_p2s.u_do_load.a.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_sin.y.n0     4.71194e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_tri_min.y.n0     4.62071e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clki.y.n0     5.38417e-07
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_dff_cnt1.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt1.q.n0     5.52817e-07
+xdut.xext.u_p2s.u_dff_cnt1.d.n0     7.45072e-08
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_sin.y.n0     4.55954e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_tri_min.y.n0     4.42859e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clki.y.n0     5.18255e-07
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_dff_cnt0.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_dff_cnt0.q.n1     5.38417e-07
+xdut.xext.u_p2s.u_dff_cnt0.q.n0     5.38417e-07
+xdut.xext.u_p2s.u_dff_cnt0.d.n0     1.64658e-07
+xdut.xext.u_p2s.u_dff_act.u_tri_sin.y.n0     4.34583e-07
+xdut.xext.u_p2s.u_dff_act.u_tri_min.y.n0      4.1956e-07
+xdut.xext.u_p2s.u_dff_act.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_dff_act.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_dff_act.u_inv_clki.y.n0      4.9095e-07
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_dff_act.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_dff_act.d.n0     1.84919e-06
+xdut.xext.u_p2s.u_cnt_eq3.y.n0     5.55917e-07
+xdut.xext.u_p2s.u_cnt_eq3.a.n0             1.8
+xdut.xext.u_p2s.u_cnt1_d.b.n0              1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_p2s.u_bs3.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_p2s.u_bs3.u_mux.y.n0     5.75098e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_sin.y.n0     5.19125e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_tri_min.y.n0     5.12835e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clki.y.n0     5.83593e-07
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_bs3.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_p2s.u_bs2.u_mux.y.n0     6.16855e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_sin.y.n0     5.51765e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_tri_min.y.n0     5.47339e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clki.y.n0     6.20367e-07
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_bs2.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_bs2.q_o.n0       6.36865e-07
+xdut.xext.u_p2s.u_bs2.in0_i.n0     6.07078e-07
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_p2s.u_bs1.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_p2s.u_bs1.u_mux.y.n0      6.4338e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_sin.y.n0     5.72874e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_tri_min.y.n0     5.70312e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clki.y.n0     6.45611e-07
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_bs1.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_bs1.q_o.n0       6.55121e-07
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.y.n0             1.8
+xdut.xext.u_p2s.u_bs0.u_mux.u_tri1.enb.n0             1.8
+xdut.xext.u_p2s.u_bs0.u_mux.y.n0     6.58374e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_sin.y.n0     5.82452e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_tri_min.y.n0     5.81754e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_s.y.n0             1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_nand_m.y.n0             1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clki.y.n0     6.59324e-07
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.n1             1.8
+xdut.xext.u_p2s.u_bs0.u_dff.u_inv_clkb.y.n0             1.8
+xdut.xext.u_p2s.u_active_d.a.n0             1.8
+xdut.xext.u_mux_sv.u_tri1.y.n0             1.8
+xdut.xext.u_mux_sv.u_tri1.enb.n0      6.0156e-07
+xdut.xext.u_mux_sd.u_tri1.y.n0             1.8
+xdut.xext.u_mux_sd.u_tri1.enb.n0     6.04455e-07
+xdut.xext.rst_n.n9                           0
+xdut.xext.rst_n.n8                           0
+xdut.xext.rst_n.n22                          0
+xdut.xext.rst_n.n4                           0
+xdut.xext.rst_n.n3                           0
+xdut.xext.rst_n.n7                           0
+xdut.xext.rst_n.n13                          0
+xdut.xext.rst_n.n12                          0
+xdut.xext.rst_n.n18                          0
+xdut.xext.rst_n.n17                          0
+xdut.xext.rst_n.n21                          0
+xdut.xext.rst_n.n0                           0
+xdut.xext.rst_n.n1                           0
+xdut.xext.rst_n.n2                           0
+xdut.xext.rst_n.n5                           0
+xdut.xext.rst_n.n6                           0
+xdut.xext.rst_n.n10                          0
+xdut.xext.rst_n.n11                          0
+xdut.xext.rst_n.n19                          0
+xdut.xext.rst_n.n14                          0
+xdut.xext.rst_n.n15                          0
+xdut.xext.rst_n.n16                          0
+xdut.xext.rst_n.n20                          0
+xdut.xext.clk.n7                             0
+xdut.xext.clk.n6                             0
+xdut.xext.clk.n2                             0
+xdut.xext.clk.n1                             0
+xdut.xext.clk.n0                             0
+xdut.xext.clk.n4                             0
+xdut.xext.clk.n3                             0
+xdut.xext.clk.n10                            0
+xdut.xext.clk.n9                             0
+xdut.xext.clk.n8                             0
+xdut.xext.clk.n12                            0
+xdut.xext.clk.n11                            0
+xdut.xext.clk.n5                             0
+xdut.xext.vpwr.n53                         1.8
+xdut.xext.vpwr.n52                         1.8
+xdut.xext.vpwr.n7                          1.8
+xdut.xext.vpwr.n6                          1.8
+xdut.xext.vpwr.n54                         1.8
+xdut.xext.vpwr.n70                         1.8
+xdut.xext.vpwr.n69                         1.8
+xdut.xext.vpwr.n5                          1.8
+xdut.xext.vpwr.n4                          1.8
+xdut.xext.vpwr.n55                         1.8
+xdut.xext.vpwr.n68                         1.8
+xdut.xext.vpwr.n67                         1.8
+xdut.xext.vpwr.n3                          1.8
+xdut.xext.vpwr.n2                          1.8
+xdut.xext.vpwr.n56                         1.8
+xdut.xext.vpwr.n66                         1.8
+xdut.xext.vpwr.n65                         1.8
+xdut.xext.vpwr.n1                          1.8
+xdut.xext.vpwr.n0                          1.8
+xdut.xext.vpwr.n64                         1.8
+xdut.xext.vpwr.n63                         1.8
+xdut.xext.vpwr.n49                         1.8
+xdut.xext.vpwr.n48                         1.8
+xdut.xext.vpwr.n13                         1.8
+xdut.xext.vpwr.n12                         1.8
+xdut.xext.vpwr.n50                         1.8
+xdut.xext.vpwr.n76                         1.8
+xdut.xext.vpwr.n75                         1.8
+xdut.xext.vpwr.n11                         1.8
+xdut.xext.vpwr.n10                         1.8
+xdut.xext.vpwr.n51                         1.8
+xdut.xext.vpwr.n74                         1.8
+xdut.xext.vpwr.n73                         1.8
+xdut.xext.vpwr.n9                          1.8
+xdut.xext.vpwr.n8                          1.8
+xdut.xext.vpwr.n72                         1.8
+xdut.xext.vpwr.n71                         1.8
+xdut.xext.vpwr.n106                        1.8
+xdut.xext.vpwr.n105                        1.8
+xdut.xext.vpwr.n107                        1.8
+xdut.xext.vpwr.n59                         1.8
+xdut.xext.vpwr.n58                         1.8
+xdut.xext.vpwr.n108                        1.8
+xdut.xext.vpwr.n109                        1.8
+xdut.xext.vpwr.n110                        1.8
+xdut.xext.vpwr.n22                         1.8
+xdut.xext.vpwr.n21                         1.8
+xdut.xext.vpwr.n20                         1.8
+xdut.xext.vpwr.n19                         1.8
+xdut.xext.vpwr.n18                         1.8
+xdut.xext.vpwr.n17                         1.8
+xdut.xext.vpwr.n16                         1.8
+xdut.xext.vpwr.n15                         1.8
+xdut.xext.vpwr.n14                         1.8
+xdut.xext.vpwr.n45                         1.8
+xdut.xext.vpwr.n44                         1.8
+xdut.xext.vpwr.n47                         1.8
+xdut.xext.vpwr.n46                         1.8
+xdut.xext.vpwr.n31                         1.8
+xdut.xext.vpwr.n30                         1.8
+xdut.xext.vpwr.n29                         1.8
+xdut.xext.vpwr.n41                         1.8
+xdut.xext.vpwr.n84                         1.8
+xdut.xext.vpwr.n83                         1.8
+xdut.xext.vpwr.n28                         1.8
+xdut.xext.vpwr.n27                         1.8
+xdut.xext.vpwr.n42                         1.8
+xdut.xext.vpwr.n82                         1.8
+xdut.xext.vpwr.n81                         1.8
+xdut.xext.vpwr.n26                         1.8
+xdut.xext.vpwr.n25                         1.8
+xdut.xext.vpwr.n43                         1.8
+xdut.xext.vpwr.n80                         1.8
+xdut.xext.vpwr.n79                         1.8
+xdut.xext.vpwr.n24                         1.8
+xdut.xext.vpwr.n23                         1.8
+xdut.xext.vpwr.n78                         1.8
+xdut.xext.vpwr.n77                         1.8
+xdut.xext.vpwr.n62                         1.8
+xdut.xext.vpwr.n61                         1.8
+xdut.xext.vpwr.n60                         1.8
+xdut.xext.vpwr.n57                         1.8
+xdut.xext.vpwr.n86                         1.8
+xdut.xext.vpwr.n85                         1.8
+xdut.xext.vpwr.n39                         1.8
+xdut.xext.vpwr.n38                         1.8
+xdut.xext.vpwr.n37                         1.8
+xdut.xext.vpwr.n36                         1.8
+xdut.xext.vpwr.n35                         1.8
+xdut.xext.vpwr.n34                         1.8
+xdut.xext.vpwr.n33                         1.8
+xdut.xext.vpwr.n32                         1.8
+xdut.xext.vpwr.n101                        1.8
+xdut.xext.vpwr.n102                        1.8
+xdut.xext.vpwr.n103                        1.8
+xdut.xext.vpwr.n104                        1.8
+xdut.xext.vpwr.n98                         1.8
+xdut.xext.vpwr.n99                         1.8
+xdut.xext.vpwr.n100                        1.8
+xdut.xext.vpwr.n111                        1.8
+xdut.xext.vpwr.n40                         1.8
+xdut.xext.vpwr.n95                         1.8
+xdut.xext.vpwr.n96                         1.8
+xdut.xext.vpwr.n97                         1.8
+xdut.xext.vpwr.n87                         1.8
+xdut.xext.vpwr.n91                         1.8
+xdut.xext.vpwr.n92                         1.8
+xdut.xext.vpwr.n93                         1.8
+xdut.xext.vpwr.n94                         1.8
+xdut.xext.vpwr.n88                         1.8
+xdut.xext.vpwr.n89                         1.8
+xdut.xext.vpwr.n90                         1.8
+xdut.xext.vpwr.n112                        1.8
+xdut.xext.vgnd.n3                  2.35409e-07
+xdut.xext.vgnd.n2                  2.11556e-07
+xdut.xext.vgnd.n5                  1.85381e-07
+xdut.xext.vgnd.n4                  1.73383e-07
+xdut.xext.vgnd.n1                  1.33576e-07
+xdut.xext.vgnd.n0                  8.04045e-08
+vrxsd#branch                                 0
+vrxsv#branch                                 0
+vtxd0#branch                                 0
+vtxd1#branch                                 0
+vtxd2#branch                                 0
+vtxd3#branch                                 0
+vload#branch                                 0
+vlb#branch                                   0
+vrst#branch                                  0
+vclk#branch                                  0
+vvss#branch                        2.16295e-08
+vvdd#branch                       -2.16295e-08
+
+ Reference value :  0.00000e+00 Reference value :  6.07000e-10 Reference value :  1.45700e-09 Reference value :  2.28200e-09 Reference value :  3.18200e-09 Reference value :  4.08200e-09 Reference value :  4.95700e-09 Reference value :  5.43750e-09 Reference value :  6.06250e-09 Reference value :  6.71250e-09 Reference value :  7.31250e-09 Reference value :  7.93750e-09 Reference value :  8.71250e-09 Reference value :  9.41250e-09 Reference value :  9.98125e-09 Reference value :  1.04375e-08 Reference value :  1.10375e-08 Reference value :  1.16625e-08 Reference value :  1.22625e-08 Reference value :  1.28375e-08 Reference value :  1.34375e-08 Reference value :  1.41125e-08 Reference value :  1.49125e-08 Reference value :  1.53485e-08 Reference value :  1.59735e-08 Reference value :  1.66735e-08 Reference value :  1.74235e-08 Reference value :  1.81485e-08 Reference value :  1.88735e-08 Reference value :  1.95735e-08 Reference value :  2.00110e-08 Reference value :  2.05125e-08 Reference value :  2.10375e-08 Reference value :  2.16625e-08 Reference value :  2.23125e-08 Reference value :  2.29625e-08 Reference value :  2.37125e-08 Reference value :  2.47125e-08 Reference value :  2.53485e-08 Reference value :  2.59985e-08 Reference value :  2.65235e-08 Reference value :  2.70485e-08 Reference value :  2.76735e-08 Reference value :  2.82985e-08 Reference value :  2.88985e-08 Reference value :  2.94985e-08 Reference value :  3.00016e-08 Reference value :  3.04875e-08 Reference value :  3.11375e-08 Reference value :  3.17375e-08 Reference value :  3.23625e-08 Reference value :  3.29625e-08 Reference value :  3.35875e-08 Reference value :  3.42125e-08 Reference value :  3.49375e-08 Reference value :  3.53235e-08 Reference value :  3.57735e-08 Reference value :  3.61985e-08 Reference value :  3.67735e-08 Reference value :  3.73985e-08 Reference value :  3.80485e-08 Reference value :  3.86985e-08 Reference value :  3.93485e-08 Reference value :  4.00012e-08 Reference value :  4.04875e-08 Reference value :  4.10625e-08 Reference value :  4.16625e-08 Reference value :  4.22375e-08 Reference value :  4.28625e-08 Reference value :  4.35125e-08 Reference value :  4.41375e-08 Reference value :  4.48125e-08 Reference value :  4.53235e-08 Reference value :  4.58485e-08 Reference value :  4.63735e-08 Reference value :  4.69985e-08 Reference value :  4.76235e-08 Reference value :  4.82235e-08 Reference value :  4.88485e-08 Reference value :  4.94235e-08 Reference value :  5.00000e-08 Reference value :  5.04375e-08 Reference value :  5.10125e-08 Reference value :  5.16375e-08 Reference value :  5.22625e-08 Reference value :  5.28625e-08 Reference value :  5.34875e-08 Reference value :  5.40875e-08 Reference value :  5.46625e-08 Reference value :  5.51985e-08 Reference value :  5.57485e-08 Reference value :  5.62235e-08 Reference value :  5.67485e-08 Reference value :  5.73235e-08 Reference value :  5.79485e-08 Reference value :  5.85485e-08 Reference value :  5.91235e-08 Reference value :  5.97735e-08 Reference value :  6.02375e-08 Reference value :  6.08625e-08 Reference value :  6.14625e-08 Reference value :  6.20625e-08 Reference value :  6.26625e-08 Reference value :  6.32625e-08 Reference value :  6.38625e-08 Reference value :  6.44875e-08 Reference value :  6.50375e-08 Reference value :  6.54735e-08 Reference value :  6.59235e-08 Reference value :  6.63985e-08 Reference value :  6.69985e-08 Reference value :  6.76235e-08 Reference value :  6.82485e-08 Reference value :  6.89235e-08 Reference value :  6.96485e-08 Reference value :  7.01375e-08 Reference value :  7.06875e-08 Reference value :  7.12875e-08 Reference value :  7.18875e-08 Reference value :  7.24875e-08 Reference value :  7.30625e-08 Reference value :  7.36625e-08 Reference value :  7.43875e-08 Reference value :  7.50813e-08 Reference value :  7.56485e-08 Reference value :  7.62985e-08 Reference value :  7.69235e-08 Reference value :  7.77985e-08 Reference value :  7.86485e-08 Reference value :  7.94985e-08 Reference value :  8.01000e-08 Reference value :  8.06625e-08 Reference value :  8.12625e-08 Reference value :  8.18625e-08 Reference value :  8.24375e-08 Reference value :  8.30375e-08 Reference value :  8.36875e-08 Reference value :  8.44125e-08 Reference value :  8.50175e-08 Reference value :  8.54735e-08 Reference value :  8.61485e-08 Reference value :  8.67485e-08 Reference value :  8.73485e-08 Reference value :  8.79985e-08 Reference value :  8.88235e-08 Reference value :  8.96735e-08 Reference value :  9.00868e-08 Reference value :  9.06375e-08 Reference value :  9.11375e-08 Reference value :  9.18375e-08 Reference value :  9.25625e-08 Reference value :  9.32125e-08 Reference value :  9.38625e-08 Reference value :  9.45625e-08 Reference value :  9.51016e-08 Reference value :  9.55735e-08 Reference value :  9.60735e-08 Reference value :  9.66485e-08 Reference value :  9.72735e-08 Reference value :  9.79735e-08 Reference value :  9.86735e-08 Reference value :  9.92985e-08 Reference value :  9.99025e-08 Reference value :  1.00238e-07 Reference value :  1.00738e-07 Reference value :  1.01388e-07 Reference value :  1.02088e-07 Reference value :  1.02688e-07 Reference value :  1.03288e-07 Reference value :  1.04113e-07 Reference value :  1.04963e-07 Reference value :  1.05349e-07 Reference value :  1.05824e-07 Reference value :  1.06374e-07 Reference value :  1.07074e-07 Reference value :  1.07799e-07 Reference value :  1.08499e-07 Reference value :  1.09049e-07 Reference value :  1.09674e-07 Reference value :  1.10049e-07 Reference value :  1.10488e-07 Reference value :  1.11013e-07 Reference value :  1.11613e-07 Reference value :  1.12263e-07 Reference value :  1.12888e-07 Reference value :  1.13513e-07 Reference value :  1.14088e-07 Reference value :  1.14663e-07 Reference value :  1.15111e-07 Reference value :  1.15599e-07 Reference value :  1.16074e-07 Reference value :  1.16624e-07 Reference value :  1.17149e-07 Reference value :  1.17774e-07 Reference value :  1.18374e-07 Reference value :  1.18974e-07 Reference value :  1.19574e-07 Reference value :  1.20002e-07 Reference value :  1.20388e-07 Reference value :  1.20913e-07 Reference value :  1.21588e-07 Reference value :  1.22288e-07 Reference value :  1.22988e-07 Reference value :  1.23563e-07 Reference value :  1.24138e-07 Reference value :  1.24713e-07 Reference value :  1.25149e-07 Reference value :  1.25649e-07 Reference value :  1.26149e-07 Reference value :  1.26699e-07 Reference value :  1.27374e-07 Reference value :  1.28049e-07 Reference value :  1.28674e-07 Reference value :  1.29324e-07 Reference value :  1.29902e-07 Reference value :  1.30263e-07 Reference value :  1.30738e-07 Reference value :  1.31313e-07 Reference value :  1.31938e-07 Reference value :  1.32563e-07 Reference value :  1.33188e-07 Reference value :  1.33813e-07 Reference value :  1.34438e-07 Reference value :  1.35038e-07 Reference value :  1.35524e-07 Reference value :  1.36174e-07 Reference value :  1.37099e-07 Reference value :  1.38074e-07 Reference value :  1.39024e-07 Reference value :  1.39899e-07 Reference value :  1.40338e-07 Reference value :  1.40963e-07 Reference value :  1.41563e-07 Reference value :  1.42163e-07 Reference value :  1.42788e-07 Reference value :  1.43413e-07 Reference value :  1.44413e-07 Reference value :  1.45038e-07 Reference value :  1.45524e-07 Reference value :  1.46149e-07 Reference value :  1.46774e-07 Reference value :  1.47399e-07 Reference value :  1.48049e-07 Reference value :  1.48749e-07 Reference value :  1.49499e-07 Reference value :  1.50002e-07 Reference value :  1.50463e-07 Reference value :  1.50963e-07 Reference value :  1.51588e-07 Reference value :  1.52188e-07 Reference value :  1.52863e-07 Reference value :  1.53688e-07 Reference value :  1.54688e-07 Reference value :  1.55299e-07 Reference value :  1.55824e-07 Reference value :  1.56349e-07 Reference value :  1.56774e-07 Reference value :  1.57374e-07 Reference value :  1.57999e-07 Reference value :  1.58599e-07 Reference value :  1.59224e-07 Reference value :  1.59887e-07 Reference value :  1.60238e-07 Reference value :  1.60788e-07 Reference value :  1.61413e-07 Reference value :  1.62038e-07 Reference value :  1.62638e-07 Reference value :  1.63238e-07 Reference value :  1.63863e-07 Reference value :  1.64538e-07 Reference value :  1.65105e-07 Reference value :  1.65574e-07 Reference value :  1.66024e-07 Reference value :  1.66599e-07 Reference value :  1.67037e-07 Reference value :  1.67513e-07 Reference value :  1.68063e-07 Reference value :  1.68738e-07 Reference value :  1.69463e-07 Reference value :  1.70100e-07 Reference value :  1.70599e-07 Reference value :  1.71199e-07 Reference value :  1.71799e-07 Reference value :  1.72524e-07 Reference value :  1.73299e-07 Reference value :  1.73908e-07 Reference value :  1.74463e-07 Reference value :  1.75081e-07 Reference value :  1.75649e-07 Reference value :  1.76274e-07 Reference value :  1.76974e-07 Reference value :  1.77749e-07 Reference value :  1.78649e-07 Reference value :  1.79499e-07 Reference value :  1.80005e-07 Reference value :  1.80488e-07 Reference value :  1.80988e-07 Reference value :  1.81613e-07 Reference value :  1.82138e-07 Reference value :  1.82788e-07 Reference value :  1.83463e-07 Reference value :  1.84313e-07 Reference value :  1.85081e-07 Reference value :  1.85599e-07 Reference value :  1.86224e-07 Reference value :  1.86699e-07 Reference value :  1.87274e-07 Reference value :  1.87874e-07 Reference value :  1.88499e-07 Reference value :  1.89124e-07 Reference value :  1.89724e-07 Reference value :  1.90108e-07 Reference value :  1.90763e-07 Reference value :  1.91488e-07 Reference value :  1.92088e-07 Reference value :  1.92713e-07 Reference value :  1.93313e-07 Reference value :  1.93863e-07 Reference value :  1.94463e-07 Reference value :  1.95018e-07 Reference value :  1.95399e-07 Reference value :  1.95824e-07 Reference value :  1.96274e-07 Reference value :  1.96849e-07 Reference value :  1.97424e-07 Reference value :  1.97999e-07 Reference value :  1.98624e-07 Reference value :  1.99249e-07 Reference value :  1.99924e-07 Reference value :  2.00388e-07 Reference value :  2.00938e-07 Reference value :  2.01538e-07 Reference value :  2.02163e-07 Reference value :  2.02738e-07 Reference value :  2.03313e-07 Reference value :  2.03863e-07 Reference value :  2.04463e-07 Reference value :  2.05038e-07 Reference value :  2.05549e-07 Reference value :  2.06024e-07 Reference value :  2.06599e-07 Reference value :  2.07199e-07 Reference value :  2.07824e-07 Reference value :  2.08399e-07 Reference value :  2.08974e-07 Reference value :  2.09549e-07 Reference value :  2.10017e-07 Reference value :  2.10488e-07 Reference value :  2.11063e-07 Reference value :  2.11663e-07 Reference value :  2.12263e-07 Reference value :  2.12913e-07 Reference value :  2.13563e-07 Reference value :  2.14213e-07 Reference value :  2.14888e-07 Reference value :  2.15299e-07 Reference value :  2.15774e-07 Reference value :  2.16249e-07 Reference value :  2.16749e-07 Reference value :  2.17324e-07 Reference value :  2.17924e-07 Reference value :  2.18549e-07 Reference value :  2.19249e-07 Reference value :  2.19974e-07 Reference value :  2.20438e-07 Reference value :  2.21013e-07 Reference value :  2.21638e-07 Reference value :  2.22238e-07 Reference value :  2.22813e-07 Reference value :  2.23388e-07 Reference value :  2.23988e-07 Reference value :  2.24563e-07 Reference value :  2.25063e-07 Reference value :  2.25474e-07 Reference value :  2.25924e-07 Reference value :  2.26399e-07 Reference value :  2.26974e-07 Reference value :  2.27574e-07 Reference value :  2.28174e-07 Reference value :  2.28849e-07 Reference value :  2.29474e-07 Reference value :  2.30003e-07 Reference value :  2.30463e-07 Reference value :  2.31063e-07 Reference value :  2.31688e-07 Reference value :  2.32288e-07 Reference value :  2.32888e-07 Reference value :  2.33538e-07 Reference value :  2.34363e-07 Reference value :  2.35100e-07 Reference value :  2.35599e-07 Reference value :  2.36224e-07 Reference value :  2.36924e-07 Reference value :  2.37774e-07 Reference value :  2.38324e-07 Reference value :  2.39199e-07 Reference value :  2.40001e-07 Reference value :  2.40513e-07 Reference value :  2.41188e-07 Reference value :  2.41813e-07 Reference value :  2.42438e-07 Reference value :  2.43038e-07 Reference value :  2.43713e-07 Reference value :  2.44413e-07
+No. of Data Rows : 10198
+rst_tx_rdy          =  1.80000e+00
+rst_tx_sv           =  6.93204e-07
+rst_rx_drdy         =  2.69004e-06
+rst_rx_d3           =  3.35599e-06
+rst_rx_d2           =  3.79652e-06
+rst_rx_d1           =  4.08005e-06
+rst_rx_d0           =  4.19582e-06
+lb_b0_so            =  1.80000e+00
+lb_b0_sv            =  1.80000e+00
+lb_b0_rdy           =  1.77391e-06
+lb_b1_so            =  4.27963e-06
+lb_b2_so            =  1.80000e+00
+lb_b3_so            =  1.80000e+00
+lb_b3_done          =  1.80000e+00
+lb_b3_rdy           =  1.80000e+00
+lb_rx_drdy          =  1.80000e+00
+lb_rx_d3            =  1.79999e+00
+lb_rx_d2            =  1.79999e+00
+lb_rx_d1            =  4.78287e-06
+lb_rx_d0            =  1.79999e+00
+lb_rx_drdy0         =  2.14982e-06
+ind_rx_drdy         =  1.79999e+00
+ind_rx_d3           =  1.79999e+00
+ind_rx_d2           =  7.37277e-06
+ind_rx_d1           =  1.79999e+00
+ind_rx_d0           =  8.03254e-06
+ind_rx_hold         =  2.25767e-06
+mrst_tx_rdy         =  1.79990e+00
+mrst_tx_sv          =  9.40280e-06
+mrst_rx_d3          =  3.18564e-05
+mrst_rx_d1          =  3.72443e-05
+rec_rx_drdy         =  1.80000e+00
+rec_rx_d3           =  1.79999e+00
+rec_rx_d2           =  1.79999e+00
+rec_rx_d1           =  4.95005e-06
+rec_rx_d0           =  1.79999e+00
+t_cq_tx_sv          =  5.63290e-10 targ=  2.56133e-08 trig=  2.50500e-08
+t_cq_rx_rdy         =  4.52162e-10 targ=  6.55022e-08 trig=  6.50500e-08
+i_vdd_avg           =  -1.64297e-04 from=  2.00000e-08 to=  2.40001e-07
+rst_tx_rdy = 1.799999e+00
+rst_tx_sv = 6.932040e-07
+rst_rx_drdy = 2.690041e-06
+rst_rx_d3 = 3.355991e-06
+rst_rx_d2 = 3.796520e-06
+rst_rx_d1 = 4.080047e-06
+rst_rx_d0 = 4.195817e-06
+lb_b0_so = 1.799997e+00
+lb_b0_sv = 1.799997e+00
+lb_b0_rdy = 1.773911e-06
+lb_b1_so = 4.279626e-06
+lb_b2_so = 1.799997e+00
+lb_b3_so = 1.799998e+00
+lb_b3_done = 1.799998e+00
+lb_b3_rdy = 1.799997e+00
+lb_rx_drdy = 1.799996e+00
+lb_rx_d3 = 1.799994e+00
+lb_rx_d2 = 1.799994e+00
+lb_rx_d1 = 4.782866e-06
+lb_rx_d0 = 1.799995e+00
+lb_rx_drdy0 = 2.149823e-06
+ind_rx_drdy = 1.799994e+00
+ind_rx_d3 = 1.799994e+00
+ind_rx_d2 = 7.372770e-06
+ind_rx_d1 = 1.799993e+00
+ind_rx_d0 = 8.032538e-06
+ind_rx_hold = 2.257666e-06
+mrst_tx_rdy = 1.799898e+00
+mrst_tx_sv = 9.402803e-06
+mrst_rx_d3 = 3.185638e-05
+mrst_rx_d1 = 3.724433e-05
+rec_rx_drdy = 1.799996e+00
+rec_rx_d3 = 1.799994e+00
+rec_rx_d2 = 1.799994e+00
+rec_rx_d1 = 4.950051e-06
+rec_rx_d0 = 1.799995e+00
+t_cq_tx_sv = 5.632903e-10
+t_cq_rx_rdy = 4.521623e-10
+p_avg_uw = 2.957344e+02
+FC_CONVERTER_TOP_POST: PASS
+ngspice-47 done

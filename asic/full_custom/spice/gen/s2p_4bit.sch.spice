@@ -1,0 +1,102 @@
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/s2p_4bit.sch
+.subckt s2p_4bit clk rst_n serial_valid_i serial_i data_ready_o p_data_o[3] p_data_o[2] p_data_o[1] p_data_o[0] VPWR VGND
+*.PININFO clk:I rst_n:I serial_valid_i:I serial_i:I data_ready_o:O p_data_o[3]:O p_data_o[2]:O p_data_o[1]:O p_data_o[0]:O VPWR:B
+*+ VGND:B
+x_sv_n serial_valid_i sv_n VPWR VGND cmos_inv
+x_cnt0_n cnt0_q cnt0_n VPWR VGND cmos_inv
+x_cnt1_n cnt1_q cnt1_n VPWR VGND cmos_inv
+x_c0_t1 serial_valid_i cnt0_n c0_t1 VPWR VGND cmos_nand2
+x_c0_t2 sv_n cnt0_q c0_t2 VPWR VGND cmos_nand2
+x_cnt0_d c0_t1 c0_t2 cnt0_d VPWR VGND cmos_nand2
+x_inc1_n serial_valid_i cnt0_q inc1_n VPWR VGND cmos_nand2
+x_inc1 inc1_n inc1 VPWR VGND cmos_inv
+x_c1_t1 inc1 cnt1_n c1_t1 VPWR VGND cmos_nand2
+x_c1_t2 inc1_n cnt1_q c1_t2 VPWR VGND cmos_nand2
+x_cnt1_d c1_t1 c1_t2 cnt1_d VPWR VGND cmos_nand2
+x_drdy_n inc1 cnt1_q drdy_n VPWR VGND cmos_nand2
+x_drdy_d drdy_n drdy_d VPWR VGND cmos_inv
+x_dff_cnt0 clk rst_n cnt0_d cnt0_q VPWR VGND cmos_dffr
+x_dff_cnt1 clk rst_n cnt1_d cnt1_q VPWR VGND cmos_dffr
+x_dff_drdy clk rst_n drdy_d data_ready_o VPWR VGND cmos_dffr
+x_sr2 clk rst_n serial_valid_i sr2 serial_i sr2 VPWR VGND bitslice_1bit
+x_sr1 clk rst_n serial_valid_i sr1 sr2 sr1 VPWR VGND bitslice_1bit
+x_sr0 clk rst_n serial_valid_i sr0 sr1 sr0 VPWR VGND bitslice_1bit
+x_pd3 clk rst_n drdy_d p_data_o[3] serial_i p_data_o[3] VPWR VGND bitslice_1bit
+x_pd2 clk rst_n drdy_d p_data_o[2] sr2 p_data_o[2] VPWR VGND bitslice_1bit
+x_pd1 clk rst_n drdy_d p_data_o[1] sr1 p_data_o[1] VPWR VGND bitslice_1bit
+x_pd0 clk rst_n drdy_d p_data_o[0] sr0 p_data_o[0] VPWR VGND bitslice_1bit
+.ends
+
+* expanding   symbol:  cmos_inv.sym # of pins=4
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_inv.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_inv.sch
+.subckt cmos_inv A Y VPWR VGND
+*.PININFO A:I Y:O VPWR:B VGND:B
+XM0 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XM1 Y A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+
+
+* expanding   symbol:  cmos_nand2.sym # of pins=5
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_nand2.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_nand2.sch
+.subckt cmos_nand2 A B Y VPWR VGND
+*.PININFO A:I B:I Y:O VPWR:B VGND:B
+XMP0 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMP1 Y B VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMN0 N_MID A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+XMN1 Y B N_MID VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+
+
+* expanding   symbol:  cmos_dffr.sym # of pins=6
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_dffr.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_dffr.sch
+.subckt cmos_dffr CLK RST_N D Q VPWR VGND
+*.PININFO CLK:I RST_N:I D:I Q:O VPWR:B VGND:B
+XINV_CLKB CLK CLKB VPWR VGND cmos_inv
+XINV_CLKI CLKB CLKI VPWR VGND cmos_inv
+XINV_D D DB VPWR VGND cmos_inv
+XTRI_MIN DB CLKB CLKI M_A VPWR VGND cmos_tri_inv
+XNAND_M M_A RST_N M_B VPWR VGND cmos_nand2
+XTRI_MFB M_B CLKI CLKB M_A VPWR VGND cmos_tri_inv
+XTRI_SIN M_B CLKI CLKB S_A VPWR VGND cmos_tri_inv
+XNAND_S S_A RST_N QB VPWR VGND cmos_nand2
+XTRI_SFB QB CLKB CLKI S_A VPWR VGND cmos_tri_inv
+XINV_Q QB Q VPWR VGND cmos_inv
+.ends
+
+
+* expanding   symbol:  bitslice_1bit.sym # of pins=8
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/bitslice_1bit.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/bitslice_1bit.sch
+.subckt bitslice_1bit clk rst_n sel_i in0_i in1_i q_o VPWR VGND
+*.PININFO clk:I rst_n:I sel_i:I in0_i:I in1_i:I q_o:O VPWR:B VGND:B
+XMUX in0_i in1_i sel_i d_w VPWR VGND cmos_mux2
+XDFF clk rst_n d_w q_o VPWR VGND cmos_dffr
+.ends
+
+
+* expanding   symbol:  cmos_tri_inv.sym # of pins=6
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_tri_inv.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_tri_inv.sch
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+*.PININFO A:I EN:I ENB:I Y:O VPWR:B VGND:B
+XMP0 P_MID A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMP1 Y ENB P_MID VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMN0 N_MID A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+XMN1 Y EN N_MID VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+
+
+* expanding   symbol:  cmos_mux2.sym # of pins=6
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_mux2.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_mux2.sch
+.subckt cmos_mux2 D0 D1 S Y VPWR VGND
+*.PININFO D0:I D1:I S:I Y:O VPWR:B VGND:B
+XINV_S S SB VPWR VGND cmos_inv
+XTRI0 D0 SB S YB VPWR VGND cmos_tri_inv
+XTRI1 D1 S SB YB VPWR VGND cmos_tri_inv
+XINV_Y YB Y VPWR VGND cmos_inv
+.ends
+

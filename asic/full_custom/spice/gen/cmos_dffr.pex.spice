@@ -2,36 +2,36 @@
 
 .subckt cmos_dffr_extracted CLK RST_N D Q VPWR VGND
 X0 a_2891_450# u_nand_m.Y.t4 VPWR.t4 VPWR.t9 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
-X1 u_tri_min.Y.t1 u_inv_clki.A.t5 a_2891_450# VPWR.t17 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
-X2 u_inv_clki.A.t0 CLK VGND VGND.t0 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
-X3 u_tri_min.Y.t0 u_inv_clki.A.t4 a_1611_150# VGND.t14 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X1 u_tri_min.Y.t1 u_inv_clkb.Y.t5 a_2891_450# VPWR.t17 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+X2 u_inv_clkb.Y.t0 CLK VGND VGND.t0 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X3 u_tri_min.Y.t0 u_inv_clkb.Y.t4 a_1611_150# VGND.t14 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
 X4 a_2891_150# u_nand_m.Y.t3 VGND.t6 VGND.t5 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
 X5 u_tri_min.Y.t3 u_inv_clki.Y.t3 a_2891_150# VGND.t16 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
 X6 a_3571_450# u_nand_m.Y.t6 VPWR.t11 VPWR.t10 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
-X7 u_tri_sin.Y.t0 u_inv_clki.A.t6 a_3571_450# VPWR.t18 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+X7 u_tri_sin.Y.t0 u_inv_clkb.Y.t6 a_3571_450# VPWR.t18 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
 X8 a_3571_150# u_nand_m.Y.t5 VGND.t8 VGND.t7 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
 X9 u_tri_sin.Y.t2 u_inv_clki.Y.t4 a_3571_150# VGND.t17 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
-X10 u_tri_sfb.A.t2 u_tri_sin.Y.t5 VPWR.t6 VPWR.t15 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
-X11 VPWR.t6 RST_N u_tri_sfb.A.t0 VPWR.t5 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
-X12 Q u_tri_sfb.A.t6 VPWR.t6 VPWR.t13 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
-X13 a_4251_150# u_tri_sin.Y.t4 VGND.t11 VGND.t13 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
-X14 u_tri_sfb.A.t1 RST_N a_4251_150# VGND.t18 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
-X15 Q u_tri_sfb.A.t5 VGND.t11 VGND.t10 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
-X16 a_4851_450# u_tri_sfb.A.t4 VPWR.t6 VPWR.t14 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X10 u_nand_s.Y.t2 u_tri_sin.Y.t5 VPWR.t6 VPWR.t15 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X11 VPWR.t6 RST_N u_nand_s.Y.t0 VPWR.t5 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+X12 Q u_nand_s.Y.t6 VPWR.t6 VPWR.t12 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+X13 a_4251_150# u_tri_sin.Y.t4 VGND.t10 VGND.t13 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X14 u_nand_s.Y.t1 RST_N a_4251_150# VGND.t18 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X15 Q u_nand_s.Y.t5 VGND.t10 VGND.t9 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X16 a_4851_450# u_nand_s.Y.t4 VPWR.t6 VPWR.t13 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
 X17 u_tri_sin.Y.t3 u_inv_clki.Y.t5 a_4851_450# VPWR.t19 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
 X18 a_1611_450# u_inv_d.Y VPWR.t2 VPWR.t8 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
-X19 u_inv_clki.Y.t1 u_inv_clki.A.t3 VPWR VPWR.t7 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
-X20 a_4851_150# u_tri_sfb.A.t3 VGND.t11 VGND.t12 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
-X21 u_tri_sin.Y.t1 u_inv_clki.A.t7 a_4851_150# VGND.t19 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X19 u_inv_clki.Y.t1 u_inv_clkb.Y.t3 VPWR VPWR.t7 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+X20 a_4851_150# u_nand_s.Y.t3 VGND.t10 VGND.t11 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X21 u_tri_sin.Y.t1 u_inv_clkb.Y.t7 a_4851_150# VGND.t19 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
 X22 a_1611_150# u_inv_d.Y VGND.t2 VGND.t4 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
 X23 u_inv_d.Y D VPWR.t2 VPWR.t1 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
-X24 u_nand_m.Y.t2 u_tri_min.Y.t5 VPWR.t4 VPWR.t12 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X24 u_nand_m.Y.t2 u_tri_min.Y.t5 VPWR.t4 VPWR.t14 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
 X25 VPWR.t4 RST_N u_nand_m.Y.t0 VPWR.t3 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
-X26 u_inv_clki.Y.t0 u_inv_clki.A.t2 VGND VGND.t3 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
-X27 u_inv_clki.A.t1 CLK VPWR VPWR.t0 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+X26 u_inv_clki.Y.t0 u_inv_clkb.Y.t2 VGND VGND.t3 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X27 u_inv_clkb.Y.t1 CLK VPWR VPWR.t0 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
 X28 u_tri_min.Y.t2 u_inv_clki.Y.t2 a_1611_450# VPWR.t16 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
 X29 u_inv_d.Y D VGND.t2 VGND.t1 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
-X30 a_2291_150# u_tri_min.Y.t4 VGND.t6 VGND.t9 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X30 a_2291_150# u_tri_min.Y.t4 VGND.t6 VGND.t12 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
 X31 u_nand_m.Y.t1 RST_N a_2291_150# VGND.t15 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
 R0 u_tri_sin.Y.t3 u_tri_sin.Y.t1 13840.1
 R1 u_tri_sin.Y.t3 u_tri_sin.Y.n0 735.774
@@ -42,25 +42,25 @@ R5 u_tri_sin.Y.t4 u_tri_sin.Y.n0 477.289
 R6 u_tri_sin.Y.t0 u_tri_sin.Y.t2 14792.6
 R7 u_tri_sin.Y.t0 u_tri_sin.Y.n0 732.129
 R8 u_tri_sin.Y.t2 u_tri_sin.Y.n0 332.702
-R9 u_tri_sfb.A.t0 u_tri_sfb.A.t2 52.2055
-R10 u_tri_sfb.A.t6 u_tri_sfb.A.t5 655.322
-R11 u_tri_sfb.A.t6 u_tri_sfb.A.n0 876.317
-R12 u_tri_sfb.A.t5 u_tri_sfb.A.n0 558.587
-R13 u_tri_sfb.A.t4 u_tri_sfb.A.t3 863.63
-R14 u_tri_sfb.A.t4 u_tri_sfb.A.n0 715.167
-R15 u_tri_sfb.A.t3 u_tri_sfb.A.n0 477.938
-R16 u_tri_sfb.A.t2 u_tri_sfb.A.t1 27911.9
-R17 u_tri_sfb.A.t2 u_tri_sfb.A.n0 613.62
-R18 u_tri_sfb.A.t1 u_tri_sfb.A.n0 268.094
-R19 u_tri_min.Y.t2 u_tri_min.Y.t0 14792.6
-R20 u_tri_min.Y.t2 u_tri_min.Y.n0 732.129
-R21 u_tri_min.Y.t0 u_tri_min.Y.n0 332.702
-R22 u_tri_min.Y.t5 u_tri_min.Y.t4 864.477
-R23 u_tri_min.Y.t5 u_tri_min.Y.n0 714.197
-R24 u_tri_min.Y.t4 u_tri_min.Y.n0 477.289
-R25 u_tri_min.Y.t1 u_tri_min.Y.t3 13840.1
-R26 u_tri_min.Y.t1 u_tri_min.Y.n0 735.774
-R27 u_tri_min.Y.t3 u_tri_min.Y.n0 334.358
+R9 u_tri_min.Y.t2 u_tri_min.Y.t0 14792.6
+R10 u_tri_min.Y.t2 u_tri_min.Y.n0 732.129
+R11 u_tri_min.Y.t0 u_tri_min.Y.n0 332.702
+R12 u_tri_min.Y.t5 u_tri_min.Y.t4 864.477
+R13 u_tri_min.Y.t5 u_tri_min.Y.n0 714.197
+R14 u_tri_min.Y.t4 u_tri_min.Y.n0 477.289
+R15 u_tri_min.Y.t1 u_tri_min.Y.t3 13840.1
+R16 u_tri_min.Y.t1 u_tri_min.Y.n0 735.774
+R17 u_tri_min.Y.t3 u_tri_min.Y.n0 334.358
+R18 u_nand_s.Y.t0 u_nand_s.Y.t2 52.2055
+R19 u_nand_s.Y.t6 u_nand_s.Y.t5 655.322
+R20 u_nand_s.Y.t6 u_nand_s.Y.n0 876.317
+R21 u_nand_s.Y.t5 u_nand_s.Y.n0 558.587
+R22 u_nand_s.Y.t4 u_nand_s.Y.t3 863.63
+R23 u_nand_s.Y.t4 u_nand_s.Y.n0 715.167
+R24 u_nand_s.Y.t3 u_nand_s.Y.n0 477.938
+R25 u_nand_s.Y.t2 u_nand_s.Y.t1 27911.9
+R26 u_nand_s.Y.t2 u_nand_s.Y.n0 613.62
+R27 u_nand_s.Y.t1 u_nand_s.Y.n0 268.094
 R28 u_nand_m.Y.t0 u_nand_m.Y.t2 52.2055
 R29 u_nand_m.Y.t6 u_nand_m.Y.t5 858.745
 R30 u_nand_m.Y.t6 u_nand_m.Y.n0 720.831
@@ -80,34 +80,34 @@ R43 u_inv_clki.Y.n0 u_inv_clki.Y.t3 427.015
 R44 u_inv_clki.Y.t1 u_inv_clki.Y.t0 22113.9
 R45 u_inv_clki.Y.t1 u_inv_clki.Y.n0 698.635
 R46 u_inv_clki.Y.t0 u_inv_clki.Y.n0 307.772
-R47 u_inv_clki.A.n1 u_inv_clki.A.n0 6.39003
-R48 u_inv_clki.A.t6 u_inv_clki.A.n1 772.466
-R49 u_inv_clki.A.t6 u_inv_clki.A.t5 37530.9
-R50 u_inv_clki.A.n1 u_inv_clki.A.t5 770.104
-R51 u_inv_clki.A.t7 u_inv_clki.A.n0 420.63
-R52 u_inv_clki.A.t7 u_inv_clki.A.t4 38222.1
-R53 u_inv_clki.A.n0 u_inv_clki.A.t4 409.229
-R54 u_inv_clki.A.t3 u_inv_clki.A.t2 656.663
-R55 u_inv_clki.A.t3 u_inv_clki.A.n0 872.414
-R56 u_inv_clki.A.t2 u_inv_clki.A.n0 556.101
-R57 u_inv_clki.A.t1 u_inv_clki.A.t0 22113.9
-R58 u_inv_clki.A.t1 u_inv_clki.A.n1 698.635
-R59 u_inv_clki.A.t0 u_inv_clki.A.n1 307.772
+R47 u_inv_clkb.Y.n1 u_inv_clkb.Y.n0 6.39003
+R48 u_inv_clkb.Y.t6 u_inv_clkb.Y.n1 772.466
+R49 u_inv_clkb.Y.t6 u_inv_clkb.Y.t5 37530.9
+R50 u_inv_clkb.Y.n1 u_inv_clkb.Y.t5 770.104
+R51 u_inv_clkb.Y.t7 u_inv_clkb.Y.n0 420.63
+R52 u_inv_clkb.Y.t7 u_inv_clkb.Y.t4 38222.1
+R53 u_inv_clkb.Y.n0 u_inv_clkb.Y.t4 409.229
+R54 u_inv_clkb.Y.t3 u_inv_clkb.Y.t2 656.663
+R55 u_inv_clkb.Y.t3 u_inv_clkb.Y.n0 872.414
+R56 u_inv_clkb.Y.t2 u_inv_clkb.Y.n0 556.101
+R57 u_inv_clkb.Y.t1 u_inv_clkb.Y.t0 22113.9
+R58 u_inv_clkb.Y.t1 u_inv_clkb.Y.n1 698.635
+R59 u_inv_clkb.Y.t0 u_inv_clkb.Y.n1 307.772
 R60 VPWR VPWR.t0 475.271
-R61 VPWR.t19 VPWR.t13 643.308
-R62 VPWR.t13 VPWR.t6 379.3
+R61 VPWR.t19 VPWR.t12 643.308
+R62 VPWR.t12 VPWR.t6 379.3
 R63 VPWR.t16 VPWR.t8 254.332
-R64 VPWR.t12 VPWR.t3 254.332
+R64 VPWR.t14 VPWR.t3 254.332
 R65 VPWR.t17 VPWR.t9 254.332
 R66 VPWR.t10 VPWR.t18 254.332
 R67 VPWR.t5 VPWR.t15 254.332
-R68 VPWR.t14 VPWR.t19 254.332
+R68 VPWR.t13 VPWR.t19 254.332
 R69 VPWR.t6 VPWR.t11 2.55258
 R70 VPWR.t4 VPWR.t11 1.66717
 R71 VPWR.t2 VPWR.t4 1.45883
 R72 VPWR VPWR.t2 1.14633
-R73 VPWR.t14 VPWR.t5 1354.54
-R74 VPWR.t14 VPWR.t6 1040.66
+R73 VPWR.t13 VPWR.t5 1354.54
+R74 VPWR.t13 VPWR.t6 1040.66
 R75 VPWR.t5 VPWR.t6 1373.68
 R76 VPWR.t15 VPWR.t18 1651.67
 R77 VPWR.t15 VPWR.t6 973.84
@@ -118,8 +118,8 @@ R81 VPWR.t17 VPWR.t11 1675
 R82 VPWR.t9 VPWR.t3 1354.54
 R83 VPWR.t9 VPWR.t4 1040.66
 R84 VPWR.t3 VPWR.t4 1373.68
-R85 VPWR.t12 VPWR.t16 1651.67
-R86 VPWR.t12 VPWR.t4 973.84
+R85 VPWR.t14 VPWR.t16 1651.67
+R86 VPWR.t14 VPWR.t4 973.84
 R87 VPWR.t16 VPWR.t4 1675
 R88 VPWR.t8 VPWR.t1 1309.97
 R89 VPWR.t8 VPWR.t2 1054.35
@@ -128,33 +128,33 @@ R91 VPWR.t1 VPWR.t7 1259.65
 R92 VPWR.t7 VPWR.t2 1358.98
 R93 VPWR.t7 VPWR.t0 1259.65
 R94 VPWR.t7 VPWR 1013.84
-R95 VGND.t19 VGND.t10 3536.45
+R95 VGND.t19 VGND.t9 3536.45
 R96 VGND VGND.t0 1967.63
 R97 VGND.t14 VGND.t4 1398.13
-R98 VGND.t9 VGND.t15 1398.13
+R98 VGND.t12 VGND.t15 1398.13
 R99 VGND.t16 VGND.t5 1398.13
 R100 VGND.t7 VGND.t17 1398.13
 R101 VGND.t18 VGND.t13 1398.13
-R102 VGND.t12 VGND.t19 1398.13
-R103 VGND.t10 VGND.t11 1179.3
-R104 VGND.t11 VGND.t8 2.55258
+R102 VGND.t11 VGND.t19 1398.13
+R103 VGND.t9 VGND.t10 1179.3
+R104 VGND.t10 VGND.t8 2.55258
 R105 VGND.t6 VGND.t8 1.66717
 R106 VGND.t2 VGND.t6 1.45883
 R107 VGND VGND.t2 1.14633
-R108 VGND.t12 VGND.t18 9501.91
-R109 VGND.t12 VGND.t11 4128.78
-R110 VGND.t18 VGND.t11 5450
+R108 VGND.t11 VGND.t18 9501.91
+R109 VGND.t11 VGND.t10 4128.78
+R110 VGND.t18 VGND.t10 5450
 R111 VGND.t13 VGND.t17 11758.2
-R112 VGND.t13 VGND.t11 3921.01
-R113 VGND.t17 VGND.t11 6744.14
+R112 VGND.t13 VGND.t10 3921.01
+R113 VGND.t17 VGND.t10 6744.14
 R114 VGND.t7 VGND.t16 11758.2
 R115 VGND.t7 VGND.t8 3921.01
 R116 VGND.t16 VGND.t8 6744.14
 R117 VGND.t5 VGND.t15 9501.91
 R118 VGND.t5 VGND.t6 4128.78
 R119 VGND.t15 VGND.t6 5450
-R120 VGND.t9 VGND.t14 11758.2
-R121 VGND.t9 VGND.t6 3921.01
+R120 VGND.t12 VGND.t14 11758.2
+R121 VGND.t12 VGND.t6 3921.01
 R122 VGND.t14 VGND.t6 6744.14
 R123 VGND.t4 VGND.t1 9163.46
 R124 VGND.t4 VGND.t2 4171.33
@@ -163,11 +163,11 @@ R126 VGND.t1 VGND.t3 8769.09
 R127 VGND.t3 VGND.t2 5350.72
 R128 VGND.t3 VGND.t0 8769.09
 R129 VGND.t3 VGND 3991.81
-C0 u_tri_sin.Y.n0 u_tri_sfb.A.n0 0.46518f
-C1 u_tri_sin.Y.n0 u_tri_min.Y.n0 0.0092f
+C0 u_tri_sin.Y.n0 u_tri_min.Y.n0 0.0092f
+C1 u_tri_sin.Y.n0 u_nand_s.Y.n0 0.46518f
 C2 u_tri_sin.Y.n0 u_nand_m.Y.n0 0.04482f
 C3 u_tri_sin.Y.n0 u_inv_clki.Y.n0 0.35689f
-C4 u_tri_sin.Y.n0 u_inv_clki.A.n0 0.26804f
+C4 u_tri_sin.Y.n0 u_inv_clkb.Y.n0 0.26804f
 C5 u_tri_sin.Y.n0 a_3571_450# 0.00948f
 C6 u_tri_sin.Y.n0 a_4851_450# 0.00969f
 C7 u_tri_sin.Y.n0 a_3571_150# 0.00521f
@@ -176,35 +176,35 @@ C9 u_tri_sin.Y.n0 a_4851_150# 0.00771f
 C10 u_tri_sin.Y.n0 VPWR 0.3192f
 C11 u_tri_sin.Y.n0 RST_N 0.45233f
 C12 u_tri_sin.Y.n0 Q 0.01211f
-C13 u_tri_sfb.A.n0 u_tri_min.Y.n0 0
-C14 u_tri_sfb.A.n0 u_nand_m.Y.n0 0.00555f
-C15 u_tri_sfb.A.n0 u_inv_clki.Y.n0 0.4794f
-C16 u_tri_sfb.A.n0 u_inv_clki.A.n0 0.11434f
-C17 u_tri_sfb.A.n0 a_3571_450# 0
-C18 u_tri_sfb.A.n0 a_4851_450# 0.0106f
-C19 u_tri_sfb.A.n0 a_2891_150# 0
-C20 u_tri_sfb.A.n0 a_3571_150# 0
-C21 u_tri_sfb.A.n0 a_4251_150# 0.0109f
-C22 u_tri_sfb.A.n0 a_4851_150# 0.00286f
-C23 u_tri_sfb.A.n0 VPWR 0.56363f
-C24 u_tri_sfb.A.n0 RST_N 0.1181f
-C25 u_tri_sfb.A.n0 Q 0.08002f
-C26 u_tri_min.Y.n0 u_nand_m.Y.n0 0.45364f
-C27 u_tri_min.Y.n0 u_inv_clki.Y.n0 0.51791f
-C28 u_tri_min.Y.n0 u_inv_clki.A.n0 0.16673f
-C29 u_tri_min.Y.n0 u_inv_d.Y 0.04282f
-C30 u_tri_min.Y.n0 a_1611_450# 0.00948f
-C31 u_tri_min.Y.n0 a_2891_450# 0.00969f
-C32 u_tri_min.Y.n0 a_3571_450# 0
-C33 u_tri_min.Y.n0 a_1611_150# 0.00521f
-C34 u_tri_min.Y.n0 a_2291_150# 0.00219f
-C35 u_tri_min.Y.n0 a_2891_150# 0.00524f
-C36 u_tri_min.Y.n0 a_3571_150# 0
-C37 u_tri_min.Y.n0 VPWR 0.32489f
-C38 u_tri_min.Y.n0 D 0.00417f
-C39 u_tri_min.Y.n0 RST_N 0.45598f
+C13 u_tri_min.Y.n0 u_nand_s.Y.n0 0
+C14 u_tri_min.Y.n0 u_nand_m.Y.n0 0.45364f
+C15 u_tri_min.Y.n0 u_inv_clki.Y.n0 0.51791f
+C16 u_tri_min.Y.n0 u_inv_clkb.Y.n0 0.16673f
+C17 u_tri_min.Y.n0 u_inv_d.Y 0.04282f
+C18 u_tri_min.Y.n0 a_1611_450# 0.00948f
+C19 u_tri_min.Y.n0 a_2891_450# 0.00969f
+C20 u_tri_min.Y.n0 a_3571_450# 0
+C21 u_tri_min.Y.n0 a_1611_150# 0.00521f
+C22 u_tri_min.Y.n0 a_2291_150# 0.00219f
+C23 u_tri_min.Y.n0 a_2891_150# 0.00524f
+C24 u_tri_min.Y.n0 a_3571_150# 0
+C25 u_tri_min.Y.n0 VPWR 0.32489f
+C26 u_tri_min.Y.n0 D 0.00417f
+C27 u_tri_min.Y.n0 RST_N 0.45598f
+C28 u_nand_s.Y.n0 u_nand_m.Y.n0 0.00555f
+C29 u_nand_s.Y.n0 u_inv_clki.Y.n0 0.4794f
+C30 u_nand_s.Y.n0 u_inv_clkb.Y.n0 0.11434f
+C31 u_nand_s.Y.n0 a_3571_450# 0
+C32 u_nand_s.Y.n0 a_4851_450# 0.0106f
+C33 u_nand_s.Y.n0 a_2891_150# 0
+C34 u_nand_s.Y.n0 a_3571_150# 0
+C35 u_nand_s.Y.n0 a_4251_150# 0.0109f
+C36 u_nand_s.Y.n0 a_4851_150# 0.00286f
+C37 u_nand_s.Y.n0 VPWR 0.56363f
+C38 u_nand_s.Y.n0 RST_N 0.1181f
+C39 u_nand_s.Y.n0 Q 0.08002f
 C40 u_nand_m.Y.n0 u_inv_clki.Y.n0 0.7205f
-C41 u_nand_m.Y.n0 u_inv_clki.A.n0 0.12849f
+C41 u_nand_m.Y.n0 u_inv_clkb.Y.n0 0.12849f
 C42 u_nand_m.Y.n0 u_inv_d.Y 0
 C43 u_nand_m.Y.n0 a_1611_450# 0
 C44 u_nand_m.Y.n0 a_2891_450# 0.0105f
@@ -215,7 +215,7 @@ C48 u_nand_m.Y.n0 a_3571_150# 0.0015f
 C49 u_nand_m.Y.n0 VPWR 0.51634f
 C50 u_nand_m.Y.n0 D 0
 C51 u_nand_m.Y.n0 RST_N 0.2991f
-C52 u_inv_clki.Y.n0 u_inv_clki.A.n0 3.31551f
+C52 u_inv_clki.Y.n0 u_inv_clkb.Y.n0 3.31551f
 C53 u_inv_clki.Y.n0 u_inv_d.Y 0.36025f
 C54 u_inv_clki.Y.n0 a_1611_450# 0.01337f
 C55 u_inv_clki.Y.n0 a_2891_450# 0.00512f
@@ -232,22 +232,22 @@ C65 u_inv_clki.Y.n0 CLK 0
 C66 u_inv_clki.Y.n0 D 0.08052f
 C67 u_inv_clki.Y.n0 RST_N 0.79778f
 C68 u_inv_clki.Y.n0 Q 0.00279f
-C69 u_inv_clki.A.n0 u_inv_d.Y 0.0552f
-C70 u_inv_clki.A.n0 a_1611_450# 0.00245f
-C71 u_inv_clki.A.n0 a_2891_450# 0.00803f
-C72 u_inv_clki.A.n0 a_3571_450# 0.01089f
-C73 u_inv_clki.A.n0 a_4851_450# 0
-C74 u_inv_clki.A.n0 a_1611_150# 0.00428f
-C75 u_inv_clki.A.n0 a_2291_150# 0.00267f
-C76 u_inv_clki.A.n0 a_2891_150# 0.00109f
-C77 u_inv_clki.A.n0 a_3571_150# 0.00107f
-C78 u_inv_clki.A.n0 a_4251_150# 0.00278f
-C79 u_inv_clki.A.n0 a_4851_150# 0.00584f
-C80 u_inv_clki.A.n0 VPWR 1.85153f
-C81 u_inv_clki.A.n0 CLK 0.10861f
-C82 u_inv_clki.A.n0 D 0.02103f
-C83 u_inv_clki.A.n0 RST_N 0.14467f
-C84 u_inv_clki.A.n0 Q 0.00371f
+C69 u_inv_clkb.Y.n0 u_inv_d.Y 0.0552f
+C70 u_inv_clkb.Y.n0 a_1611_450# 0.00245f
+C71 u_inv_clkb.Y.n0 a_2891_450# 0.00803f
+C72 u_inv_clkb.Y.n0 a_3571_450# 0.01089f
+C73 u_inv_clkb.Y.n0 a_4851_450# 0
+C74 u_inv_clkb.Y.n0 a_1611_150# 0.00428f
+C75 u_inv_clkb.Y.n0 a_2291_150# 0.00267f
+C76 u_inv_clkb.Y.n0 a_2891_150# 0.00109f
+C77 u_inv_clkb.Y.n0 a_3571_150# 0.00107f
+C78 u_inv_clkb.Y.n0 a_4251_150# 0.00278f
+C79 u_inv_clkb.Y.n0 a_4851_150# 0.00584f
+C80 u_inv_clkb.Y.n0 VPWR 1.85153f
+C81 u_inv_clkb.Y.n0 CLK 0.10861f
+C82 u_inv_clkb.Y.n0 D 0.02103f
+C83 u_inv_clkb.Y.n0 RST_N 0.14467f
+C84 u_inv_clkb.Y.n0 Q 0.00371f
 C85 u_inv_d.Y a_1611_450# 0.0033f
 C86 u_inv_d.Y a_1611_150# 0.00184f
 C87 u_inv_d.Y VPWR 0.23859f
@@ -299,28 +299,28 @@ C132 VPWR.t7 VGND 0.4898f
 C133 VPWR.t8 VGND 0.33496f
 C134 VPWR.t9 VGND 0.33934f
 C135 VPWR.t15 VGND 0.36802f
-C136 VPWR.t13 VGND 0.77539f
+C136 VPWR.t12 VGND 0.77539f
 C137 VPWR.t19 VGND 0.31943f
-C138 VPWR.t14 VGND 0.33934f
+C138 VPWR.t13 VGND 0.33934f
 C139 VPWR.t5 VGND 0.35387f
 C140 VPWR.t18 VGND 0.40339f
 C141 VPWR.t10 VGND 0.36802f
 C142 VPWR.t17 VGND 0.40339f
 C143 VPWR.t3 VGND 0.35387f
-C144 VPWR.t12 VGND 0.36802f
+C144 VPWR.t14 VGND 0.36802f
 C145 VPWR.t16 VGND 0.40339f
 C146 VPWR.t1 VGND 0.49402f
 C147 VPWR.t0 VGND 0.52658f
-C148 u_inv_clki.A.t0 VGND 0.05098f
-C149 u_inv_clki.A.t6 VGND 0.12702f
-C150 u_inv_clki.A.t5 VGND 0.12632f
-C151 u_inv_clki.A.t7 VGND 0.10724f
-C152 u_inv_clki.A.t4 VGND 0.09373f
-C153 u_inv_clki.A.t3 VGND 0.06302f
-C154 u_inv_clki.A.t2 VGND 0.06043f
-C155 u_inv_clki.A.n0 VGND 1.48501f
-C156 u_inv_clki.A.n1 VGND 1.36186f
-C157 u_inv_clki.A.t1 VGND 0.09106f
+C148 u_inv_clkb.Y.t0 VGND 0.05098f
+C149 u_inv_clkb.Y.t6 VGND 0.12702f
+C150 u_inv_clkb.Y.t5 VGND 0.12632f
+C151 u_inv_clkb.Y.t7 VGND 0.10724f
+C152 u_inv_clkb.Y.t4 VGND 0.09373f
+C153 u_inv_clkb.Y.t3 VGND 0.06302f
+C154 u_inv_clkb.Y.t2 VGND 0.06043f
+C155 u_inv_clkb.Y.n0 VGND 1.48501f
+C156 u_inv_clkb.Y.n1 VGND 1.36186f
+C157 u_inv_clkb.Y.t1 VGND 0.09106f
 C158 u_inv_clki.Y.t0 VGND 0.01874f
 C159 u_inv_clki.Y.t5 VGND 0.04763f
 C160 u_inv_clki.Y.t2 VGND 0.04493f
@@ -336,21 +336,21 @@ C169 u_nand_m.Y.t3 VGND 0.02049f
 C170 u_nand_m.Y.n0 VGND 0.30162f
 C171 u_nand_m.Y.t2 VGND 0.04266f
 C172 u_nand_m.Y.t0 VGND 0.01381f
-C173 u_tri_min.Y.t3 VGND 0.01866f
-C174 u_tri_min.Y.t2 VGND 0.03313f
-C175 u_tri_min.Y.t0 VGND 0.01835f
-C176 u_tri_min.Y.t5 VGND 0.01763f
-C177 u_tri_min.Y.t4 VGND 0.01496f
-C178 u_tri_min.Y.n0 VGND 0.2167f
-C179 u_tri_min.Y.t1 VGND 0.03328f
-C180 u_tri_sfb.A.t1 VGND 0.02862f
-C181 u_tri_sfb.A.t6 VGND 0.03629f
-C182 u_tri_sfb.A.t5 VGND 0.03489f
-C183 u_tri_sfb.A.t4 VGND 0.03208f
-C184 u_tri_sfb.A.t3 VGND 0.02729f
-C185 u_tri_sfb.A.n0 VGND 0.39635f
-C186 u_tri_sfb.A.t2 VGND 0.05683f
-C187 u_tri_sfb.A.t0 VGND 0.0184f
+C173 u_nand_s.Y.t1 VGND 0.02862f
+C174 u_nand_s.Y.t6 VGND 0.03629f
+C175 u_nand_s.Y.t5 VGND 0.03489f
+C176 u_nand_s.Y.t4 VGND 0.03208f
+C177 u_nand_s.Y.t3 VGND 0.02729f
+C178 u_nand_s.Y.n0 VGND 0.39635f
+C179 u_nand_s.Y.t2 VGND 0.05683f
+C180 u_nand_s.Y.t0 VGND 0.0184f
+C181 u_tri_min.Y.t3 VGND 0.01866f
+C182 u_tri_min.Y.t2 VGND 0.03313f
+C183 u_tri_min.Y.t0 VGND 0.01835f
+C184 u_tri_min.Y.t5 VGND 0.01763f
+C185 u_tri_min.Y.t4 VGND 0.01496f
+C186 u_tri_min.Y.n0 VGND 0.2167f
+C187 u_tri_min.Y.t1 VGND 0.03328f
 C188 u_tri_sin.Y.t2 VGND 0.01865f
 C189 u_tri_sin.Y.t3 VGND 0.03382f
 C190 u_tri_sin.Y.t1 VGND 0.01897f

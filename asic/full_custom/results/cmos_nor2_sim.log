@@ -1,7 +1,7 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
 
 Note: Compatibility modes selected: hs a
-
-Warning: m=xx on .subckt line will override multiplier m hierarchy!
 
 
 Circuit: * post-layout ngspice 4-state truth-table & propagation delay test for cmos_nor2
@@ -26,7 +26,7 @@ va#branch                                    0
 vvss#branch                        3.78637e-12
 vvdd#branch                       -3.78641e-12
 
-
+ Reference value :  0.00000e+00 Reference value :  1.18425e-08 Reference value :  2.37525e-08 Reference value :  3.50525e-08 Reference value :  4.82825e-08
 No. of Data Rows : 12038
 y00_a               =  1.80000e+00
 y01                 =  1.69634e-07

@@ -117,3 +117,17 @@
     - `bit_cnt_d[0] = (~ready_o) & (~bit_cnt_q[0])` (`1 NOR2(ready_o, bit_cnt_q[0])`).
     - `bit_cnt_d[1] = (~ready_o) & (bit_cnt_q[1] ^ bit_cnt_q[0])`.
     - `shift_reg_q[3:0]` của `p2s_4bit` không cần mạch clear riêng khi kết thúc khung ở `cnt == 3, load_i == 0` vì tại chu kỳ bit cuối `q[3:1]` đã dịch thành `3'b000`, nên dịch phải thêm 1 lần tự động đưa toàn bộ `shift_reg_q` về `4'b0000`.
+
+
+---
+
+## 9. Ghi nhận Kỹ thuật Thực tế Full-Custom Sky130 (`Magic` / `ngspice` / `KLayout`)
+- **Luật DRC Sky130 cho `via2`/`via3`/`met3`/`met4` (đo trực tiếp trên Magic 8.3):**
+  - `via2` (`m3c`): cut box `0.28 × 0.28 µm` (`±0.14`), pad `met2` `0.40 × 0.40 µm`, pad `met3` `0.42 × 0.42 µm`.
+  - `via3`: tên lớp trong Magic là `via3` (không phải `m4c`), cut box tối thiểu `0.32 × 0.32 µm` (`±0.16`, rule `via3.1 + 2 * via3.4`), pad `met3`/`met4` `0.50 × 0.50 µm` (`0.25 µm² >= 0.24 µm²` thỏa `met3.6` và `met4.4a`).
+  - Xóa `${CELL}.mag` cũ trước `magic ... "$GEN_TCL"` trong `verify_cell.sh` giúp mọi lần dựng lại layout 100% idempotent, không bị cảnh báo `Can't place a cell on an exact copy of itself`.
+- **Tài nguyên thực tế Full-Custom `converter_top`:** `782` MOSFET (`p2s_4bit`: `312`, `s2p_4bit`: `446`, `2 × cmos_mux2`: `24`), diện tích silicon `160.80 × 82.95 µm = 13,339.16 µm²`, mạng RC PEX trích xuất `6,258` tụ ký sinh và `3,984` điện trở ký sinh.
+- **`ngspice` Nutmega & Docker `iic-osic-tools`:**
+  - Trong khối `.control` của `ngspice`, biểu thức điều kiện số thực nên dùng `if (fail_cnt < 0.5)` thay vì `==`.
+  - Không ghi đè `-e HOME=/tmp` khi gọi `hpretl/iic-osic-tools:latest` vì entrypoint `/dockerstartup/scripts/ui_startup.sh` đọc `/headless/.bashrc`.
+- **Headless KLayout GDSII Render:** Dùng `QT_QPA_PLATFORM=offscreen` + `klayout.lay.LayoutView.save_image_with_options(..., target_box, False)` với khung tỷ lệ chuẩn theo `top_cell().dbbox()` cho ảnh PNG sắc nét toàn khung (tránh viền đen thừa của viewport mặc định 1:1).

@@ -1,7 +1,7 @@
 === [Phase 5A] Running Yosys Miter + ABC IC3/PDR Formal LEC ===
   Gold RTL     : /foss/designs/vlsi-1/rtl/{p2s_4bit,s2p_4bit,converter_top}.v
   Gate Netlist : /foss/designs/vlsi-1/asic/semi_custom/results/converter_top/converter_top.nl.v
-  Liberty      : /tmp/sky130_lec_rehc13.lib
+  Liberty      : /tmp/sky130_lec_l0Tr84.lib
 
  /----------------------------------------------------------------------------\
  |  yosys -- Yosys Open SYnthesis Suite                                       |
@@ -37,29 +37,25 @@ Top module:  \converter_top
 Used module:     \s2p_4bit
 Used module:     \p2s_4bit
 Parameter \DATA_WIDTH = 4
-Parameter \LSB_FIRST = 1
 
 4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\s2p_4bit'.
 Parameter \DATA_WIDTH = 4
-Parameter \LSB_FIRST = 1
-Generating RTLIL representation for module `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit'.
+Generating RTLIL representation for module `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100'.
 Parameter \DATA_WIDTH = 4
-Parameter \LSB_FIRST = 1
 
 4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\p2s_4bit'.
 Parameter \DATA_WIDTH = 4
-Parameter \LSB_FIRST = 1
-Generating RTLIL representation for module `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit'.
+Generating RTLIL representation for module `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100'.
 
 4.4. Analyzing design hierarchy..
 Top module:  \converter_top
-Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit
-Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit
+Used module:     $paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100
+Used module:     $paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100
 
 4.5. Analyzing design hierarchy..
 Top module:  \converter_top
-Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit
-Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit
+Used module:     $paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100
+Used module:     $paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100
 Removing unused module `\s2p_4bit'.
 Removing unused module `\p2s_4bit'.
 Removed 2 unused modules.
@@ -67,13 +63,11 @@ Removed 2 unused modules.
 5. Executing PROC pass (convert processes to netlists).
 
 5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
-Found and cleaned up 1 empty switch in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
-Cleaned up 2 empty switches.
+Cleaned up 0 empty switches.
 
 5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 3 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31 in module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
-Marked 2 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20 in module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+Marked 3 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31 in module $paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20 in module $paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
 Removed a total of 0 dead cases.
 
 5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -83,19 +77,19 @@ Promoted 0 assignments to connections.
 5.4. Executing PROC_INIT pass (extract init attributes).
 
 5.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
-Found async reset \rst_n in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Found async reset \rst_n in `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
+Found async reset \rst_n in `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
 
 5.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~5 debug messages>
 
 5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Creating decoders for process `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
      1/3: $0\shift_reg_q[3:0]
      2/3: $0\bit_cnt_q[1:0]
      3/3: $0\active_q[0:0]
-Creating decoders for process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Creating decoders for process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
      1/4: $0\data_ready_q[0:0]
      2/4: $0\p_data_q[3:0]
      3/4: $0\shift_reg_q[2:0]
@@ -104,40 +98,40 @@ Creating decoders for process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36
 5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 5.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\active_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Creating register for signal `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\active_q' using process `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
   created $adff cell `$procdff$80' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\bit_cnt_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Creating register for signal `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\bit_cnt_q' using process `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
   created $adff cell `$procdff$85' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\shift_reg_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Creating register for signal `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\shift_reg_q' using process `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
   created $adff cell `$procdff$90' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\bit_cnt_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Creating register for signal `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\bit_cnt_q' using process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
   created $adff cell `$procdff$95' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\shift_reg_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Creating register for signal `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\shift_reg_q' using process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
   created $adff cell `$procdff$100' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\data_ready_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Creating register for signal `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\data_ready_q' using process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
   created $adff cell `$procdff$105' with positive edge clock and positive level reset.
-Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\p_data_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Creating register for signal `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.\p_data_q' using process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
   created $adff cell `$procdff$110' with positive edge clock and positive level reset.
 
 5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 3 empty switches in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
-Removing empty process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
-Found and cleaned up 2 empty switches in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
-Removing empty process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Found and cleaned up 3 empty switches in `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
+Removing empty process `$paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:57$proc$31'.
+Found and cleaned up 2 empty switches in `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
+Removing empty process `$paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:53$proc$20'.
 Cleaned up 5 empty switches.
 
 5.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module converter_top.
-Optimizing module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
+Optimizing module $paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
 <suppressed ~6 debug messages>
-Optimizing module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+Optimizing module $paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
 <suppressed ~8 debug messages>
 
 6. Executing FLATTEN pass (flatten design).
-Deleting now unused module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
-Deleting now unused module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+Deleting now unused module $paramod\p2s_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\s2p_4bit\DATA_WIDTH=s32'00000000000000000000000000000100.
 <suppressed ~2 debug messages>
 
 7. Executing OPT pass (performing simple optimizations).
@@ -427,7 +421,7 @@ Removed 2 unused cells and 18 unused wires.
         5   $_OR_
         2   $_XOR_
 
-14. Executing Liberty frontend: /tmp/sky130_lec_rehc13.lib
+14. Executing Liberty frontend: /tmp/sky130_lec_l0Tr84.lib
 Ignoring cell sky130_fd_sc_hd__dlclkp_1 with missing function on output GCLK.
 Ignoring cell sky130_fd_sc_hd__dlclkp_2 with missing function on output GCLK.
 Ignoring cell sky130_fd_sc_hd__dlclkp_4 with missing function on output GCLK.
@@ -1373,13 +1367,13 @@ Removed 2 unused cells and 96 unused wires.
 <suppressed ~30 debug messages>
 
 33. Executing AIGER backend.
-=== MITER_AIG_READY: /tmp/converter_top_miter_HkeKQv.aig ===
+=== MITER_AIG_READY: /tmp/converter_top_miter_KZzgao.aig ===
 
-End of script. Logfile hash: ce5d739c3f, time: 0.32s, user: 0.24s, system: 0.04s, MEM: 50.83 MB peak
+End of script. Logfile hash: 4d0a4cc404, time: 0.17s, user: 0.14s, system: 0.03s, MEM: 49.06 MB peak
 Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
-Time spent: 24% 2x read_liberty (0 sec), 22% 9x read_verilog (0 sec), ...
-======== ABC command line "read_aiger /tmp/converter_top_miter_HkeKQv.aig; print_stats; pdr"
-[1;37m/tmp/converter_top_miter_HkeKQv:[0m i/o =   10/    1  lat =   34  and =    269  lev =  9
+Time spent: 23% 2x read_liberty (0 sec), 22% 9x read_verilog (0 sec), ...
+======== ABC command line "read_aiger /tmp/converter_top_miter_KZzgao.aig; print_stats; pdr"
+[1;37m/tmp/converter_top_miter_KZzgao:[0m i/o =   10/    1  lat =   34  and =    269  lev =  9
 Invariant F[4] : 34 clauses with 0 flops (out of 34) (cex = 0, ave = 3.56)
 Verification of invariant with 34 clauses was successful.  Time =     0.00 sec
 Property proved.  Time =     0.02 sec

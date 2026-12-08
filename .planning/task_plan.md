@@ -7,8 +7,8 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 3. **Giữ sẵn luồng Semi-Custom & Phase 5:** Đồng bộ cấu hình Semi-Custom LibreLane + Phase 5 (`Yosys LEC`, `OpenSTA đa góc + SDF`, `Icarus GLS`) cho bản RTL thuần LSB-first (không viết phần benchmark PPA tự động).
 
 ## Current Status
-- **Current Phase**: Phase D (Signoff Full-Custom `ngspice` + GDSII Image, Runner, Semi-Custom Re-Signoff & Docs)
-- **Overall Status**: In Progress (Phase A, B, C hoàn tất 100%; đang thực hiện Phase D)
+- **Current Phase**: Phase D Complete (All Phases A → D Completed)
+- **Overall Status**: Completed (100% — Phase A → Phase D nghiệm thu hoàn tất trên VM Linux EDA `192.168.1.7`)
 
 ---
 
@@ -74,16 +74,13 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 ---
 
 ### Phase D: Signoff Full-Custom (`ngspice` + GDSII Image), Chạy VM & Nghiệm thu
-- [ ] **Task D.1 — Testbench SPICE hậu layout cho `converter_top` (`asic/full_custom/spice/tb_fc_converter_top_post.spice`):**
-  - Mô phỏng `converter_top.pex.spice` (bao gồm RC ký sinh thực tế) tại `tt 25C 1.80V`, `100 MHz`, tải `10 fF` trên tất cả ngõ ra:
-    - Kiểm reset bất đồng bộ (`tx_ready_o == 1`, `rx_data_ready_o == 0`, `rx_p_data_o == 4'b0000`).
-    - Kiểm truyền loopback từ mẫu **`4'b1101`**: xác minh bit nối tiếp `tx_serial_o` xuất đúng thứ tự `1 -> 0 -> 1 -> 1`, `tx_done_o` bật đúng chu kỳ thứ 4, `rx_data_ready_o` bật 1 chu kỳ ở chu kỳ kế tiếp và `rx_p_data_o == 4'b1101`.
-    - Kiểm chế độ độc lập `loopback_en_i = 0` và recover sau mid-frame reset.
-- [ ] **Task D.2 — Script xuất ảnh GDSII (`asic/full_custom/scripts/render_gds.sh`) & Runner tổng hợp (`sim/asic/run_vm_asic.ps1` / `.sh`):**
-  - Dùng `klayout -b` (headless) xuất ảnh PNG layout của `converter_top.gds` (và `bitslice_1bit.gds`) lưu vào `docs/report/images/`.
-  - Mở rộng `sim/asic/run_vm_asic.ps1` / `.sh` thêm `-Stage full_custom` (chạy trọn `verify_cell.sh` từ leaf → `converter_top` + `ngspice` + `render_gds.sh` và kéo kết quả về Windows).
-- [ ] **Task D.3 — Kiểm tra tĩnh trước khi bật VM & Chạy thực tế trên VM Linux (`hrexz@192.168.1.7`):**
-  - Chạy thực tế toàn bộ: Core Icarus (`100% PASS`) + Full-Custom (`DRC=0`, `LVS=Match`, `ngspice PASS`, ảnh GDSII) + Semi-Custom & Phase 5 (`LibreLane`, `LEC`, `OpenSTA+SDF`, `GLS`).
-- [ ] **Task D.4 — Cập nhật tài liệu (`docs/README.md`) & Đóng nhật ký `.planning/progress.md`:**
-  - Cập nhật kiến trúc thuần LSB-first, cấu trúc transistor/layout Full-Custom `converter_top`, hướng dẫn chạy và kết quả signoff thực tế.
-- **Status**: in_progress
+- [x] **Task D.1 — Testbench SPICE hậu layout cho `converter_top` (`asic/full_custom/spice/tb_fc_converter_top_post.spice`):**
+  - Mô phỏng `converter_top.pex.spice` (`782` MOSFET, `6,258` tụ ký sinh, `3,984` điện trở ký sinh) tại `tt 25C 1.80V`, `100 MHz`, tải `10 fF` -> **`FC_CONVERTER_TOP_POST: PASS`** (`36/36` mốc điện áp đạt `1.800 V` / `< 40 µV`, `t_cq_tx_sv = 563.29 ps`, `t_cq_rx_rdy = 452.16 ps`, `P_avg = 295.73 µW`).
+- [x] **Task D.2 — Script xuất ảnh GDSII (`asic/full_custom/scripts/render_gds.sh`), `run_full_custom.sh` & Runner tổng hợp (`sim/asic/run_vm_asic.ps1` / `.sh`):**
+  - Headless `klayout.lay` + `sky130A.lyp` xuất ảnh PNG full-bleed vào `docs/report/images/{converter_top_fc,bitslice_1bit_fc,converter_top_semi}.png`.
+  - Mở rộng `sim/asic/run_vm_asic.ps1` / `.sh` thêm `-Stage full_custom` và tích hợp vào `-Stage all`.
+- [x] **Task D.3 — Chạy thực tế trọn bộ trên VM Linux (`hrexz@192.168.1.7`):**
+  - Chạy trọn 1 lệnh `.\sim\asic\run_vm_asic.ps1 -Stage all` (`exit 0`): Semi-Custom Phase 6 (`DRC=0, LVS=Match, Antenna=0, WNS=0`) + Phase 5A (`LEC_PASS`) + Phase 5B (`OpenSTA 3-corner PASS + SDF`) + Phase 5C (`GLS Functional & SDF 760/760 PASS`) + Full-Custom (`10/10` cell `DRC=0` & `LVS=Match`, `ngspice` `CMOS_NOR2_POST`/`BITSLICE_POST`/`FC_CONVERTER_TOP_POST: PASS`, 3 ảnh PNG GDSII).
+- [x] **Task D.4 — Cập nhật tài liệu (`docs/README.md`) & Đóng nhật ký `.planning/progress.md`:**
+  - Cập nhật kiến trúc thuần LSB-first, Mục 8 Full-Custom CMOS (bảng transistor, kết quả PEX `ngspice`, ảnh GDSII), bảng lệnh `-Stage full_custom` và chốt trạng thái hoàn tất 100%.
+- **Status**: completed

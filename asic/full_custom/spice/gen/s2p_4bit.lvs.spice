@@ -1,0 +1,73 @@
+* NGSPICE file created from s2p_4bit.ext - technology: sky130A
+
+.subckt cmos_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+.ends
+
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y EN a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 a_291_450# A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 Y ENB a_291_450# VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+
+.subckt cmos_mux2 D0 D1 S Y VGND VPWR
+Xu_inv_y u_tri1/Y Y VPWR VGND cmos_inv
+Xu_tri0 D0 u_tri0/EN S u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_tri1 D1 S u_tri0/EN u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_inv_s S u_tri0/EN VPWR VGND cmos_inv
+.ends
+
+.subckt cmos_nand2 A B Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y B a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 VPWR B Y VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+
+.subckt cmos_dffr CLK D Q RST_N VPWR VGND
+Xu_tri_sfb u_inv_q/A u_tri_sfb/EN u_tri_sin/EN u_nand_s/A VPWR VGND cmos_tri_inv
+Xu_nand_m u_nand_m/A RST_N u_nand_m/Y VPWR VGND cmos_nand2
+Xu_nand_s u_nand_s/A RST_N u_inv_q/A VPWR VGND cmos_nand2
+Xu_tri_sin u_nand_m/Y u_tri_sin/EN u_tri_sfb/EN u_nand_s/A VPWR VGND cmos_tri_inv
+Xu_tri_mfb u_nand_m/Y u_tri_sin/EN u_tri_sfb/EN u_nand_m/A VPWR VGND cmos_tri_inv
+Xu_inv_clkb CLK u_tri_sfb/EN VPWR VGND cmos_inv
+Xu_tri_min u_inv_d/Y u_tri_sfb/EN u_tri_sin/EN u_nand_m/A VPWR VGND cmos_tri_inv
+Xu_inv_d D u_inv_d/Y VPWR VGND cmos_inv
+Xu_inv_clki u_tri_sfb/EN u_tri_sin/EN VPWR VGND cmos_inv
+Xu_inv_q u_inv_q/A Q VPWR VGND cmos_inv
+.ends
+
+.subckt bitslice_1bit clk rst_n sel_i in0_i in1_i q_o VPWR VGND
+Xu_mux in0_i in1_i sel_i u_mux/Y VGND VPWR cmos_mux2
+Xu_dff clk u_mux/Y q_o rst_n VPWR VGND cmos_dffr
+.ends
+
+.subckt s2p_4bit clk rst_n serial_valid_i serial_i data_ready_o p_data_o[3] p_data_o[2]
++ p_data_o[1] p_data_o[0] VPWR VGND
+Xu_pd2 clk rst_n u_drdy_d/Y p_data_o[2] u_sr2/q_o p_data_o[2] VPWR VGND bitslice_1bit
+Xu_sr2 clk rst_n serial_valid_i u_sr2/q_o serial_i u_sr2/q_o VPWR VGND bitslice_1bit
+Xu_sv_n serial_valid_i u_sv_n/Y VPWR VGND cmos_inv
+Xu_pd3 clk rst_n u_drdy_d/Y p_data_o[3] serial_i p_data_o[3] VPWR VGND bitslice_1bit
+Xu_cnt1_d u_c1_t1/Y u_c1_t2/Y u_cnt1_d/Y VPWR VGND cmos_nand2
+Xu_dff_cnt0 clk u_cnt0_d/Y u_c0_t2/B rst_n VPWR VGND cmos_dffr
+Xu_drdy_n u_inc1/Y u_c1_t2/B u_drdy_n/Y VPWR VGND cmos_nand2
+Xu_inc1 u_inc1/A u_inc1/Y VPWR VGND cmos_inv
+Xu_dff_cnt1 clk u_cnt1_d/Y u_c1_t2/B rst_n VPWR VGND cmos_dffr
+Xu_c1_t1 u_inc1/Y u_c1_t1/B u_c1_t1/Y VPWR VGND cmos_nand2
+Xu_c1_t2 u_inc1/A u_c1_t2/B u_c1_t2/Y VPWR VGND cmos_nand2
+Xu_cnt1_n u_c1_t2/B u_c1_t1/B VPWR VGND cmos_inv
+Xu_cnt0_d u_c0_t1/Y u_c0_t2/Y u_cnt0_d/Y VPWR VGND cmos_nand2
+Xu_inc1_n serial_valid_i u_c0_t2/B u_inc1/A VPWR VGND cmos_nand2
+Xu_dff_drdy clk u_drdy_d/Y data_ready_o rst_n VPWR VGND cmos_dffr
+Xu_drdy_d u_drdy_n/Y u_drdy_d/Y VPWR VGND cmos_inv
+Xu_c0_t1 serial_valid_i u_c0_t1/B u_c0_t1/Y VPWR VGND cmos_nand2
+Xu_cnt0_n u_c0_t2/B u_c0_t1/B VPWR VGND cmos_inv
+Xu_c0_t2 u_sv_n/Y u_c0_t2/B u_c0_t2/Y VPWR VGND cmos_nand2
+Xu_pd0 clk rst_n u_drdy_d/Y p_data_o[0] u_sr0/q_o p_data_o[0] VPWR VGND bitslice_1bit
+Xu_sr0 clk rst_n serial_valid_i u_sr0/q_o u_sr1/q_o u_sr0/q_o VPWR VGND bitslice_1bit
+Xu_pd1 clk rst_n u_drdy_d/Y p_data_o[1] u_sr1/q_o p_data_o[1] VPWR VGND bitslice_1bit
+Xu_sr1 clk rst_n serial_valid_i u_sr1/q_o u_sr2/q_o u_sr1/q_o VPWR VGND bitslice_1bit
+.ends
+

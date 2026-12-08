@@ -1,0 +1,157 @@
+* Post-layout RC PEX ngspice signoff testbench for Full-Custom converter_top (SkyWater 130nm)
+* Corner: tt, 25C, 1.80V | Clock: 100 MHz (10 ns) | Output Load: 10 fF on all 9 outputs
+* Verifies:
+*   1) Async reset initial state (tx_ready_o=1, rx_data_ready_o=0, rx_p_data_o=4'b0000)
+*   2) Loopback mode (loopback_en_i=1) sending 4'b1101 LSB-first (1->0->1->1, tx_done_o, rx_data_ready_o 1-cycle pulse, rx_p_data_o=4'b1101)
+*   3) Independent mode (loopback_en_i=0) receiving 4'b1010 LSB-first (0->1->0->1) on rx_serial_valid_i/rx_serial_i
+*   4) Mid-frame async reset assertion and clean loopback recovery on 4'b1101
+
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/converter_top.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* 100 MHz clock: rising edges at 5n, 15n, 25n, ..., 235n
+VCLK clk 0 PULSE(0 1.8 5n 100p 100p 4.9n 10n)
+
+* Async active-low reset: initial reset 0..10n, mid-frame async reset 167n..174n
+VRST rst_n 0 PWL(0 0  9.9n 0  10.0n 1.8  166.9n 1.8  167.0n 0  173.9n 0  174.0n 1.8)
+
+* loopback_en_i: 1 during [0..85n], 0 during [85n..145n] (independent RX), 1 during [145n..245n]
+VLB loopback_en_i 0 PWL(0 1.8  84.9n 1.8  85.0n 0  144.9n 0  145.0n 1.8)
+
+* tx_load_i pulses:
+*   20n..30n   -> Edge 25n loads 4'b1101 (Scenario 1)
+*   150n..160n -> Edge 155n loads 4'b1101 (aborted mid-frame at 167n)
+*   180n..190n -> Edge 185n reloads 4'b1101 (Scenario 3 recovery)
+VLOAD tx_load_i 0 PWL(0 0  19.9n 0  20.0n 1.8  29.9n 1.8  30.0n 0  149.9n 0  150.0n 1.8  159.9n 1.8  160.0n 0  179.9n 0  180.0n 1.8  189.9n 1.8  190.0n 0)
+
+* Parallel TX word fixed to 4'b1101 (tx_p_data_i[3:0] = 1, 1, 0, 1)
+VTXD3 tx_p_data_3 0 DC 1.8
+VTXD2 tx_p_data_2 0 DC 1.8
+VTXD1 tx_p_data_1 0 DC 0.0
+VTXD0 tx_p_data_0 0 DC 1.8
+
+* External RX inputs for Scenario 2 (independent mode, 4'b1010 LSB-first: 0->1->0->1 at edges 95n, 105n, 115n, 125n)
+VRXSV rx_serial_valid_i 0 PWL(0 0  89.9n 0  90.0n 1.8  129.9n 1.8  130.0n 0)
+VRXSD rx_serial_i       0 PWL(0 0  99.9n 0  100.0n 1.8  109.9n 1.8  110.0n 0  119.9n 0  120.0n 1.8  129.9n 1.8  130.0n 0)
+
+* Canonical 21-port instantiation matching converter_top.pex.spice
+Xdut clk rst_n loopback_en_i tx_load_i
++ tx_p_data_3 tx_p_data_2 tx_p_data_1 tx_p_data_0
++ tx_ready_o tx_serial_valid_o tx_serial_o tx_done_o
++ rx_serial_valid_i rx_serial_i rx_data_ready_o
++ rx_p_data_3 rx_p_data_2 rx_p_data_1 rx_p_data_0
++ vdd vss converter_top
+
+* 10 fF capacitive load on every output pin
+C_tx_rdy  tx_ready_o        0 10f
+C_tx_sv   tx_serial_valid_o 0 10f
+C_tx_so   tx_serial_o       0 10f
+C_tx_done tx_done_o         0 10f
+C_rx_drdy rx_data_ready_o   0 10f
+C_rx_d3   rx_p_data_3       0 10f
+C_rx_d2   rx_p_data_2       0 10f
+C_rx_d1   rx_p_data_1       0 10f
+C_rx_d0   rx_p_data_0       0 10f
+
+.control
+set filetype=ascii
+tran 25p 245n
+
+* --- [1] Reset State Check (t = 19n) ---
+meas tran rst_tx_rdy  FIND v(tx_ready_o)        AT=19n
+meas tran rst_tx_sv   FIND v(tx_serial_valid_o) AT=19n
+meas tran rst_rx_drdy FIND v(rx_data_ready_o)   AT=19n
+meas tran rst_rx_d3   FIND v(rx_p_data_3)       AT=19n
+meas tran rst_rx_d2   FIND v(rx_p_data_2)       AT=19n
+meas tran rst_rx_d1   FIND v(rx_p_data_1)       AT=19n
+meas tran rst_rx_d0   FIND v(rx_p_data_0)       AT=19n
+
+* --- [2] Loopback 4'b1101 Bitstream & Handshake ---
+* Bit 0 (1) @ 34n, Bit 1 (0) @ 44n, Bit 2 (1) @ 54n, Bit 3 (1, tx_done=1) @ 64n
+meas tran lb_b0_so    FIND v(tx_serial_o)       AT=34n
+meas tran lb_b0_sv    FIND v(tx_serial_valid_o) AT=34n
+meas tran lb_b0_rdy   FIND v(tx_ready_o)        AT=34n
+meas tran lb_b1_so    FIND v(tx_serial_o)       AT=44n
+meas tran lb_b2_so    FIND v(tx_serial_o)       AT=54n
+meas tran lb_b3_so    FIND v(tx_serial_o)       AT=64n
+meas tran lb_b3_done  FIND v(tx_done_o)         AT=64n
+meas tran lb_b3_rdy   FIND v(tx_ready_o)        AT=64n
+
+* RX capture @ 74n (rx_data_ready_o=1, rx_p_data_o=1101) and hold @ 84n (rx_data_ready_o=0)
+meas tran lb_rx_drdy  FIND v(rx_data_ready_o)   AT=74n
+meas tran lb_rx_d3    FIND v(rx_p_data_3)       AT=74n
+meas tran lb_rx_d2    FIND v(rx_p_data_2)       AT=74n
+meas tran lb_rx_d1    FIND v(rx_p_data_1)       AT=74n
+meas tran lb_rx_d0    FIND v(rx_p_data_0)       AT=74n
+meas tran lb_rx_drdy0 FIND v(rx_data_ready_o)   AT=84n
+
+* --- [3] Independent Mode (loopback_en_i=0) RX 4'b1010 ---
+meas tran ind_rx_drdy FIND v(rx_data_ready_o)   AT=134n
+meas tran ind_rx_d3   FIND v(rx_p_data_3)       AT=134n
+meas tran ind_rx_d2   FIND v(rx_p_data_2)       AT=134n
+meas tran ind_rx_d1   FIND v(rx_p_data_1)       AT=134n
+meas tran ind_rx_d0   FIND v(rx_p_data_0)       AT=134n
+meas tran ind_rx_hold FIND v(rx_data_ready_o)   AT=144n
+
+* --- [4] Mid-Frame Async Reset (t=171n) & Recovery 4'b1101 (t=234n) ---
+meas tran mrst_tx_rdy FIND v(tx_ready_o)        AT=171n
+meas tran mrst_tx_sv  FIND v(tx_serial_valid_o) AT=171n
+meas tran mrst_rx_d3  FIND v(rx_p_data_3)       AT=171n
+meas tran mrst_rx_d1  FIND v(rx_p_data_1)       AT=171n
+meas tran rec_rx_drdy FIND v(rx_data_ready_o)   AT=234n
+meas tran rec_rx_d3   FIND v(rx_p_data_3)       AT=234n
+meas tran rec_rx_d2   FIND v(rx_p_data_2)       AT=234n
+meas tran rec_rx_d1   FIND v(rx_p_data_1)       AT=234n
+meas tran rec_rx_d0   FIND v(rx_p_data_0)       AT=234n
+
+* --- Dynamic Timing & Average Power Metrics ---
+meas tran t_cq_tx_sv  TRIG v(clk) VAL=0.9 RISE=3 TARG v(tx_serial_valid_o) VAL=0.9 RISE=1
+meas tran t_cq_rx_rdy TRIG v(clk) VAL=0.9 RISE=7 TARG v(rx_data_ready_o)   VAL=0.9 RISE=1
+meas tran i_vdd_avg   AVG i(VVDD) FROM=20n TO=240n
+let p_avg_uw = -i_vdd_avg * 1.8 * 1e6
+
+print rst_tx_rdy rst_tx_sv rst_rx_drdy rst_rx_d3 rst_rx_d2 rst_rx_d1 rst_rx_d0
+print lb_b0_so lb_b0_sv lb_b0_rdy lb_b1_so lb_b2_so lb_b3_so lb_b3_done lb_b3_rdy
+print lb_rx_drdy lb_rx_d3 lb_rx_d2 lb_rx_d1 lb_rx_d0 lb_rx_drdy0
+print ind_rx_drdy ind_rx_d3 ind_rx_d2 ind_rx_d1 ind_rx_d0 ind_rx_hold
+print mrst_tx_rdy mrst_tx_sv mrst_rx_d3 mrst_rx_d1 rec_rx_drdy rec_rx_d3 rec_rx_d2 rec_rx_d1 rec_rx_d0
+print t_cq_tx_sv t_cq_rx_rdy p_avg_uw
+
+let fail_cnt = 0
+if (rst_tx_rdy < 1.65 | rst_tx_sv > 0.15 | rst_rx_drdy > 0.15 | rst_rx_d3 > 0.15 | rst_rx_d2 > 0.15 | rst_rx_d1 > 0.15 | rst_rx_d0 > 0.15)
+  echo "FAIL: Scenario 1a (Initial async reset state)"
+  let fail_cnt = fail_cnt + 1
+end
+if (lb_b0_so < 1.65 | lb_b0_sv < 1.65 | lb_b0_rdy > 0.15 | lb_b1_so > 0.15 | lb_b2_so < 1.65 | lb_b3_so < 1.65 | lb_b3_done < 1.65 | lb_b3_rdy < 1.65)
+  echo "FAIL: Scenario 1b (Loopback 4'b1101 TX bitstream/done/ready)"
+  let fail_cnt = fail_cnt + 1
+end
+if (lb_rx_drdy < 1.65 | lb_rx_d3 < 1.65 | lb_rx_d2 < 1.65 | lb_rx_d1 > 0.15 | lb_rx_d0 < 1.65 | lb_rx_drdy0 > 0.15)
+  echo "FAIL: Scenario 1c (Loopback 4'b1101 RX capture/1-cycle pulse)"
+  let fail_cnt = fail_cnt + 1
+end
+if (ind_rx_drdy < 1.65 | ind_rx_d3 < 1.65 | ind_rx_d2 > 0.15 | ind_rx_d1 < 1.65 | ind_rx_d0 > 0.15 | ind_rx_hold > 0.15)
+  echo "FAIL: Scenario 2 (Independent mode RX 4'b1010)"
+  let fail_cnt = fail_cnt + 1
+end
+if (mrst_tx_rdy < 1.65 | mrst_tx_sv > 0.15 | mrst_rx_d3 > 0.15 | mrst_rx_d1 > 0.15 | rec_rx_drdy < 1.65 | rec_rx_d3 < 1.65 | rec_rx_d2 < 1.65 | rec_rx_d1 > 0.15 | rec_rx_d0 < 1.65)
+  echo "FAIL: Scenario 3 (Mid-frame async reset & 4'b1101 recovery)"
+  let fail_cnt = fail_cnt + 1
+end
+
+if (fail_cnt < 0.5)
+  echo "FC_CONVERTER_TOP_POST: PASS"
+  quit 0
+else
+  echo "FC_CONVERTER_TOP_POST: FAIL"
+  quit 1
+end
+.endc
+
+.end
