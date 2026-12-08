@@ -1,0 +1,338 @@
+SDF WARNING: /foss/designs/vlsi-1/tb/gls/tb_converter_gls.v:65: $sdf_annotate currently only uses the first two argument.
+[GLS] Back-annotating SDF file: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:9: Chosen value not defined.
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:11: Chosen value not defined.
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:18: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:19: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:20: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:21: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:22: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:23: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:24: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:25: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:26: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:27: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:28: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:29: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:30: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:31: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:32: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:33: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:34: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:35: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:36: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:37: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:38: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:39: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:40: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:41: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:42: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:43: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:44: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:45: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:46: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:47: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:48: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:49: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:50: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:51: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:52: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:53: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:54: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:55: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:56: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:57: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:58: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:59: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:60: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:61: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:62: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:63: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:64: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:65: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:66: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:67: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:68: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:69: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:70: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:71: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:72: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:73: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:74: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:75: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:76: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:77: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:78: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:79: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:80: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:81: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:82: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:83: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:84: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:85: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:86: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:87: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:88: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:89: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:90: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:91: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:92: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:93: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:94: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:95: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:96: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:97: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:98: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:99: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:100: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:101: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:102: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:103: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:104: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:105: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:106: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:107: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:108: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:109: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:110: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:111: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:112: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:113: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:114: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:115: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:116: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:117: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:118: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:119: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:120: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:121: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:122: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:123: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:124: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:125: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:126: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:127: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:128: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:129: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:130: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:131: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:132: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:133: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:134: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:135: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:136: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:137: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:138: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:139: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:140: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:141: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:142: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:143: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:144: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:145: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:146: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:147: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:148: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:149: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:150: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:151: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:152: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:153: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:154: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:155: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:156: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:157: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:158: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:159: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:160: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:161: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:162: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:163: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:164: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:165: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:166: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:167: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:168: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:169: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:170: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:171: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:172: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:173: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:174: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:175: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:176: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:177: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:178: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:179: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:180: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:181: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:182: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:183: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:184: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:185: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:186: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:187: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:188: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:189: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:190: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:191: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:192: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:193: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:194: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:195: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:196: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:197: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:198: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:199: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:200: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:201: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:202: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:203: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:204: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:205: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:206: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:207: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:208: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:209: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:210: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:211: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:212: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:213: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:214: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:215: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:216: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:217: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:218: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:219: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:220: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:221: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:222: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:223: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:224: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:225: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:226: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:227: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:228: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:229: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:230: Could not find intermodpath!
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:806: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:807: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:808: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:809: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:810: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:811: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._104_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:827: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:828: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:829: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:830: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:831: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:832: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._105_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:848: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:849: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:850: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:851: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:852: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:853: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._106_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:869: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:870: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:871: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:872: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:873: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:874: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._107_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:890: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:891: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:892: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:893: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:894: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:895: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._108_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:911: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:912: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:913: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:914: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:915: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:916: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._109_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:932: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:933: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:934: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:935: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:936: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:937: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._110_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:953: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:954: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:955: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:956: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:957: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:958: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._111_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:974: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:975: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:976: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:977: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:978: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:979: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._112_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:995: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:996: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:997: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:998: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:999: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1000: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._113_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1016: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1017: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1018: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1019: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1020: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1021: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._114_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1037: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1038: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1039: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1040: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1041: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1042: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._115_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1058: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1059: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1060: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1061: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1062: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1063: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._116_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1079: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1080: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1081: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1082: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1083: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1084: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._117_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1100: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1101: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1102: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1103: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1104: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1105: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._118_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1121: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1122: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1123: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1124: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1125: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1126: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._119_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1142: Unable to match REMOVAL RESET_B -> CLK in tb_converter_gls.u_dut._120_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1143: Unable to match RECOVERY RESET_B -> CLK in tb_converter_gls.u_dut._120_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1144: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._120_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1145: Unable to match HOLD D -> CLK in tb_converter_gls.u_dut._120_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1146: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._120_
+SDF ERROR: /foss/designs/vlsi-1/asic/verify/results/converter_top.sdf:1147: Unable to match SETUP D -> CLK in tb_converter_gls.u_dut._120_
+VCD info: dumpfile /foss/designs/vlsi-1/asic/verify/results/converter_gls_sdf.vcd opened for output.
+============================================================
+ Phase 5C Gate-Level Simulation (converter_top Sky130 HD)
+============================================================
+[Suite 1] Directed Reference Vector 4'b1101 (Loopback)
+  [4'b1101] bit=0 svalid=1 serial=1 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=1 svalid=1 serial=0 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=2 svalid=1 serial=1 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=3 svalid=1 serial=1 ready=1 done=1 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] DONE svalid=0 ready=1 rx_drdy=1 rx_data=4'b1101
+[Suite 2] Exhaustive Loopback 4'h0 .. 4'hF
+[Suite 3] 0-Bubble Back-to-Back Streaming (16 words)
+[Suite 4] Independent Full-Duplex & Serial Bit Gaps (loopback_en_i = 0)
+[Suite 5] Mid-Frame Async Reset Recovery
+============================================================
+ GLS SUMMARY: TOTAL=760 PASS=760 FAIL=0
+ GLS_RESULT: PASS
+============================================================
+/foss/designs/vlsi-1/tb/gls/tb_converter_gls.v:383: $finish called at 2176500 (1ps)

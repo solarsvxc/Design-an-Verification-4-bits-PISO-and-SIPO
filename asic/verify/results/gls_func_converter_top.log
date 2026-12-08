@@ -1,0 +1,19 @@
+VCD info: dumpfile /foss/designs/vlsi-1/asic/verify/results/converter_gls_func.vcd opened for output.
+============================================================
+ Phase 5C Gate-Level Simulation (converter_top Sky130 HD)
+============================================================
+[Suite 1] Directed Reference Vector 4'b1101 (Loopback)
+  [4'b1101] bit=0 svalid=1 serial=1 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=1 svalid=1 serial=0 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=2 svalid=1 serial=1 ready=0 done=0 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] bit=3 svalid=1 serial=1 ready=1 done=1 rx_drdy=0 rx_data=4'b0000
+  [4'b1101] DONE svalid=0 ready=1 rx_drdy=1 rx_data=4'b1101
+[Suite 2] Exhaustive Loopback 4'h0 .. 4'hF
+[Suite 3] 0-Bubble Back-to-Back Streaming (16 words)
+[Suite 4] Independent Full-Duplex & Serial Bit Gaps (loopback_en_i = 0)
+[Suite 5] Mid-Frame Async Reset Recovery
+============================================================
+ GLS SUMMARY: TOTAL=760 PASS=760 FAIL=0
+ GLS_RESULT: PASS
+============================================================
+/foss/designs/vlsi-1/tb/gls/tb_converter_gls.v:383: $finish called at 2176500 (1ps)

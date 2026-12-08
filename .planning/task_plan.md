@@ -8,8 +8,8 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
 **Spec tham chiếu:** `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`
 
 ## Current Status
-- **Current Phase**: Completed (Hoàn thành trọn vẹn Phase 1 → Phase 6)
-- **Overall Status**: Completed & Verified (`33/33` files, `1840/1840` Core checks PASS, SVA/UVM 1.2 & Xilinx `xc7` synthesis clean)
+- **Current Phase**: Completed (Hoàn thành trọn vẹn toàn bộ Phase 1 → Phase 8 bao gồm ASIC Sky130 RTL-to-GDSII + LEC + Multi-Corner OpenSTA/SDF + GLS)
+- **Overall Status**: Completed & Signoff Verified (100% PASS trên tất cả Front-End, FPGA và Back-End SkyWater 130nm gates)
 
 ---
 
@@ -99,4 +99,32 @@ Xây dựng hoàn chỉnh bộ chuyển đổi dữ liệu đồng bộ **4-bit 
   - Sơ đồ khối kiến trúc P2S–S2P, liên hệ lý thuyết CMOS MUX2 + DFF và bất đẳng thức setup/hold (*Weste & Harris Ch. 1–4*), hướng dẫn đọc dạng sóng `4'b1101` trên GTKWave, hướng dẫn cài nhanh Icarus Verilog + GTKWave trên Windows (winget/scoop/installer), và bảng lệnh chạy cho cả Tầng 1 & Tầng 2.
 - [x] **Task 6.2 — Kiểm tra chéo & Nghiệm thu tĩnh toàn dự án:**
   - Chạy script kiểm tra tự động đối chiếu khớp 100% tên module/port/parameter, thứ tự `` `include `` trong `conv_pkg.sv`, cân bằng `module`/`endmodule` – `class`/`endclass` – `package`/`endpackage`, không lẫn cú pháp SystemVerilog vào file `.v` Tầng 1 (và chạy thực tế `iverilog`/`vvp`, `Verilator` UVM/SVA, `Yosys synth_xilinx` qua VM Linux).
+- **Status**: completed
+
+---
+
+### Phase 7 (ASIC Phase 6 — Physical Design / Back-End SkyWater 130nm RTL-to-GDSII)
+- [x] **Task 7.1 — Tạo file ràng buộc thời gian chuẩn ASIC SDC (`asic/constraints/converter_top.sdc`):**
+  - Định nghĩa `create_clock -name clk -period 10.000 [get_ports clk]`, `set_clock_uncertainty 0.25`, `set_clock_transition 0.15`, `set_input_delay` (max `2.0 ns`, min `0.5 ns`), `set_output_delay` (max `2.0 ns`, min `0.5 ns`), `set_driving_cell sky130_fd_sc_hd__inv_2`, `set_load 0.03344`, dùng chung cho cả OpenSTA và LibreLane.
+- [x] **Task 7.2 — Xây dựng luồng Semi-Custom RTL-to-GDSII (`asic/semi_custom/converter_top/config.json`, `run_librelane.sh`, `check_signoff.py`):**
+  - Cấu hình LibreLane/OpenROAD chạy từ `rtl/p2s_4bit.v`, `rtl/s2p_4bit.v`, `rtl/converter_top.v` (`DATA_WIDTH=4, LSB_FIRST=1`) qua đủ các bước: Synthesis → Floorplanning (`DIE_AREA: [0, 0, 85, 85]`, PDN ring/grid) → Placement → CTS → Routing → RC SPEF Extraction → Magic/KLayout DRC → Antenna → Netgen LVS.
+  - Tự động lưu `.gds`, `.def`, `.nl.v`, `.pnl.v`, `.spef`, `.lvs.spice`, `metrics.json`, `netgen_lvs.rpt`, `signoff_summary.txt` vào `asic/semi_custom/results/converter_top/`.
+- [x] **Task 7.3 — Thực thi & Nghiệm thu Signoff vật lý trên VM Linux (`hrexz@192.168.1.7`, `iic-osic-tools`):**
+  - Chạy thực tế qua `.\sim\asic\run_vm_asic.ps1`; xác nhận: `Magic DRC = 0`, `KLayout DRC = 0`, `Netgen LVS = 0` (`Circuits match uniquely`), `Antenna = 0`, `Setup WNS = 0.0000 ns`, `Hold WNS = 0.0000 ns`, `LEC_PASS` (`ABC IC3/PDR Property proved.`), `STA_PASS` cả 3 góc (`tt_025C_1v80`, `ss_100C_1v60`, `ff_n40C_1v95`), `GLS_RESULT: PASS` (`760/760` cho cả Functional & Timing SDF).
+- **Status**: completed
+
+---
+
+### Phase 8 (ASIC Phase 5 — Post-Synthesis & Post-PnR Verification: LEC + STA + GLS/SDF)
+- [x] **Task 8.1 — Logic Equivalence Check (LEC) (`asic/verify/lec_converter_top.tcl`, `asic/verify/run_lec.sh`):**
+  - So sánh tương đương hình thức giữa RTL gốc (`gold`: `p2s_4bit.v` + `s2p_4bit.v` + `converter_top.v`) và Gate-Level Netlist hậu PnR (`gate`: `converter_top.nl.v` + `sky130_fd_sc_hd__tt_025C_1v80.lib`) bằng Yosys (`async2sync`, `dfflegalize`, `miter -equiv`, `setundef -init -zero`, `write_aiger -zinit`) + ABC IC3/PDR (`Property proved.`).
+  - Xuất báo cáo `asic/verify/results/lec_converter_top.rpt` (`LEC_PASS`).
+- [x] **Task 8.2 — Standalone Static Timing Analysis (OpenSTA) & Xuất SDF (`asic/verify/sta_signoff.tcl`, `asic/verify/run_sta.sh`):**
+  - Đọc thư viện Sky130 HD (`tt_025C_1v80`, `ss_100C_1v60`, `ff_n40C_1v95`), `converter_top.nl.v`, `converter_top.spef` (`read_spef`) và `converter_top.sdc`.
+  - Báo cáo chi tiết Setup (`max`), Hold (`min`), Clock Skew, Power vào `asic/verify/results/sta_converter_top.rpt`, đạt biên dương cả 3 góc (`+6.2114/+0.3205 ns`, `+4.7255/+0.7074 ns`, `+6.7176/+0.1247 ns`), đồng thời xuất file trễ `asic/verify/results/converter_top.sdf` phục vụ GLS.
+- [x] **Task 8.3 — Gate-Level Simulation (GLS) có hậu chú thích SDF (`tb/gls/tb_converter_gls.v`, `asic/verify/run_gls.sh`):**
+  - Chạy đủ 5 kịch bản tự kiểm (`4'b1101`, `4'h0..4'hF`, 0-bubble back-to-back, full-duplex + bit-gap, mid-frame async reset) trực tiếp trên Gate-Level Netlist `converter_top.nl.v` + mô hình cell `sky130_fd_sc_hd.v` (chế độ functional `-DFUNCTIONAL` và chế độ timing kèm `$sdf_annotate("converter_top.sdf", u_dut)`).
+  - Xuất log `asic/verify/results/gls_func_converter_top.log`, `gls_sdf_converter_top.log` (`760/760 PASS, FAIL = 0`) và dạng sóng `.vcd`.
+- [x] **Task 8.4 — Script điều phối Host ↔ VM Linux (`sim/asic/run_vm_asic.ps1`, `sim/asic/run_vm_asic.sh`) & Cập nhật `docs/README.md`:**
+  - Tự động dò IP khách VMware (`vmrun getGuestIPAddress`), đồng bộ tự động sang `/home/hrexz/vlsi_work/vlsi-1-core`, chạy tuần tự Phase 6 (RTL-to-GDSII) → Phase 5 (LEC + STA/SDF + GLS), kéo kết quả về Windows và cập nhật bảng kết quả thực tế vào `docs/README.md`.
 - **Status**: completed

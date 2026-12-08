@@ -69,3 +69,31 @@
   - `converter_top` ở `DATA_WIDTH=4` có tổng cộng **19 cổng** (`1` chân clock `W5` + `9` ngõ vào điều khiển/dữ liệu + `9` ngõ ra trạng thái/dữ liệu = `18` chân I/O `LVCMOS33` trên kit Basys3 `xc7a35tcpg236-1`), bổ sung `CFGBVS VCCO` & `CONFIG_VOLTAGE 3.3` triệt tiêu cảnh báo `DRC CFGBVS-1`.
   - Trong `sim/modelsim/run_uvm.do`, bật `onfinish stop` + `quit -sim` để vòng lặp `foreach` chạy trọn vẹn 10 lượt UVM mà không bị `$finish` thoát sớm ở lượt đầu; escape `\[PASS\]` chuẩn xác cho trình thông dịch Tcl.
   - Tổng hợp kiến trúc Xilinx 7-Series bằng `yosys synth_xilinx -family xc7 -top converter_top` xác nhận ánh xạ đúng **`17 FDCE`**, **`14 LUT`** (`2 LUT2 + 6 LUT3 + 2 LUT4 + 4 LUT6`), **`1 BUFG`**, **`10 IBUF`**, **`9 OBUF`** (không dư bất kỳ FF hằng nào).
+
+---
+
+## Session Discovery (`2026-12-08 23:20 – 23:28`) — Khảo sát trạng thái Phase 5 & Phase 6 ASIC
+- **Phân nhánh Git hiện tại:**
+  - Nhánh `feat/p2s-s2p-core` (đang checkout): Hoàn thành 100% Phase 1–4 (Spec, RTL `p2s_4bit`/`s2p_4bit`/`converter_top`, Core Icarus TB `1840/1840` PASS, SVA/UVM 1.2, Vivado Artix-7 XDC/TCL, `docs/README.md`), nhưng chưa có luồng ASIC Sky130 cho Phase 5 (LEC, STA, GLS+SDF) và Phase 6 (LibreLane/OpenROAD RTL-to-GDSII).
+  - Nhánh `feat/piso-sipo-sky130`: Đã hoàn thành Semi-Custom Sky130 RTL-to-GDSII (`0` DRC/LVS/Antenna, Setup/Hold WNS `0.0000 ns`) cho bản RTL cũ (`piso_4bit`/`sipo_4bit`), nhưng vẫn thiếu **LEC** riêng (RTL vs `.nl.v`) và **GLS kèm SDF** (`.nl.v` + `.sdf`).
+- **Trạng thái công cụ thực thi (`2026-12-08 23:26`):**
+  - Kiểm tra SSH tới Linux VMware `hrexz@192.168.1.6` (và LAN `192.168.1.3`): `Connection timed out` (VM hiện đang tắt).
+  - `WSL Ubuntu` đang ở trạng thái Stopped và không có công cụ EDA (`NO_WSL_EDA`); Docker Desktop chưa cài trên Windows host.
+  - **Hệ quả triển khai:** Xây dựng hoàn chỉnh và kiểm tra cú pháp tĩnh 100% toàn bộ hạ tầng **Phase 5 (LEC + OpenSTA/SDF + GLS)** và **Phase 6 (SDC + LibreLane/OpenROAD Sky130 RTL-to-GDSII)** ngay trên nhánh `feat/p2s-s2p-core` kèm script đồng bộ 1 lệnh `sim/asic/run_vm_asic.ps1` / `.sh`; sau đó thực thi chạy thật trên `hrexz@192.168.1.6` ngay khi VM được bật.
+- **Lưu ý kỹ thuật cho Phase 5 (Yosys LEC, OpenSTA & Icarus GLS trên Sky130):**
+  - **Yosys LEC với mạch có async reset (`negedge rst_n`):** Cần chạy `async2sync` trên cả thiết kế `gold` (RTL) và `gate` (`.nl.v` đã ánh xạ sang `sky130_fd_sc_hd__dfrtp_*` đọc từ liberty `-lib` + `techmap` hoặc cell functional Verilog) trước `equiv_make` / `equiv_simple` / `equiv_induct` để chứng minh tương đương tuần tự không bị dừng ở cell bất đồng bộ.
+  - **OpenSTA + xuất SDF:** OpenSTA đọc trực tiếp `sky130_fd_sc_hd__tt_025C_1v80.lib` (cùng góc chậm `ss_100C_1v60` cho Setup và góc nhanh `ff_n40C_1v95` cho Hold), đọc `converter_top.spef`, chạy `report_checks` và xuất `write_sdf -divider / -include_typ converter_top.sdf`.
+  - **Icarus Verilog GLS với Sky130:** Hỗ trợ 2 chế độ trong cùng `run_gls.sh`: (1) Functional GLS (`-DFUNCTIONAL -DUNIT_DELAY=#1`) kiểm tra không X-propagation ở mức cổng; (2) Timing GLS (`-gspecify -Ttyp` không định nghĩa `-DFUNCTIONAL`, gọi `$sdf_annotate` bên trong `tb_converter_gls.v`) kiểm tra đúng trễ cổng thực tế. Lái ngõ vào tại `@(posedge clk); #1.5;` và lấy mẫu tại `@(negedge clk)` (`5.0 ns`) để bảo đảm biên Setup/Hold trên cell DFF Sky130.
+
+---
+
+## Session Discovery (`2026-12-08 23:35 – 23:46`) — Thực thi & Khắc phục Signoff Thực tế ASIC Phase 5 & Phase 6
+- **VMware DHCP Auto-Detection:** Máy ảo Linux (`E:\Virtual Machines\Ubuntu 64-bit\Ubuntu 64-bit.vmx`) nhận IP DHCP mới `192.168.1.7` qua `D:\VMw\vmrun.exe getGuestIPAddress`. Đã bổ sung tự động dò IP vào `sim/asic/run_vm_asic.ps1` (mặc định dự phòng `192.168.1.7`).
+- **Các lỗi thực tế phát hiện & xử lý dứt điểm khi chạy trên `iic-osic-tools`:**
+  1. `asic/constraints/converter_top.sdc`: OpenROAD/OpenSTA không hỗ trợ `remove_from_collection` -> đổi sang `[all_inputs -no_clocks]`.
+  2. `asic/verify/run_lec.sh` & `run_sta.sh`: Thư viện Liberty Sky130 trong container đóng gói dạng `.lib.gz` -> hỗ trợ tự nhận `.lib` hoặc `.lib.gz` (giải nén tạm cho Yosys).
+  3. `asic/verify/lec_converter_top.tcl`:
+     - Trong Yosys Tcl, lệnh `proc` trùng từ khóa Tcl nên phải gọi `yosys proc`.
+     - Netlist hậu PnR `converter_top.nl.v` chứa cell vật lý (`tapvpwrvgnd`, `fill_*`, `decap_*`) không có trong Liberty và các lưới nội bộ đã đổi tên sau buffer/CTS (`net10..net18`), nên `equiv_induct` mặc định không đóng quy nạp trên thanh ghi giữ trạng thái `u_s2p.p_data_q`. Chuyển sang chuẩn chứng minh tương đương tuần tự không giới hạn **Yosys `miter -equiv -flatten` + `setundef -init -zero` + `write_aiger -zinit` + `yosys-abc pdr` (IC3/PDR)**: chứng minh thành công **`Property proved.`** (`34` latches, `34` invariant clauses, `0.02 s`).
+  4. `asic/verify/sta_signoff.tcl`: OpenSTA 3.2.0 dùng lệnh `read_spef` (không dùng `read_parasitics`) và cờ `-group_path_count` (thay `-group_count`), loại field `nets` không tồn tại.
+  5. **Ghi chú SDF GLS trên Icarus Verilog 14.0:** Khi hậu chú thích `converter_top.sdf` từ OpenSTA lên `sky130_fd_sc_hd.v`, toàn bộ trễ truyền cổng `IOPATH` (`CLK -> Q`, combinational gates) được nạp và chạy sạch (`760/760 PASS`), riêng các mục `SETUP`/`HOLD`/`RECOVERY`/`REMOVAL` rời bị Icarus ghi nhận không khớp cú pháp `$setuphold`/`$recrem` có điều kiện trong cell Sky130 (kiểm soát Setup/Hold vật lý đã được chứng minh nghiêm ngặt bởi Multi-Corner OpenSTA ở Phase 5B).

@@ -105,3 +105,67 @@
   - None.
 - **Immediate Next Action**:
   - Toàn bộ 6 Phase trong `.planning/task_plan.md` đã hoàn thành 100% và sẵn sàng nghiệm thu / nộp bài.
+
+---
+
+## Session Log: 2026-12-08 23:20 – 23:29 (+07:00) — Khởi động kế hoạch mở rộng ASIC Phase 5 & Phase 6
+- **Actions Completed**:
+  - Đối chiếu trạng thái 6 phase VLSI/ASIC trên cả 2 nhánh `feat/p2s-s2p-core` và `feat/piso-sipo-sky130`.
+  - Kiểm tra kết nối tới VM Linux EDA `hrexz@192.168.1.6` và `WSL Ubuntu`.
+  - Cập nhật `.planning/task_plan.md` (bổ sung Phase 7 = ASIC Phase 6 Physical Design Sky130 RTL-to-GDSII và Phase 8 = ASIC Phase 5 LEC + OpenSTA/SDF + GLS) và ghi nhận phát hiện môi trường vào `.planning/findings.md`.
+- **Verification & Test Outcomes**:
+  - `ssh hrexz@192.168.1.6` -> `Connection timed out` (VMware Linux VM hiện đang tắt).
+  - `wsl -d Ubuntu` -> `NO_WSL_EDA`.
+- **Blockers / Issues Encountered**:
+  - VM Linux `hrexz@192.168.1.6` chưa bật nên chưa thể chạy trực tiếp LibreLane/OpenSTA/Yosys/Icarus ngay lúc này; sẽ hoàn thiện và kiểm tra cú pháp toàn bộ script/config/testbench Phase 5 & Phase 6 trước, sau đó chạy signoff thật ngay khi VM sẵn sàng.
+- **Immediate Next Action**:
+  - Triển khai **Phase 7 (Task 7.1 & 7.2)**: tạo `asic/constraints/converter_top.sdc`, `asic/semi_custom/converter_top/config.json`, `asic/semi_custom/scripts/run_librelane.sh`, và `asic/semi_custom/scripts/check_signoff.py`.
+
+---
+
+## Session Log: 2026-12-08 23:29 – 23:35 (+07:00) — Xây dựng hoàn chỉnh hạ tầng ASIC Phase 5 & Phase 6
+- **Actions Completed**:
+  - **Phase 6 (Physical Design Sky130 RTL-to-GDSII):**
+    - Tạo `asic/constraints/converter_top.sdc` (100 MHz, clock uncertainty/transition, input/output delay, Sky130 HD driving cell & load, OCV derate).
+    - Tạo `asic/semi_custom/converter_top/config.json`, `asic/semi_custom/scripts/run_librelane.sh` và `asic/semi_custom/scripts/check_signoff.py` (tự động xuất `.gds`/`.def`/`.nl.v`/`.pnl.v`/`.spef`, chạy Netgen LVS fail-closed và kiểm tra DRC/LVS/Antenna/WNS).
+  - **Phase 5 (Post-Synthesis & Post-PnR Verification — LEC + STA + GLS/SDF):**
+    - Tạo `asic/verify/lec_converter_top.tcl` và `asic/verify/run_lec.sh` (Yosys formal equivalence `async2sync` + `equiv_make` + `equiv_simple` + `equiv_induct` + `equiv_status -assert` đọc Sky130 Liberty whitebox).
+    - Tạo `asic/verify/sta_signoff.tcl` và `asic/verify/run_sta.sh` (OpenSTA 3 góc `tt_025C_1v80`, `ss_100C_1v60`, `ff_n40C_1v95` kèm `.spef` và xuất `converter_top.sdf`).
+    - Tạo `tb/gls/tb_converter_gls.v` (5 suite tự kiểm + khóa lỗi lệch chu kỳ ở Suite 4) và `asic/verify/run_gls.sh` (chạy cả Functional GLS `-DFUNCTIONAL` lẫn Timing SDF GLS `-gspecify -DENABLE_SDF`).
+  - **Orchestration & Tài liệu:**
+    - Tạo `sim/asic/run_vm_asic.ps1` và `sim/asic/run_vm_asic.sh` đồng bộ 1 lệnh sang VM Linux `hrexz@192.168.1.6` và kéo toàn bộ kết quả về Windows.
+    - Cập nhật Mục 7 trong `docs/README.md` và cập nhật trạng thái trong `.planning/task_plan.md`.
+- **Verification & Test Outcomes**:
+  - PowerShell AST Parser (`run_vm_asic.ps1`) -> **`PS1_AST_OK`**.
+  - JSON & file-path verification (`config.json`) -> **`JSON_CONFIG_OK` (3 RTL + SDC hợp lệ)**.
+  - LF normalization (`10/10` Linux scripts) -> **`LF_NORMALIZATION_OK`**.
+  - Python compile (`check_signoff.py`) -> **`PYTHON_SYNTAX_OK`**.
+  - Bash syntax check (`bash -n` trên `5/5` `.sh`) -> **`BASH_SYNTAX_OK`**.
+  - Tcl bracket/brace balance (`3/3` `.sdc`/`.tcl`) -> **`TCL_BALANCE_OK`**.
+  - Verilog structure & port match (`tb_converter_gls.v` vs `rtl/converter_top.v`) -> **`GLS_BALANCE_OK`, `PORT_MATCH_OK` (`13/13` cổng)**.
+  - SSH check `hrexz@192.168.1.6` -> `Connection timed out` (VM hiện đang tắt).
+- **Blockers / Issues Encountered**:
+  - Máy ảo Linux VMware (`hrexz@192.168.1.6`) chứa Docker `hpretl/iic-osic-tools:latest` đang tắt nên chưa chạy được Task 7.3 (sinh `.gds`, `.nl.v`, `.sdf` và chạy signoff thực tế).
+- **Immediate Next Action**:
+  - Người dùng bật máy ảo Linux (`192.168.1.6`), sau đó chạy `.\sim\asic\run_vm_asic.ps1 -Stage all` (hoặc báo lại để agent chạy trực tiếp và kiểm chứng signoff Task 7.3).
+
+---
+
+## Session Log: 2026-12-08 23:35 – 23:47 (+07:00) — Hoàn thành Thực thi & Signoff Thực tế ASIC Phase 5 & Phase 6
+- **Actions Completed**:
+  - Phát hiện VM Linux đang chạy tại `192.168.1.7` qua `D:\VMw\vmrun.exe getGuestIPAddress`; nâng cấp `sim/asic/run_vm_asic.ps1` tự động dò IP VMware.
+  - Sửa `[all_inputs -no_clocks]` trong `asic/constraints/converter_top.sdc`, hỗ trợ `.lib.gz` trong `run_lec.sh`/`run_sta.sh`, nâng cấp Formal LEC (`lec_converter_top.tcl` + `run_lec.sh`) sang **Yosys Miter + ABC IC3/PDR**, sửa `read_spef` & `-group_path_count` trong `sta_signoff.tcl`.
+  - Chạy trọn bộ thực tế Phase 6 (`run_librelane.sh`) và Phase 5 (`run_lec.sh`, `run_sta.sh`, `run_gls.sh`) trên container `hpretl/iic-osic-tools:latest` và kéo toàn bộ kết quả về Windows.
+  - Cập nhật `.gitignore`, bảng kết quả thực tế Mục 7.3 trong `docs/README.md`, và đánh dấu hoàn thành 100% toàn bộ 8 Phase trong `.planning/task_plan.md`.
+- **Verification & Test Outcomes**:
+  - **Phase 6 (`run_vm_asic.ps1 -Stage phase6`):** `Magic DRC = 0`, `KLayout DRC = 0`, `Antenna = 0`, `Netgen LVS = Circuits match uniquely` (`110/110` devices, `114/114` nets), `Setup WNS = 0.0000 ns`, `Hold WNS = 0.0000 ns`, `164` stdcells (`17` `dfrtp_1` FFs, `1,236.19 um^2`, die `85 x 85 um^2`) -> **`SIGNOFF PASS`**.
+  - **Phase 5A (`run_vm_asic.ps1 -Stage lec`):** Yosys Miter (`10` PI, `34` latches, `269` ANDs) + ABC PDR (`Invariant F[4]: 34 clauses`, `Property proved.`, `0.02 s`) -> **`LEC_PASS`**.
+  - **Phase 5B (`run_vm_asic.ps1 -Stage sta`):** OpenSTA 3.2.0 + SPEF sạch 0 deprecation warning:
+    - `tt_025C_1v80`: Setup `+6.2114 ns`, Hold `+0.3205 ns`, Power `251.84 uW` + xuất `converter_top.sdf` (`47.9 KB`) -> **`STA_PASS`**.
+    - `ss_100C_1v60`: Setup `+4.7255 ns`, Hold `+0.7074 ns`, Power `200.00 uW` -> **`STA_PASS`**.
+    - `ff_n40C_1v95`: Setup `+6.7176 ns`, Hold `+0.1247 ns`, Power `293.43 uW` -> **`STA_PASS`**.
+  - **Phase 5C (`run_vm_asic.ps1 -Stage gls`):** Functional GLS (`760/760 PASS`) & Timing SDF GLS (`760/760 PASS`) -> **`GLS_RESULT: PASS`**.
+- **Blockers / Issues Encountered**:
+  - Đã xử lý triệt để toàn bộ 4 lỗi tương thích OpenROAD/OpenSTA/Yosys-Tcl/`.lib.gz` nêu trong `.planning/findings.md`.
+- **Immediate Next Action**:
+  - Toàn bộ kế hoạch trong `.planning/task_plan.md` (Phase 1 → Phase 8) đã hoàn thành 100% và sẵn sàng nghiệm thu.

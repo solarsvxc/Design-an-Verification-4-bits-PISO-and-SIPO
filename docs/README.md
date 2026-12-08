@@ -196,3 +196,44 @@ File ràng buộc `constraints/converter_top.xdc` ánh xạ đầy đủ 19 cổ
 | `tx_serial_valid_o` | Output | LED `LED6` | `U14` | Khung hiệu lực bit nối tiếp của P2S |
 | `tx_done_o` | Output | LED `LED7` | `V14` | Xung báo bit thứ 4 cuối khung của P2S |
 | `tx_ready_o` | Output | LED `LED8` | `V13` | Cờ báo P2S sẵn sàng nhận lệnh nạp |
+
+
+---
+
+## 7. Luồng ASIC SkyWater 130nm — Phase 5 (LEC / STA / GLS) & Phase 6 (RTL-to-GDSII)
+
+Dùng lại 100% mã nguồn RTL `rtl/{p2s_4bit.v, s2p_4bit.v, converter_top.v}` trên PDK **SkyWater 130nm (`sky130A`, `sky130_fd_sc_hd`)** trong container `hpretl/iic-osic-tools:latest` (VMware Linux VM, tự động nhận diện IP qua `vmrun` trong `run_vm_asic.ps1`):
+
+### 7.1. Thành phần chính
+* **Ràng buộc SDC (`asic/constraints/converter_top.sdc`):** Clock `100 MHz` (`10.0 ns`), clock uncertainty `0.25 ns`, input/output delay (`max 2.0 ns`, `min 0.5 ns`), `sky130_fd_sc_hd__inv_2` driving cell, tải `0.03344 pF`, OCV derate `0.95 / 1.05`.
+* **Phase 6 — Physical Design (`asic/semi_custom/`):**
+  * `converter_top/config.json`: Floorplan `85 x 85 µm²`, PDN ring/grid, Placement, CTS, Routing, SPEF extraction.
+  * `scripts/run_librelane.sh` & `scripts/check_signoff.py`: Xuất `.gds`, `.def`, `.nl.v`, `.pnl.v`, `.spef`, `.lvs.spice`, chạy **Netgen LVS** độc lập (`Circuits match uniquely`) và kiểm tra tự động `Magic DRC = 0`, `KLayout DRC = 0`, `LVS = 0`, `Antenna = 0`, `Setup/Hold WNS >= 0`.
+* **Phase 5 — Post-Synthesis & Post-PnR Verification (`asic/verify/`, `tb/gls/`):**
+  * **5A. LEC (`lec_converter_top.tcl`, `run_lec.sh`):** Yosys xây dựng miter chuẩn hóa tên cổng (`async2sync`, `dfflegalize`, `miter -equiv`) + ABC **IC3/PDR** chứng minh tương đương tuần tự không giới hạn chu kỳ (*unbounded*) giữa RTL gốc và netlist hậu PnR `converter_top.nl.v`.
+  * **5B. OpenSTA đa góc PVT + xuất SDF (`sta_signoff.tcl`, `run_sta.sh`):** Phân tích Setup (`ss_100C_1v60`), Hold (`ff_n40C_1v95`), Typical (`tt_025C_1v80`) kèm parasitic `.spef` và xuất file trễ **`asic/verify/results/converter_top.sdf`**.
+  * **5C. Gate-Level Simulation (`tb/gls/tb_converter_gls.v`, `run_gls.sh`):** Chạy đủ 5 suite kiểm thử (`4'b1101`, `4'h0..4'hF`, 0-bubble back-to-back, full-duplex + bit-gap, mid-frame async reset) ở cả 2 chế độ: **Functional GLS** (`-DFUNCTIONAL`) và **Timing SDF GLS** (`-gspecify -DENABLE_SDF`).
+
+### 7.2. Lệnh thực thi trọn bộ trên máy ảo Linux EDA
+Khi máy ảo Linux VMware đang chạy, thực thi từ Windows PowerShell hoặc Git Bash (`run_vm_asic.ps1` tự động dò IP của VM qua `vmrun`, có thể ghi đè bằng `-VmHost hrexz@<IP>`):
+
+| Mục tiêu | Windows PowerShell | Linux / Git Bash |
+| :--- | :--- | :--- |
+| Chạy trọn bộ Phase 6 (GDSII) → Phase 5 (LEC + STA/SDF + GLS) | `.\sim\asic\run_vm_asic.ps1 -Stage all` | `bash sim/asic/run_vm_asic.sh all` |
+| Chỉ chạy Phase 6 (LibreLane Floorplan → Routing → GDSII + LVS) | `.\sim\asic\run_vm_asic.ps1 -Stage phase6` | `bash sim/asic/run_vm_asic.sh phase6` |
+| Chỉ chạy Phase 5A (Yosys Miter + ABC IC3/PDR Formal LEC) | `.\sim\asic\run_vm_asic.ps1 -Stage lec` | `bash sim/asic/run_vm_asic.sh lec` |
+| Chỉ chạy Phase 5B (Multi-Corner OpenSTA + xuất SDF) | `.\sim\asic\run_vm_asic.ps1 -Stage sta` | `bash sim/asic/run_vm_asic.sh sta` |
+| Chỉ chạy Phase 5C (Functional + SDF Gate-Level Simulation) | `.\sim\asic\run_vm_asic.ps1 -Stage gls` | `bash sim/asic/run_vm_asic.sh gls` |
+
+### 7.3. Kết quả Nghiệm thu Thực tế trên SkyWater 130nm (`converter_top`, 100 MHz)
+
+| Hạng mục Signoff / Verification | Công cụ & Đầu vào | Kết quả đo thực tế | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| **Physical Layout & Area** | LibreLane / OpenROAD (`sky130_fd_sc_hd`) | `164` stdcells (`17` `dfrtp_1` FFs), StdCell `1,236.19 um^2`, Core `4,604.42 um^2`, Die `85 x 85 um^2` (`7,225.00 um^2`) | **PASS** |
+| **Physical Signoff (DRC / LVS / Antenna)** | Magic + KLayout + Netgen (`converter_top.lvs.spice` vs `.pnl.v`) | Magic DRC = `0`, KLayout DRC = `0`, Antenna = `0`, Netgen LVS = **`Circuits match uniquely`** (`110/110` devices, `114/114` nets) | **SIGNOFF PASS** |
+| **Phase 5A — Formal LEC** | Yosys 0.71 Miter + ABC IC3/PDR (`rtl/*.v` vs `converter_top.nl.v`) | `10` PI / `34` latches / `269` ANDs; `Invariant F[4]` (34 clauses), **`Property proved.`** (`0.02 s`) | **LEC_PASS** |
+| **Phase 5B — OpenSTA (`tt_025C_1v80`)** | OpenSTA 3.2.0 + `converter_top.spef` + `converter_top.sdc` | Setup Slack = **`+6.2114 ns`**, Hold Slack = **`+0.3205 ns`**, Power = `251.84 uW`, xuất `converter_top.sdf` (`47.9 KB`) | **STA_PASS** |
+| **Phase 5B — OpenSTA (`ss_100C_1v60`)** | OpenSTA 3.2.0 (worst-case Setup corner) | Setup Slack = **`+4.7255 ns`** ($f_{\max} \approx 189\text{ MHz}$), Hold Slack = **`+0.7074 ns`**, Power = `200.00 uW` | **STA_PASS** |
+| **Phase 5B — OpenSTA (`ff_n40C_1v95`)** | OpenSTA 3.2.0 (worst-case Hold corner) | Setup Slack = **`+6.7176 ns`**, Hold Slack = **`+0.1247 ns`**, Power = `293.43 uW` | **STA_PASS** |
+| **Phase 5C — Functional GLS** | Icarus Verilog 14.0 (`-DFUNCTIONAL -DUNIT_DELAY=#1`) | 5 Suites: **`TOTAL=760 PASS=760 FAIL=0`** (`converter_gls_func.vcd`) | **GLS_RESULT: PASS** |
+| **Phase 5C — Timing SDF GLS** | Icarus Verilog 14.0 (`-gspecify -Ttyp -DENABLE_SDF` + `.sdf`) | 5 Suites: **`TOTAL=760 PASS=760 FAIL=0`** (`converter_gls_sdf.vcd`) | **GLS_RESULT: PASS** |

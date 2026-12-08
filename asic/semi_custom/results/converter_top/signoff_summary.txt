@@ -1,0 +1,11 @@
+=== Semi-Custom Signoff Summary: converter_top ===
+Magic DRC errors     : 0
+KLayout DRC errors   : 0
+Netgen LVS errors    : 0
+Antenna violations   : 0
+Worst Setup WNS (ns) : 0.0000
+Worst Hold  WNS (ns) : 0.0000
+StdCell Count        : 164
+StdCell Area (um^2)  : 1236.19 (total inst: 4604.42)
+Core / Die Area(um^2): 4604.42 / 7225.00
+STA Power Total / Lk : 0.0004996511852368712 / 2.580693880815943e-09

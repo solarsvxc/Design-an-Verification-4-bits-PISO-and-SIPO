@@ -1,0 +1,1387 @@
+=== [Phase 5A] Running Yosys Miter + ABC IC3/PDR Formal LEC ===
+  Gold RTL     : /foss/designs/vlsi-1/rtl/{p2s_4bit,s2p_4bit,converter_top}.v
+  Gate Netlist : /foss/designs/vlsi-1/asic/semi_custom/results/converter_top/converter_top.nl.v
+  Liberty      : /tmp/sky130_lec_rehc13.lib
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+[TCL: yosys -import] Command name collision: found pre-existing command `cd' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `eval' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `exec' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `read' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `trace' -> skip.
+
+1. Executing Verilog-2005 frontend: /foss/designs/vlsi-1/rtl/p2s_4bit.v
+Parsing Verilog input from `/foss/designs/vlsi-1/rtl/p2s_4bit.v' to AST representation.
+Generating RTLIL representation for module `\p2s_4bit'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /foss/designs/vlsi-1/rtl/s2p_4bit.v
+Parsing Verilog input from `/foss/designs/vlsi-1/rtl/s2p_4bit.v' to AST representation.
+Generating RTLIL representation for module `\s2p_4bit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /foss/designs/vlsi-1/rtl/converter_top.v
+Parsing Verilog input from `/foss/designs/vlsi-1/rtl/converter_top.v' to AST representation.
+Generating RTLIL representation for module `\converter_top'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \converter_top
+Used module:     \s2p_4bit
+Used module:     \p2s_4bit
+Parameter \DATA_WIDTH = 4
+Parameter \LSB_FIRST = 1
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\s2p_4bit'.
+Parameter \DATA_WIDTH = 4
+Parameter \LSB_FIRST = 1
+Generating RTLIL representation for module `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit'.
+Parameter \DATA_WIDTH = 4
+Parameter \LSB_FIRST = 1
+
+4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\p2s_4bit'.
+Parameter \DATA_WIDTH = 4
+Parameter \LSB_FIRST = 1
+Generating RTLIL representation for module `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit'.
+
+4.4. Analyzing design hierarchy..
+Top module:  \converter_top
+Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit
+Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit
+
+4.5. Analyzing design hierarchy..
+Top module:  \converter_top
+Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit
+Used module:     $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit
+Removing unused module `\s2p_4bit'.
+Removing unused module `\p2s_4bit'.
+Removed 2 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Found and cleaned up 1 empty switch in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Cleaned up 2 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31 in module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
+Marked 2 switch rules as full_case in process $/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20 in module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Found async reset \rst_n in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+     1/3: $0\shift_reg_q[3:0]
+     2/3: $0\bit_cnt_q[1:0]
+     3/3: $0\active_q[0:0]
+Creating decoders for process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+     1/4: $0\data_ready_q[0:0]
+     2/4: $0\p_data_q[3:0]
+     3/4: $0\shift_reg_q[2:0]
+     4/4: $0\bit_cnt_q[1:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\active_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+  created $adff cell `$procdff$80' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\bit_cnt_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+  created $adff cell `$procdff$85' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.\shift_reg_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+  created $adff cell `$procdff$90' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\bit_cnt_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+  created $adff cell `$procdff$95' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\shift_reg_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+  created $adff cell `$procdff$100' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\data_ready_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+  created $adff cell `$procdff$105' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.\p_data_q' using process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+  created $adff cell `$procdff$110' with positive edge clock and positive level reset.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Removing empty process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.$/foss/designs/vlsi-1/rtl/p2s_4bit.v:59$proc$31'.
+Found and cleaned up 2 empty switches in `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Removing empty process `$paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.$/foss/designs/vlsi-1/rtl/s2p_4bit.v:54$proc$20'.
+Cleaned up 5 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+Optimizing module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+<suppressed ~8 debug messages>
+
+6. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\p2s_4bit.
+Deleting now unused module $paramod$169f3073655442d9a524fca4f5550547c4c5fc36\s2p_4bit.
+<suppressed ~2 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+<suppressed ~3 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 45 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Computing hashes of 36 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_p2s.$procmux$54: \u_p2s.active_q -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_p2s.$procmux$52: \u_p2s.active_q -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+    Consolidated identical input bits for $mux cell $flatten\u_p2s.$procmux$36:
+      Old ports: A={ 1'0 \u_p2s.shift_reg_q [3:1] }, B=4'0000, Y=$flatten\u_p2s.$procmux$36_Y
+      New ports: A=\u_p2s.shift_reg_q [3:1], B=3'000, Y=$flatten\u_p2s.$procmux$36_Y [2:0]
+      New connections: $flatten\u_p2s.$procmux$36_Y [3] = 1'0
+  Optimizing cells in module \converter_top.
+Performed a total of 1 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 36 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_SHARE pass.
+
+7.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_p2s.$procdff$85 ($adff) from module converter_top (D = $flatten\u_p2s.$procmux$49_Y, Q = \u_p2s.bit_cnt_q).
+Adding EN signal on $flatten\u_p2s.$procdff$90 ($adff) from module converter_top (D = $flatten\u_p2s.$procmux$41_Y, Q = \u_p2s.shift_reg_q).
+Adding EN signal on $flatten\u_s2p.$procdff$100 ($adff) from module converter_top (D = { \u_s2p.serial_i \u_s2p.shift_reg_q [2:1] }, Q = \u_s2p.shift_reg_q).
+Adding EN signal on $flatten\u_s2p.$procdff$95 ($adff) from module converter_top (D = $flatten\u_s2p.$procmux$72_Y, Q = \u_s2p.bit_cnt_q).
+Adding EN signal on $flatten\u_s2p.$procdff$110 ($adff) from module converter_top (D = { \u_s2p.serial_i \u_s2p.shift_reg_q }, Q = \u_s2p.p_data_q).
+
+7.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 6 unused cells and 51 unused wires.
+<suppressed ~7 debug messages>
+
+7.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+<suppressed ~6 debug messages>
+
+7.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+7.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+7.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 31 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Computing hashes of 30 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.14. Executing OPT_SHARE pass.
+
+7.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+7.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+7.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+7.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+7.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 30 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+7.22. Executing OPT_SHARE pass.
+
+7.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+
+7.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+7.26. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing ASYNC2SYNC pass.
+Replacing converter_top.$auto$ff.cc:337:slice$120 ($adffe): ARST=\rst_n, D=$flatten\u_s2p.$procmux$72_Y, Q=\u_s2p.bit_cnt_q
+Replacing converter_top.$flatten\u_s2p.$procdff$105 ($adff): ARST=\rst_n, D=$flatten\u_s2p.$0\data_ready_q[0:0], Q=\u_s2p.data_ready_q
+Replacing converter_top.$auto$ff.cc:337:slice$121 ($adffe): ARST=\rst_n, D={ \u_s2p.serial_i \u_s2p.shift_reg_q }, Q=\u_s2p.p_data_q
+Replacing converter_top.$auto$ff.cc:337:slice$116 ($adffe): ARST=\rst_n, D=$flatten\u_p2s.$0\shift_reg_q[3:0], Q=\u_p2s.shift_reg_q
+Replacing converter_top.$flatten\u_p2s.$procdff$80 ($adff): ARST=\rst_n, D=$flatten\u_p2s.$0\active_q[0:0], Q=\u_p2s.active_q
+Replacing converter_top.$auto$ff.cc:337:slice$113 ($adffe): ARST=\rst_n, D=$flatten\u_p2s.$0\bit_cnt_q[1:0], Q=\u_p2s.bit_cnt_q
+Replacing converter_top.$auto$ff.cc:337:slice$119 ($adffe): ARST=\rst_n, D={ \u_s2p.serial_i \u_s2p.shift_reg_q [2:1] }, Q=\u_s2p.shift_reg_q
+
+9. Executing TECHMAP pass (map to technology primitives).
+
+9.1. Executing Verilog-2005 frontend: /foss/tools/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/foss/tools/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~271 debug messages>
+
+10. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+<suppressed ~92 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 106 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Computing hashes of 103 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 103 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_SHARE pass.
+
+11.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 2 unused cells and 102 unused wires.
+<suppressed ~3 debug messages>
+
+11.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+11.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+11.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 101 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+11.14. Executing OPT_SHARE pass.
+
+11.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+
+11.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+11.18. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 2 unused cells and 18 unused wires.
+<suppressed ~20 debug messages>
+
+13. Printing statistics.
+
+=== converter_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       79 wires
+      116 wire bits
+       20 public wires
+       34 public wire bits
+       13 ports
+       19 port bits
+       99 cells
+       46   $_AND_
+       17   $_DFF_P_
+       22   $_MUX_
+        7   $_NOT_
+        5   $_OR_
+        2   $_XOR_
+
+14. Executing Liberty frontend: /tmp/sky130_lec_rehc13.lib
+Ignoring cell sky130_fd_sc_hd__dlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_4 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_4 with missing function on output GCLK.
+Imported 422 cell types from liberty file.
+<suppressed ~12 debug messages>
+
+15. Executing Verilog-2005 frontend: /foss/designs/vlsi-1/asic/semi_custom/results/converter_top/converter_top.nl.v
+Parsing Verilog input from `/foss/designs/vlsi-1/asic/semi_custom/results/converter_top/converter_top.nl.v' to AST representation.
+Generating RTLIL representation for module `\converter_top'.
+Successfully finished Verilog frontend.
+
+16. Executing HIERARCHY pass (managing design hierarchy).
+
+16.1. Analyzing design hierarchy..
+Top module:  \converter_top
+Used module:     \sky130_fd_sc_hd__buf_6
+Used module:     \sky130_fd_sc_hd__a21boi_2
+Used module:     \sky130_fd_sc_hd__mux2_2
+Used module:     \sky130_fd_sc_hd__buf_2
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__mux2i_1
+Used module:     \sky130_fd_sc_hd__nor3b_1
+Used module:     \sky130_fd_sc_hd__a21oi_2
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__xnor2_2
+Used module:     \sky130_fd_sc_hd__inv_2
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__o32ai_2
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__mux2i_4
+Used module:     \sky130_fd_sc_hd__a211oi_4
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__o21ai_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__buf_1
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__nor2_8
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__clkbuf_16
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__clkdlybuf4s50_1
+Used module:     \sky130_fd_sc_hd__dlygate4sd3_1
+
+16.2. Analyzing design hierarchy..
+Top module:  \converter_top
+Used module:     \sky130_fd_sc_hd__buf_6
+Used module:     \sky130_fd_sc_hd__a21boi_2
+Used module:     \sky130_fd_sc_hd__mux2_2
+Used module:     \sky130_fd_sc_hd__buf_2
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__mux2i_1
+Used module:     \sky130_fd_sc_hd__nor3b_1
+Used module:     \sky130_fd_sc_hd__a21oi_2
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__xnor2_2
+Used module:     \sky130_fd_sc_hd__inv_2
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__o32ai_2
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__mux2i_4
+Used module:     \sky130_fd_sc_hd__a211oi_4
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__o21ai_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__buf_1
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__nor2_8
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__clkbuf_16
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__clkdlybuf4s50_1
+Used module:     \sky130_fd_sc_hd__dlygate4sd3_1
+Removing unused module `\sky130_fd_sc_hd__xor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xor2_4'.
+Removing unused module `\sky130_fd_sc_hd__xor2_2'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xnor2_4'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__probec_p_8'.
+Removing unused module `\sky130_fd_sc_hd__probe_p_8'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__or4b_4'.
+Removing unused module `\sky130_fd_sc_hd__or4b_2'.
+Removing unused module `\sky130_fd_sc_hd__or4b_1'.
+Removing unused module `\sky130_fd_sc_hd__or4_4'.
+Removing unused module `\sky130_fd_sc_hd__or4_2'.
+Removing unused module `\sky130_fd_sc_hd__or4_1'.
+Removing unused module `\sky130_fd_sc_hd__or3b_4'.
+Removing unused module `\sky130_fd_sc_hd__or3b_2'.
+Removing unused module `\sky130_fd_sc_hd__or3b_1'.
+Removing unused module `\sky130_fd_sc_hd__or3_4'.
+Removing unused module `\sky130_fd_sc_hd__or3_2'.
+Removing unused module `\sky130_fd_sc_hd__or3_1'.
+Removing unused module `\sky130_fd_sc_hd__or2b_4'.
+Removing unused module `\sky130_fd_sc_hd__or2b_2'.
+Removing unused module `\sky130_fd_sc_hd__or2b_1'.
+Removing unused module `\sky130_fd_sc_hd__or2_4'.
+Removing unused module `\sky130_fd_sc_hd__or2_1'.
+Removing unused module `\sky130_fd_sc_hd__or2_0'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o41a_4'.
+Removing unused module `\sky130_fd_sc_hd__o41a_2'.
+Removing unused module `\sky130_fd_sc_hd__o41a_1'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o32a_4'.
+Removing unused module `\sky130_fd_sc_hd__o32a_2'.
+Removing unused module `\sky130_fd_sc_hd__o32a_1'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o31a_4'.
+Removing unused module `\sky130_fd_sc_hd__o31a_2'.
+Removing unused module `\sky130_fd_sc_hd__o31a_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_0'.
+Removing unused module `\sky130_fd_sc_hd__o311a_4'.
+Removing unused module `\sky130_fd_sc_hd__o311a_2'.
+Removing unused module `\sky130_fd_sc_hd__o311a_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_2'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_1'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o22a_4'.
+Removing unused module `\sky130_fd_sc_hd__o22a_2'.
+Removing unused module `\sky130_fd_sc_hd__o22a_1'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o221a_4'.
+Removing unused module `\sky130_fd_sc_hd__o221a_2'.
+Removing unused module `\sky130_fd_sc_hd__o221a_1'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_1'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_1'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_0'.
+Removing unused module `\sky130_fd_sc_hd__o21a_4'.
+Removing unused module `\sky130_fd_sc_hd__o21a_2'.
+Removing unused module `\sky130_fd_sc_hd__o21a_1'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o211a_4'.
+Removing unused module `\sky130_fd_sc_hd__o211a_2'.
+Removing unused module `\sky130_fd_sc_hd__o211a_1'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4_1'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor3_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2_4'.
+Removing unused module `\sky130_fd_sc_hd__nor2_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4_1'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand3_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3_2'.
+Removing unused module `\sky130_fd_sc_hd__nand2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand2b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand2_8'.
+Removing unused module `\sky130_fd_sc_hd__nand2_4'.
+Removing unused module `\sky130_fd_sc_hd__nand2_2'.
+Removing unused module `\sky130_fd_sc_hd__mux4_4'.
+Removing unused module `\sky130_fd_sc_hd__mux4_2'.
+Removing unused module `\sky130_fd_sc_hd__mux4_1'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_2'.
+Removing unused module `\sky130_fd_sc_hd__mux2_8'.
+Removing unused module `\sky130_fd_sc_hd__mux2_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2_1'.
+Removing unused module `\sky130_fd_sc_hd__maj3_4'.
+Removing unused module `\sky130_fd_sc_hd__maj3_2'.
+Removing unused module `\sky130_fd_sc_hd__maj3_1'.
+Removing unused module `\sky130_fd_sc_hd__macro_sparecell'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrckapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputisolatch_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_6'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_3'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_12'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_bleeder_1'.
+Removing unused module `\sky130_fd_sc_hd__inv_8'.
+Removing unused module `\sky130_fd_sc_hd__inv_6'.
+Removing unused module `\sky130_fd_sc_hd__inv_4'.
+Removing unused module `\sky130_fd_sc_hd__inv_16'.
+Removing unused module `\sky130_fd_sc_hd__inv_12'.
+Removing unused module `\sky130_fd_sc_hd__ha_4'.
+Removing unused module `\sky130_fd_sc_hd__ha_2'.
+Removing unused module `\sky130_fd_sc_hd__ha_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcon_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcin_1'.
+Removing unused module `\sky130_fd_sc_hd__fah_1'.
+Removing unused module `\sky130_fd_sc_hd__fa_4'.
+Removing unused module `\sky130_fd_sc_hd__fa_2'.
+Removing unused module `\sky130_fd_sc_hd__fa_1'.
+Removing unused module `\sky130_fd_sc_hd__einvp_8'.
+Removing unused module `\sky130_fd_sc_hd__einvp_4'.
+Removing unused module `\sky130_fd_sc_hd__einvp_2'.
+Removing unused module `\sky130_fd_sc_hd__einvp_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_8'.
+Removing unused module `\sky130_fd_sc_hd__einvn_4'.
+Removing unused module `\sky130_fd_sc_hd__einvn_2'.
+Removing unused module `\sky130_fd_sc_hd__einvn_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_0'.
+Removing unused module `\sky130_fd_sc_hd__edfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__edfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_8'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_4'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_2'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s6s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s4s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s2s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd2_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd1_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_1'.
+Removing unused module `\sky130_fd_sc_hd__diode_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__decap_8'.
+Removing unused module `\sky130_fd_sc_hd__decap_6'.
+Removing unused module `\sky130_fd_sc_hd__decap_4'.
+Removing unused module `\sky130_fd_sc_hd__decap_3'.
+Removing unused module `\sky130_fd_sc_hd__decap_12'.
+Removing unused module `\sky130_fd_sc_hd__conb_1'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_8'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_16'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s50_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_1'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_4'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_2'.
+Removing unused module `\sky130_fd_sc_hd__bufinv_8'.
+Removing unused module `\sky130_fd_sc_hd__bufinv_16'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_8'.
+Removing unused module `\sky130_fd_sc_hd__buf_4'.
+Removing unused module `\sky130_fd_sc_hd__buf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_12'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__and4b_4'.
+Removing unused module `\sky130_fd_sc_hd__and4b_2'.
+Removing unused module `\sky130_fd_sc_hd__and4b_1'.
+Removing unused module `\sky130_fd_sc_hd__and4_4'.
+Removing unused module `\sky130_fd_sc_hd__and4_2'.
+Removing unused module `\sky130_fd_sc_hd__and4_1'.
+Removing unused module `\sky130_fd_sc_hd__and3b_4'.
+Removing unused module `\sky130_fd_sc_hd__and3b_2'.
+Removing unused module `\sky130_fd_sc_hd__and3b_1'.
+Removing unused module `\sky130_fd_sc_hd__and3_4'.
+Removing unused module `\sky130_fd_sc_hd__and3_2'.
+Removing unused module `\sky130_fd_sc_hd__and2b_4'.
+Removing unused module `\sky130_fd_sc_hd__and2b_2'.
+Removing unused module `\sky130_fd_sc_hd__and2b_1'.
+Removing unused module `\sky130_fd_sc_hd__and2_4'.
+Removing unused module `\sky130_fd_sc_hd__and2_2'.
+Removing unused module `\sky130_fd_sc_hd__and2_1'.
+Removing unused module `\sky130_fd_sc_hd__and2_0'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a41o_4'.
+Removing unused module `\sky130_fd_sc_hd__a41o_2'.
+Removing unused module `\sky130_fd_sc_hd__a41o_1'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a32o_4'.
+Removing unused module `\sky130_fd_sc_hd__a32o_2'.
+Removing unused module `\sky130_fd_sc_hd__a32o_1'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a31o_4'.
+Removing unused module `\sky130_fd_sc_hd__a31o_2'.
+Removing unused module `\sky130_fd_sc_hd__a31o_1'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a311o_4'.
+Removing unused module `\sky130_fd_sc_hd__a311o_2'.
+Removing unused module `\sky130_fd_sc_hd__a311o_1'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_1'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a22o_4'.
+Removing unused module `\sky130_fd_sc_hd__a22o_2'.
+Removing unused module `\sky130_fd_sc_hd__a22o_1'.
+Removing unused module `\sky130_fd_sc_hd__a222oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a221o_4'.
+Removing unused module `\sky130_fd_sc_hd__a221o_2'.
+Removing unused module `\sky130_fd_sc_hd__a221o_1'.
+Removing unused module `\sky130_fd_sc_hd__a21oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a21oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a21o_4'.
+Removing unused module `\sky130_fd_sc_hd__a21o_2'.
+Removing unused module `\sky130_fd_sc_hd__a21o_1'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_4'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_1'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_0'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_4'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_2'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_1'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a211o_4'.
+Removing unused module `\sky130_fd_sc_hd__a211o_2'.
+Removing unused module `\sky130_fd_sc_hd__a211o_1'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_0'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_1'.
+Removed 391 unused modules.
+
+17. Executing PROC pass (convert processes to netlists).
+
+17.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+17.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+17.4. Executing PROC_INIT pass (extract init attributes).
+
+17.5. Executing PROC_ARST pass (detect async resets in processes).
+
+17.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+17.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+17.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+17.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+17.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+17.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sky130_fd_sc_hd__nor3_1.
+Optimizing module sky130_fd_sc_hd__nand2b_1.
+Optimizing module sky130_fd_sc_hd__xnor2_2.
+Optimizing module sky130_fd_sc_hd__inv_2.
+Optimizing module sky130_fd_sc_hd__clkdlybuf4s50_1.
+Optimizing module sky130_fd_sc_hd__xnor2_1.
+Optimizing module sky130_fd_sc_hd__dfrtp_1.
+Optimizing module sky130_fd_sc_hd__a21oi_2.
+Optimizing module sky130_fd_sc_hd__nor2b_1.
+Optimizing module sky130_fd_sc_hd__inv_1.
+Optimizing module sky130_fd_sc_hd__nand2_1.
+Optimizing module sky130_fd_sc_hd__nor2_8.
+Optimizing module converter_top.
+Optimizing module sky130_fd_sc_hd__a21boi_2.
+Optimizing module sky130_fd_sc_hd__o32ai_2.
+Optimizing module sky130_fd_sc_hd__and3_1.
+Optimizing module sky130_fd_sc_hd__mux2i_4.
+Optimizing module sky130_fd_sc_hd__clkbuf_16.
+Optimizing module sky130_fd_sc_hd__clkbuf_1.
+Optimizing module sky130_fd_sc_hd__a211oi_4.
+Optimizing module sky130_fd_sc_hd__or2_2.
+Optimizing module sky130_fd_sc_hd__mux2i_1.
+Optimizing module sky130_fd_sc_hd__dlygate4sd3_1.
+Optimizing module sky130_fd_sc_hd__nand3b_1.
+Optimizing module sky130_fd_sc_hd__nor3b_1.
+Optimizing module sky130_fd_sc_hd__buf_6.
+Optimizing module sky130_fd_sc_hd__mux2_2.
+Optimizing module sky130_fd_sc_hd__buf_2.
+Optimizing module sky130_fd_sc_hd__o21ai_1.
+Optimizing module sky130_fd_sc_hd__nand3_1.
+Optimizing module sky130_fd_sc_hd__buf_1.
+Optimizing module sky130_fd_sc_hd__xor2_1.
+
+18. Executing FLATTEN pass (flatten design).
+Deleting now unused module sky130_fd_sc_hd__nor3_1.
+Deleting now unused module sky130_fd_sc_hd__nand2b_1.
+Deleting now unused module sky130_fd_sc_hd__xnor2_2.
+Deleting now unused module sky130_fd_sc_hd__inv_2.
+Deleting now unused module sky130_fd_sc_hd__clkdlybuf4s50_1.
+Deleting now unused module sky130_fd_sc_hd__xnor2_1.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_1.
+Deleting now unused module sky130_fd_sc_hd__a21oi_2.
+Deleting now unused module sky130_fd_sc_hd__nor2b_1.
+Deleting now unused module sky130_fd_sc_hd__inv_1.
+Deleting now unused module sky130_fd_sc_hd__nand2_1.
+Deleting now unused module sky130_fd_sc_hd__nor2_8.
+Deleting now unused module sky130_fd_sc_hd__a21boi_2.
+Deleting now unused module sky130_fd_sc_hd__o32ai_2.
+Deleting now unused module sky130_fd_sc_hd__and3_1.
+Deleting now unused module sky130_fd_sc_hd__mux2i_4.
+Deleting now unused module sky130_fd_sc_hd__clkbuf_16.
+Deleting now unused module sky130_fd_sc_hd__clkbuf_1.
+Deleting now unused module sky130_fd_sc_hd__a211oi_4.
+Deleting now unused module sky130_fd_sc_hd__or2_2.
+Deleting now unused module sky130_fd_sc_hd__mux2i_1.
+Deleting now unused module sky130_fd_sc_hd__dlygate4sd3_1.
+Deleting now unused module sky130_fd_sc_hd__nand3b_1.
+Deleting now unused module sky130_fd_sc_hd__nor3b_1.
+Deleting now unused module sky130_fd_sc_hd__buf_6.
+Deleting now unused module sky130_fd_sc_hd__mux2_2.
+Deleting now unused module sky130_fd_sc_hd__buf_2.
+Deleting now unused module sky130_fd_sc_hd__o21ai_1.
+Deleting now unused module sky130_fd_sc_hd__nand3_1.
+Deleting now unused module sky130_fd_sc_hd__buf_1.
+Deleting now unused module sky130_fd_sc_hd__xor2_1.
+<suppressed ~102 debug messages>
+
+19. Executing OPT pass (performing simple optimizations).
+
+19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+<suppressed ~2 debug messages>
+
+19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 342 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Computing hashes of 267 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Computing hashes of 254 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+<suppressed ~264 debug messages>
+Removed a total of 88 cells.
+
+19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 254 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+19.6. Executing OPT_SHARE pass.
+
+19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 8 unused cells and 193 unused wires.
+<suppressed ~20 debug messages>
+
+19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 246 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+19.14. Executing OPT_SHARE pass.
+
+19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+
+19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+20. Executing ASYNC2SYNC pass.
+Replacing converter_top.$flatten\_104_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_104_.D, Q=\_104_.IQ
+Replacing converter_top.$flatten\_105_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_080_.S, Q=\_105_.IQ
+Replacing converter_top.$flatten\_106_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_106_.D, Q=\_106_.IQ
+Replacing converter_top.$flatten\_107_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_107_.D, Q=\_107_.IQ
+Replacing converter_top.$flatten\_108_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_108_.D, Q=\_108_.IQ
+Replacing converter_top.$flatten\_109_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_109_.D, Q=\_109_.IQ
+Replacing converter_top.$flatten\_110_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_110_.D, Q=\_110_.IQ
+Replacing converter_top.$flatten\_111_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_111_.D, Q=\_111_.IQ
+Replacing converter_top.$flatten\_112_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_112_.D, Q=\_112_.IQ
+Replacing converter_top.$flatten\_113_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_113_.D, Q=\_113_.IQ
+Replacing converter_top.$flatten\_114_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_114_.D, Q=\_114_.IQ
+Replacing converter_top.$flatten\_115_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_115_.D, Q=\_115_.IQ
+Replacing converter_top.$flatten\_116_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_116_.D, Q=\_116_.IQ
+Replacing converter_top.$flatten\_117_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_117_.D, Q=\_117_.IQ
+Replacing converter_top.$flatten\_118_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_118_.D, Q=\_118_.IQ
+Replacing converter_top.$flatten\_119_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_119_.D, Q=\_119_.IQ
+Replacing converter_top.$flatten\_120_.$auto$liberty.cc:246:create_ff$1489 ($_DFF_PP0_): ARST=$flatten\_104_.$auto$rtlil.cc:3435:NotGate$1488, D=\_120_.D, Q=\_120_.IQ
+
+21. Executing TECHMAP pass (map to technology primitives).
+
+21.1. Executing Verilog-2005 frontend: /foss/tools/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/foss/tools/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~77 debug messages>
+
+22. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+23. Executing OPT pass (performing simple optimizations).
+
+23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+<suppressed ~68 debug messages>
+
+23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 280 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+23.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+23.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 280 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+23.6. Executing OPT_SHARE pass.
+
+23.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+23.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+23.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+23.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+23.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \converter_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \converter_top.
+Performed a total of 0 changes.
+
+23.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\converter_top'.
+Computing hashes of 279 cells of `\converter_top'.
+Finding duplicate cells in `\converter_top'.
+Removed a total of 0 cells.
+
+23.14. Executing OPT_SHARE pass.
+
+23.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+23.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+
+23.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module converter_top.
+
+23.18. Finished fast OPT passes. (There is nothing left to do.)
+
+24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \converter_top..
+Removed 102 unused cells and 308 unused wires.
+<suppressed ~410 debug messages>
+
+25. Printing statistics.
+
+=== converter_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      185 wires
+      191 wire bits
+       75 public wires
+       81 public wire bits
+       13 ports
+       19 port bits
+      177 cells
+       85   $_AND_
+       17   $_DFF_P_
+       39   $_NOT_
+       36   $_OR_
+
+26. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+26.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+26.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+27. Executing HIERARCHY pass (managing design hierarchy).
+
+27.1. Analyzing design hierarchy..
+Top module:  \miter
+
+27.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+28. Executing SETUNDEF pass (replace undef values with defined constants).
+
+29. Executing TECHMAP pass (map to technology primitives).
+
+29.1. Executing Verilog-2005 frontend: /foss/tools/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/foss/tools/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+29.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eqx.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+No more expansions possible.
+<suppressed ~85 debug messages>
+
+30. Executing OPT pass (performing simple optimizations).
+
+30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 302 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+30.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+30.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+30.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 302 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+30.6. Executing OPT_SHARE pass.
+
+30.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+30.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+30.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+30.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+30.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+30.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+30.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 302 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+30.14. Executing OPT_SHARE pass.
+
+30.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+30.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+30.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+30.18. Finished fast OPT passes. (There is nothing left to do.)
+
+31. Executing AIGMAP pass (map logic to AIG).
+Module miter: replaced 77 cells with 407 new cells, skipped 225 cells.
+  replaced 3 cell types:
+      22 $_MUX_
+      44 $_OR_
+      11 $_XOR_
+  not replaced 4 cell types:
+     136 $_AND_
+      34 $_DFF_P_
+      53 $_NOT_
+       2 $scopeinfo
+
+32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 2 unused cells and 96 unused wires.
+<suppressed ~30 debug messages>
+
+33. Executing AIGER backend.
+=== MITER_AIG_READY: /tmp/converter_top_miter_HkeKQv.aig ===
+
+End of script. Logfile hash: ce5d739c3f, time: 0.32s, user: 0.24s, system: 0.04s, MEM: 50.83 MB peak
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+Time spent: 24% 2x read_liberty (0 sec), 22% 9x read_verilog (0 sec), ...
+======== ABC command line "read_aiger /tmp/converter_top_miter_HkeKQv.aig; print_stats; pdr"
+[1;37m/tmp/converter_top_miter_HkeKQv:[0m i/o =   10/    1  lat =   34  and =    269  lev =  9
+Invariant F[4] : 34 clauses with 0 flops (out of 34) (cex = 0, ave = 3.56)
+Verification of invariant with 34 clauses was successful.  Time =     0.00 sec
+Property proved.  Time =     0.02 sec
+Equivalence successfully proven!
+=== LEC_PASS: RTL (gold) and post-PnR Sky130 Netlist (gate) are formally equivalent ===

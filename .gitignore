@@ -5,7 +5,8 @@
 *.jou
 *.str
 sim/waves/
-asic/
+asic/**/runs/
+asic/semi_custom/results/loopback_core_4bit/
 work/
 xsim.dir/
 vivado_proj/
@@ -15,6 +16,8 @@ vivado_proj/
 __pycache__/
 *.pyc
 
-# Keep core VCD only when explicitly tracked, ignore transient VCDs elsewhere
+# Keep core VCD and ASIC Phase 5 verification logs tracked, ignore transient VCD/log elsewhere
 *.vcd
 !sim/icarus/converter_core.vcd
+!asic/verify/results/gls_func_converter_top.log
+!asic/verify/results/gls_sdf_converter_top.log
