@@ -1,0 +1,43 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796318928
+<< metal1 >>
+rect 0 752 7920 848
+rect 0 -48 7920 48
+<< metal2 >>
+rect 133 537 203 595
+rect 2085 458 3323 494
+rect 2085 357 2155 458
+rect 2373 357 2443 415
+rect 3253 357 3323 458
+rect 7765 357 7835 415
+rect 681 267 751 325
+rect 1361 267 1431 325
+rect 5585 267 5655 325
+use cmos_dffr  u_dff
+timestamp 1796318653
+transform 1 0 2240 0 1 0
+box -40 -48 5720 888
+use cmos_mux2  u_mux
+timestamp 1796318652
+transform 1 0 0 0 1 0
+box -40 -48 2280 888
+<< labels >>
+rlabel metal2 2388 366 2428 406 0 clk
+port 1 nsew
+rlabel metal2 5600 276 5640 316 0 rst_n
+port 2 nsew
+rlabel metal2 148 546 188 586 0 sel_i
+port 3 nsew
+rlabel metal2 696 276 736 316 0 in0_i
+port 4 nsew
+rlabel metal2 1376 276 1416 316 0 in1_i
+port 5 nsew
+rlabel metal2 7780 366 7820 406 0 q_o
+port 6 nsew
+rlabel metal1 20 770 7900 830 0 VPWR
+port 7 nsew
+rlabel metal1 20 -30 7900 30 0 VGND
+port 8 nsew
+<< end >>

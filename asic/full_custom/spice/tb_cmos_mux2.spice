@@ -1,0 +1,43 @@
+* Post-layout ngspice 8-state truth-table & rail-restoration test for cmos_mux2
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/cmos_mux2.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* Sweep (S, D1, D0) = 000, 001, 010, 011, 100, 101, 110, 111 (10 ns per state)
+VS  s  0 PWL(0 0  39.9n 0  40.0n 1.8)
+VD1 d1 0 PWL(0 0  19.9n 0  20.0n 1.8  39.9n 1.8  40.0n 0  59.9n 0  60.0n 1.8)
+VD0 d0 0 PWL(0 0   9.9n 0  10.0n 1.8  19.9n 1.8  20.0n 0  29.9n 0  30.0n 1.8  39.9n 1.8  40.0n 0  49.9n 0  50.0n 1.8  59.9n 1.8  60.0n 0  69.9n 0  70.0n 1.8)
+
+* Subcircuit ports: D0 D1 S Y VPWR VGND
+Xmux d0 d1 s y vdd vss cmos_mux2
+Cy   y  0 10f
+
+.control
+tran 10p 80n
+
+meas tran y000 FIND v(y) AT=8n
+meas tran y001 FIND v(y) AT=18n
+meas tran y010 FIND v(y) AT=28n
+meas tran y011 FIND v(y) AT=38n
+meas tran y100 FIND v(y) AT=48n
+meas tran y101 FIND v(y) AT=58n
+meas tran y110 FIND v(y) AT=68n
+meas tran y111 FIND v(y) AT=78n
+
+print y000 y001 y010 y011 y100 y101 y110 y111
+
+if (y000 < 0.02 & y001 > 1.78 & y010 < 0.02 & y011 > 1.78 & y100 < 0.02 & y101 < 0.02 & y110 > 1.78 & y111 > 1.78)
+  echo "CMOS_MUX2_POST: PASS"
+else
+  echo "CMOS_MUX2_POST: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end

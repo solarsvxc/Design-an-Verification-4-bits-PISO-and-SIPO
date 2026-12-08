@@ -195,3 +195,15 @@
   - `verilator` UVM + SVA elaboration -> **0 errors**; `tclsh` kiểm tra cú pháp `run_sim_uvm.tcl` & `run_uvm.do` -> **OK**.
 - **Immediate Next Action**:
   - Triển khai **Phase B**: mang bộ cell Full-Custom đã verify từ `feat/piso-sipo-sky130`, vá `GEN_TCL` trong `verify_cell.sh`, xây dựng & verify `cmos_nor2`.
+
+---
+
+## Session Log: 2026-12-09 00:02 – 00:05 (+07:00) — Phase B Complete
+- **Actions Completed**:
+  - Chuyển toàn bộ hạ tầng Full-Custom (`verify_cell.sh` kèm vá `GEN_TCL` tuyệt đối, `magic_common.tcl`, `.spiceinit`) và 6 cell đã verify (`cmos_inv`, `cmos_nand2`, `cmos_tri_inv`, `cmos_mux2`, `cmos_dffr`, `bitslice_1bit`) từ `feat/piso-sipo-sky130`.
+  - Thiết kế mới `cmos_nor2` (`xschem/cmos_nor2.{sch,sym}`, `magic/gen_cmos_nor2.tcl`, `spice/tb_cmos_nor2.spice`) với 2 PMOS nối tiếp ($W=1.50\,\mu\text{m}, L=0.15\,\mu\text{m}$) và 2 NMOS song song ($W=0.50\,\mu\text{m}, L=0.15\,\mu\text{m}$) theo pitch chuẩn `4.00 µm` (`W = 3.00 µm`).
+- **Verification & Test Outcomes**:
+  - Chạy thực tế trên VM (`192.168.1.7`) đủ 7 cell qua `verify_cell.sh`: toàn bộ đạt **Magic DRC = `0`** (`ABUT2_DRC=0` trên `bitslice_1bit`), **Netgen LVS = `Circuits match uniquely`**.
+  - `ngspice` cho `cmos_nor2` đạt **`CMOS_NOR2_PRE: PASS`** & **`CMOS_NOR2_POST: PASS`** (`t_pHL_b = 75.3 ps`, `t_pLH_b = 109.2 ps`, `t_pHL_a = 84.3 ps`) và `bitslice_1bit` đạt **`BITSLICE_POST: PASS`**.
+- **Immediate Next Action**:
+  - Triển khai **Phase C**: xác minh tương đương mạch cổng (Review Focus #1) bằng Yosys trước, sau đó vẽ Xschem + Magic cho `p2s_4bit`, `s2p_4bit` và `converter_top`.

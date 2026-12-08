@@ -1,0 +1,49 @@
+* Post-layout ngspice verification for abutted bitslice_1bit macro (SkyWater 130nm)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/bitslice_1bit.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* 100 MHz clk: rising edges at 5n, 15n, 25n, 35n, 45n, 55n
+VCLK clk   0 PULSE(0 1.8 5n 100p 100p 4.9n 10n)
+VRST rst_n 0 PWL(0 0  9.9n 0  10.0n 1.8  42.0n 1.8  42.1n 0  49.9n 0  50.0n 1.8)
+
+* Edge 15n: sel=0, in0=1, in1=0 -> q_o = 1
+* Edge 25n: sel=0, in0=0, in1=1 -> q_o = 0
+* Edge 35n: sel=1, in0=0, in1=1 -> q_o = 1
+* t=42.1n : async rst_n=0       -> q_o = 0 immediately
+* Edge 55n: sel=1, in0=1, in1=0 -> q_o = 0; Edge 65n: sel=0, in0=1, in1=0 -> q_o = 1
+VSEL sel_i 0 PWL(0 0  29.9n 0  30.0n 1.8  59.9n 1.8  60.0n 0)
+VIN0 in0_i 0 PWL(0 1.8  19.9n 1.8  20.0n 0  49.9n 0  50.0n 1.8)
+VIN1 in1_i 0 PWL(0 0    19.9n 0    20.0n 1.8  49.9n 1.8  50.0n 0)
+
+* Subcircuit ports: clk rst_n sel_i in0_i in1_i q_o VPWR VGND
+Xbs clk rst_n sel_i in0_i in1_i q_o vdd vss bitslice_1bit
+Cq  q_o 0 10f
+
+.control
+tran 10p 70n
+
+meas tran q_sel0_1 FIND v(q_o) AT=19n
+meas tran q_sel0_0 FIND v(q_o) AT=29n
+meas tran q_sel1_1 FIND v(q_o) AT=39n
+meas tran q_arst   FIND v(q_o) AT=42.6n
+meas tran q_sel1_0 FIND v(q_o) AT=59n
+meas tran q_sel0_r FIND v(q_o) AT=69n
+
+print q_sel0_1 q_sel0_0 q_sel1_1 q_arst q_sel1_0 q_sel0_r
+
+if (q_sel0_1 > 1.78 & q_sel0_0 < 0.02 & q_sel1_1 > 1.78 & q_arst < 0.02 & q_sel1_0 < 0.02 & q_sel0_r > 1.78)
+  echo "BITSLICE_POST: PASS"
+else
+  echo "BITSLICE_POST: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end

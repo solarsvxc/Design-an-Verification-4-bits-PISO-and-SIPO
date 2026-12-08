@@ -1,0 +1,44 @@
+* Post-layout ngspice 4-state truth-table & propagation delay test for cmos_nor2
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/cmos_nor2.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* Sequence (A, B): 00 (0..10n) -> 01 (10..20n) -> 00 (20..30n) -> 10 (30..40n) -> 11 (40..50n) -> 00 (50..60n)
+VA a 0 PWL(0 0  29.9n 0  30.0n 1.8  49.9n 1.8  50.0n 0)
+VB b 0 PWL(0 0   9.9n 0  10.0n 1.8  19.9n 1.8  20.0n 0  39.9n 0  40.0n 1.8  49.9n 1.8  50.0n 0)
+
+* Subcircuit ports: A B Y VPWR VGND
+Xnor a b y vdd vss cmos_nor2
+Cy   y 0 10f
+
+.control
+tran 5p 60n
+
+meas tran y00_a FIND v(y) AT=8n
+meas tran y01   FIND v(y) AT=18n
+meas tran y00_b FIND v(y) AT=28n
+meas tran y10   FIND v(y) AT=38n
+meas tran y11   FIND v(y) AT=48n
+meas tran y00_c FIND v(y) AT=58n
+
+meas tran tphl_b TRIG v(b) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=1
+meas tran tplh_b TRIG v(b) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 RISE=1
+meas tran tphl_a TRIG v(a) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=2
+
+print y00_a y01 y00_b y10 y11 y00_c tphl_b tplh_b tphl_a
+
+if (y00_a > 1.78 & y01 < 0.02 & y00_b > 1.78 & y10 < 0.02 & y11 < 0.02 & y00_c > 1.78 & tphl_b > 0 & tplh_b > 0 & tphl_a > 0)
+  echo "CMOS_NOR2_POST: PASS"
+else
+  echo "CMOS_NOR2_POST: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end

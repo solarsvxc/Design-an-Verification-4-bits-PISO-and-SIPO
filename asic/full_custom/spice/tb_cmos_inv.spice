@@ -1,0 +1,58 @@
+* Pre-layout and Post-layout ngspice characterization for cmos_inv (SkyWater 130nm)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/cmos_inv.sch.spice"
+.include "gen/cmos_inv.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* Pulse input A (100 ps slew)
+VA in_a 0 PULSE(0 1.8 2n 100p 100p 4.9n 10n)
+
+* Pre-layout instance (cmos_inv_sch) and Post-layout instance (cmos_inv)
+Xpre  in_a out_pre  vdd vss cmos_inv_sch
+Xpost in_a out_post vdd vss cmos_inv
+
+Cpre  out_pre  0 10f
+Cpost out_post 0 10f
+
+* Separate DC sweep pair to measure switching threshold V_M
+VA_DC dc_a 0 DC 0
+Xdc   dc_a dc_y vdd vss cmos_inv
+
+.control
+dc VA_DC 0 1.8 0.005
+meas dc vm_post WHEN v(dc_y)=v(dc_a)
+
+tran 5p 12n
+meas tran y_hi_pre  FIND v(out_pre)  AT=1.5n
+meas tran y_lo_pre  FIND v(out_pre)  AT=5.0n
+meas tran y_hi_post FIND v(out_post) AT=1.5n
+meas tran y_lo_post FIND v(out_post) AT=5.0n
+
+meas tran tplh_post TRIG v(in_a) VAL=0.9 FALL=1 TARG v(out_post) VAL=0.9 RISE=1
+meas tran tphl_post TRIG v(in_a) VAL=0.9 RISE=1 TARG v(out_post) VAL=0.9 FALL=1
+
+let vm_val = dc1.vm_post
+print vm_val y_hi_pre y_lo_pre y_hi_post y_lo_post tplh_post tphl_post
+
+if (y_hi_pre > 1.79 & y_lo_pre < 0.01)
+  echo "CMOS_INV_PRE: PASS"
+else
+  echo "CMOS_INV_PRE: FAIL"
+  quit 1
+end
+
+if (vm_val > 0.75 & vm_val < 1.05 & y_hi_post > 1.79 & y_lo_post < 0.01 & tplh_post > 0 & tphl_post > 0)
+  echo "CMOS_INV_POST: PASS"
+else
+  echo "CMOS_INV_POST: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end

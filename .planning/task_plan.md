@@ -7,8 +7,8 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 3. **Giữ sẵn luồng Semi-Custom & Phase 5:** Đồng bộ cấu hình Semi-Custom LibreLane + Phase 5 (`Yosys LEC`, `OpenSTA đa góc + SDF`, `Icarus GLS`) cho bản RTL thuần LSB-first (không viết phần benchmark PPA tự động).
 
 ## Current Status
-- **Current Phase**: Phase B (Nhập thư viện Leaf Cells đã verify & Bổ sung `cmos_nor2`)
-- **Overall Status**: In Progress (Phase A hoàn tất 100%; đang thực hiện Phase B trên VM Linux `192.168.1.7`)
+- **Current Phase**: Phase C (Thiết kế Full-Custom `p2s_4bit`, `s2p_4bit` & Top `converter_top`)
+- **Overall Status**: In Progress (Phase A & Phase B hoàn tất 100%; đang thực hiện Phase C)
 
 ---
 
@@ -42,7 +42,7 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 ---
 
 ### Phase B: Nhập thư viện Leaf Cells đã verify & Bổ sung `cmos_nor2` (`asic/full_custom/`)
-- [ ] **Task B.1 — Chuyển hạ tầng & các cell đã kiểm chứng từ nhánh `feat/piso-sipo-sky130`:**
+- [x] **Task B.1 — Chuyển hạ tầng & các cell đã kiểm chứng từ nhánh `feat/piso-sipo-sky130`:**
   - Mang sang `asic/full_custom/`: `scripts/verify_cell.sh` (kèm bản vá `GEN_TCL` tuyệt đối từ `stash@{0}`), `magic/magic_common.tcl`, `spice/.spiceinit`.
   - Mang sang các leaf cells + `bitslice_1bit` đã sạch DRC/LVS:
     - `cmos_inv` (`A Y VPWR VGND`, $W=2.20\,\mu\text{m}$)
@@ -52,10 +52,10 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
     - `cmos_dffr` (`CLK RST_N D Q VPWR VGND`, $W=28.40\,\mu\text{m}$)
     - `bitslice_1bit` (`clk rst_n sel_i in0_i in1_i q_o VPWR VGND`, $W=39.60\,\mu\text{m}$)
   - Mang sang `spice/tb_cmos_{inv,mux2,dffr}.spice` và `spice/tb_bitslice_1bit.spice`.
-- [ ] **Task B.2 — Thiết kế leaf cell bổ sung `cmos_nor2` (`A B Y VPWR VGND`):**
+- [x] **Task B.2 — Thiết kế leaf cell bổ sung `cmos_nor2` (`A B Y VPWR VGND`):**
   - Tạo `asic/full_custom/xschem/cmos_nor2.{sch,sym}` (2 PMOS nối tiếp $W=1.50\,\mu\text{m}$ / $L=0.15\,\mu\text{m}$ + 2 NMOS song song $W=0.50\,\mu\text{m}$ / $L=0.15\,\mu\text{m}$).
   - Tạo `asic/full_custom/magic/gen_cmos_nor2.tcl` theo đúng pitch `4.00 µm` (`draw_cell_frame`, `draw_cmos_chain`) và `spice/tb_cmos_nor2.spice` kiểm tra truth table + delay pre/post-layout.
-- **Status**: in_progress
+- **Status**: completed
 
 ---
 
@@ -69,7 +69,7 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 - [ ] **Task C.3 — Full-Custom Top `converter_top` (toàn bộ hệ thống 15 ports: 13 tín hiệu + `VPWR`/`VGND`):**
   - Xschem (`converter_top.sch`): ghép `u_p2s` (`p2s_4bit`), `u_s2p` (`s2p_4bit`) và 2 × `cmos_mux2` (`loopback_en_i`).
   - Magic (`gen_converter_top.tcl`): đặt `u_p2s`, `u_s2p` và 2 × `cmos_mux2` theo layout compact, đi dây `met2`/`met3` nối chung `clk`, `rst_n`, `VPWR`, `VGND` và loopback MUX; gắn đầy đủ pin labels ở top-level; xuất `converter_top.gds`, `converter_top.lvs.spice`, `converter_top.pex.spice`.
-- **Status**: pending
+- **Status**: in_progress
 
 ---
 

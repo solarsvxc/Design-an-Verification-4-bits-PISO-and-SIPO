@@ -1,0 +1,46 @@
+* Post-layout ngspice edge-trigger, async reset (<500ps), and crowbar-free test for cmos_dffr
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "gen/cmos_dffr.pex.spice"
+
+.option klu
+.temp 25
+
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* 100 MHz CLK: rising edges at 5n, 15n, 25n, 35n, 45n, 55n, 65n, 75n, 85n
+VCLK clk   0 PULSE(0 1.8 5n 100p 100p 4.9n 10n)
+VRST rst_n 0 PWL(0 0  11.9n 0  12.0n 1.8  42.0n 1.8  42.1n 0  71.9n 0  72.0n 1.8)
+VD   d     0 PWL(0 1.8  19.9n 1.8  20.0n 0  27.4n 0  27.5n 1.8)
+
+* Subcircuit ports: CLK RST_N D Q VPWR VGND
+Xdff clk rst_n d q vdd vss cmos_dffr
+Cq   q   0 10f
+
+.control
+tran 10p 88n
+
+meas tran q_init_rst  FIND v(q) AT=9n
+meas tran q_cap1      FIND v(q) AT=19n
+meas tran q_hold_low  FIND v(q) AT=24n
+meas tran q_cap0      FIND v(q) AT=27n
+meas tran q_hold_high FIND v(q) AT=29.5n
+meas tran q_cap1_b    FIND v(q) AT=39n
+meas tran q_async_clr FIND v(q) AT=42.55n
+meas tran q_rst_clks  FIND v(q) AT=68n
+meas tran i_rst_stat  FIND i(VVDD) AT=69.5n
+meas tran q_recov     FIND v(q) AT=82n
+
+let abs_i_rst = abs(i_rst_stat)
+print q_init_rst q_cap1 q_hold_low q_cap0 q_hold_high q_cap1_b q_async_clr q_rst_clks abs_i_rst q_recov
+
+if (q_init_rst < 0.02 & q_cap1 > 1.78 & q_hold_low > 1.78 & q_cap0 < 0.02 & q_hold_high < 0.02 & q_cap1_b > 1.78 & q_async_clr < 0.02 & q_rst_clks < 0.02 & abs_i_rst < 1e-6 & q_recov > 1.78)
+  echo "CMOS_DFFR_POST: PASS"
+else
+  echo "CMOS_DFFR_POST: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end
