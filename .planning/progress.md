@@ -169,3 +169,29 @@
   - Đã xử lý triệt để toàn bộ 4 lỗi tương thích OpenROAD/OpenSTA/Yosys-Tcl/`.lib.gz` nêu trong `.planning/findings.md`.
 - **Immediate Next Action**:
   - Toàn bộ kế hoạch trong `.planning/task_plan.md` (Phase 1 → Phase 8) đã hoàn thành 100% và sẵn sàng nghiệm thu.
+
+---
+
+## Session Log: 2026-12-08 23:48 – 23:59 (+07:00) — Phỏng vấn `/grill-me` & Lập kế hoạch Pure LSB-First + Full-Custom `converter_top`
+- **Actions Completed**:
+  - Thực hiện phỏng vấn `/grill-me` (4 câu hỏi chốt thiết kế) và kiểm tra chi tiết mã nguồn `asic/full_custom/` trên nhánh `feat/piso-sipo-sky130` (`magic_common.tcl`, `verify_cell.sh`, `cmos_mux2`, `cmos_dffr`, `bitslice_1bit`) cùng tiến độ lưu tạm trong `stash@{0}`.
+  - Chốt phương trình cổng CMOS tối giản cho `p2s_4bit` (7 FF) và `s2p_4bit` (10 FF) cố định LSB-first.
+  - Viết lại kế hoạch triển khai tổng thể 4 Phase (Phase A → Phase D) vào `.planning/task_plan.md` và ghi nhận toàn bộ thông số cell/layout vào `.planning/findings.md`.
+- **Verification & Test Outcomes**:
+  - Kiểm tra khớp chuẩn `magic_common.tcl` (pitch `4.00 µm`, 7 track `met2` `TY0..TY6`) và `verify_cell.sh` từ `feat/piso-sipo-sky130`.
+- **Blockers / Issues Encountered**:
+  - Máy ảo Linux VMware (`hrexz@192.168.1.6`) hiện đang tắt nên bước thực thi kiểm chứng thực tế trên Sky130 (Task D.3) sẽ chạy sau khi VM được bật.
+- **Immediate Next Action**:
+  - Chờ người dùng xác nhận kế hoạch mới tại `.planning/task_plan.md`, sau đó bắt đầu thực thi **Phase A**: cập nhật Spec, xóa `LSB_FIRST` khỏi `rtl/*.v` và đồng bộ testbench/scripts.
+
+---
+
+## Session Log: 2026-12-08 23:59 – 2026-12-09 00:02 (+07:00) — Phase A Complete
+- **Actions Completed**:
+  - Loại bỏ hoàn toàn `parameter LSB_FIRST` khỏi `rtl/{p2s_4bit,s2p_4bit,converter_top}.v`, `tb/verilog/tb_converter_core.v`, `sim/icarus/signals.gtkw`, `tb/uvm/*`, `sim/vivado/run_sim_uvm.tcl`, `sim/modelsim/run_uvm.do`, và cập nhật đặc tả `docs/superpowers/specs/2026-12-03-4bit-piso-sipo-design.md`.
+- **Verification & Test Outcomes**:
+  - `bash sim/icarus/run_icarus.sh` trên VM (`192.168.1.7`) -> `iverilog -g2001 -Wall` **0 warnings**, **`TOTAL CHECKS = 1007 | PASS = 1007 | FAIL = 0 | RESULT: PASS`**, xuất mới `sim/icarus/converter_core.vcd` khớp `14/14` tín hiệu với `signals.gtkw`.
+  - `verilator --lint-only -Wall` qua `DATA_WIDTH = {2, 4, 8}` -> **0 warnings**.
+  - `verilator` UVM + SVA elaboration -> **0 errors**; `tclsh` kiểm tra cú pháp `run_sim_uvm.tcl` & `run_uvm.do` -> **OK**.
+- **Immediate Next Action**:
+  - Triển khai **Phase B**: mang bộ cell Full-Custom đã verify từ `feat/piso-sipo-sky130`, vá `GEN_TCL` trong `verify_cell.sh`, xây dựng & verify `cmos_nor2`.

@@ -1,8 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb_top_uvm #(
-    parameter bit LSB_FIRST = 1'b1
-);
+module tb_top_uvm;
     import uvm_pkg::*;
     import conv_pkg::*;
     `include "uvm_macros.svh"
@@ -19,8 +17,7 @@ module tb_top_uvm #(
     );
 
     converter_top #(
-        .DATA_WIDTH (DATA_WIDTH),
-        .LSB_FIRST  (LSB_FIRST)
+        .DATA_WIDTH (DATA_WIDTH)
     ) u_dut (
         .clk               (clk),
         .rst_n             (vif.rst_n),
@@ -39,7 +36,6 @@ module tb_top_uvm #(
 
     initial begin
         uvm_config_db#(virtual converter_if #(DATA_WIDTH))::set(null, "*", "vif", vif);
-        uvm_config_db#(bit)::set(null, "*", "lsb_first", LSB_FIRST);
         run_test();
     end
 

@@ -56,7 +56,7 @@ class s2p_driver extends uvm_driver #(s2p_seq_item);
             wait_cb_or_rst(aborted);
 
             for (int b = 0; (b < 4) && !aborted; b++) begin
-                ser_bit = cfg.lsb_first ? req.data[b] : req.data[3 - b];
+                ser_bit = req.data[b];
 
                 // Optional invalid gap cycles before bit b
                 for (int unsigned g = 0; (g < req.bit_gap[b]) && !aborted; g++) begin

@@ -4,14 +4,13 @@
 // Module: s2p_4bit
 // Description:
 //   Parameterized Serial-to-Parallel (S2P) shift register converter compliant
-//   with strict IEEE 1364-2001 (Verilog-2001).
+//   with strict IEEE 1364-2001 (Verilog-2001), fixed LSB-first (UART-style).
 //   Uses (DATA_WIDTH - 1) staging shift flip-flops plus a DATA_WIDTH-bit output
 //   holding register so p_data_o remains glitch-free while the next frame shifts
 //   in, pulsing data_ready_o high for exactly 1 clock cycle per completed word.
 //------------------------------------------------------------------------------
 module s2p_4bit #(
-    parameter DATA_WIDTH = 4,
-    parameter LSB_FIRST  = 1
+    parameter DATA_WIDTH = 4
 ) (
     input  wire                  clk,
     input  wire                  rst_n,
@@ -47,7 +46,7 @@ module s2p_4bit #(
 
     wire [DATA_WIDTH-1:0] next_word;
 
-    assign next_word    = (LSB_FIRST != 0) ? {serial_i, shift_reg_q} : {shift_reg_q, serial_i};
+    assign next_word    = {serial_i, shift_reg_q};
     assign data_ready_o = data_ready_q;
     assign p_data_o     = p_data_q;
 
@@ -60,11 +59,7 @@ module s2p_4bit #(
         end else begin
             data_ready_q <= 1'b0;
             if (serial_valid_i) begin
-                if (LSB_FIRST != 0) begin
-                    shift_reg_q <= next_word[DATA_WIDTH-1:1];
-                end else begin
-                    shift_reg_q <= next_word[DATA_WIDTH-2:0];
-                end
+                shift_reg_q <= next_word[DATA_WIDTH-1:1];
 
                 if (bit_cnt_q == LAST_BIT) begin
                     p_data_q     <= next_word;

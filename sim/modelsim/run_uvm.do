@@ -1,7 +1,7 @@
 #-------------------------------------------------------------------------------
 # Script : sim/modelsim/run_uvm.do
 # Usage  : vsim -c -do sim/modelsim/run_uvm.do
-# Purpose: Compile & run all 5 Tier-2 UVM 1.2 + SVA tests across LSB_FIRST=1 & 0
+# Purpose: Compile & run all 5 Tier-2 UVM 1.2 + SVA tests (fixed LSB-first)
 #          in Questa / ModelSim SE with functional coverage report
 #-------------------------------------------------------------------------------
 
@@ -35,19 +35,17 @@ set uvm_tests [list \
     conv_full_cov_test \
 ]
 
-foreach lsb {1 0} {
-    foreach test_name $uvm_tests {
-        echo "=================================================================="
-        echo " Running Questa UVM: TEST=${test_name} | LSB_FIRST=${lsb}"
-        echo "=================================================================="
-        vsim -coverage -voptargs="+acc" -gLSB_FIRST=$lsb work.tb_top_uvm +UVM_TESTNAME=$test_name
-        run -all
-        if {$test_name eq "conv_full_cov_test"} {
-            coverage report -detail -cvg
-        }
-        quit -sim
+foreach test_name $uvm_tests {
+    echo "=================================================================="
+    echo " Running Questa UVM: TEST=${test_name} (Fixed LSB-First)"
+    echo "=================================================================="
+    vsim -coverage -voptargs="+acc" work.tb_top_uvm +UVM_TESTNAME=$test_name
+    run -all
+    if {$test_name eq "conv_full_cov_test"} {
+        coverage report -detail -cvg
     }
+    quit -sim
 }
 
-echo "\[PASS\] Completed all 10 Questa UVM 1.2 + SVA runs (5 tests x LSB_FIRST=1/0)."
+echo "\[PASS\] Completed all 5 Questa UVM 1.2 + SVA tests (Fixed LSB-First)."
 quit -f

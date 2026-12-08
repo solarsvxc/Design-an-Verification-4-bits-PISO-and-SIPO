@@ -60,13 +60,9 @@ class p2s_monitor extends uvm_monitor;
                 seen_first_frame = 1'b1;
             end
 
-            // 2. Sample 4-bit serial output frame on tx_serial_o
+            // 2. Sample 4-bit serial output frame on tx_serial_o (fixed LSB-first)
             if (vif.mon_cb.tx_serial_valid_o) begin
-                if (cfg.lsb_first) begin
-                    ser_word[bit_cnt] = vif.mon_cb.tx_serial_o;
-                end else begin
-                    ser_word[3 - bit_cnt] = vif.mon_cb.tx_serial_o;
-                end
+                ser_word[bit_cnt] = vif.mon_cb.tx_serial_o;
 
                 if (bit_cnt == 3) begin
                     p2s_seq_item tr_out = p2s_seq_item::type_id::create("tr_out");

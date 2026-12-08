@@ -1,11 +1,11 @@
 # Design Specification: 4-bit Parallel-to-Serial (P2S) and Serial-to-Parallel (S2P) Converter
 
-**Ngày tạo / Cập nhật:** 2026-12-04  
-**Dự án:** `vlsi-1` — Thiết kế và kiểm chứng bộ chuyển đổi dữ liệu 4-bit song song ↔ nối tiếp theo kiến trúc **2 tầng**:  
+**Ngày tạo / Cập nhật:** 2026-12-08  
+**Dự án:** `vlsi-1` — Thiết kế và kiểm chứng bộ chuyển đổi dữ liệu 4-bit song song ↔ nối tiếp **cố định LSB-first (UART-style)** xuyên suốt:
 * **Tầng 1 — Core (Bắt buộc theo đề tài môn học):** RTL & Testbench **Verilog-2001 thuần** chạy trực tiếp trên **Icarus Verilog (`iverilog`/`vvp`) + GTKWave**, bám sát lý thuyết thanh ghi dịch CMOS trong *Weste & Harris (4th Ed., Ch. 1–4)*.  
-* **Tầng 2 — Bonus (Mở rộng nâng cao):** Kiểm chứng tự động bằng **SystemVerilog Assertions (SVA) + UVM 1.2** và tổng hợp timing trên **FPGA Vivado (Artix-7 Basys3) / ModelSim-Questa** dùng lại 100% mã nguồn RTL của Tầng 1.  
+* **Tầng 2 — Bonus (Mở rộng nâng cao):** Kiểm chứng **SVA + UVM 1.2**, tổng hợp FPGA **Artix-7 Basys3**, luồng **Semi-Custom ASIC SkyWater 130nm** (`LibreLane` + `LEC` + `OpenSTA/SDF` + `GLS`) và **Full-Custom CMOS Layout** mức transistor (`Xschem` + `Magic` + `Netgen LVS` + `ngspice` RC PEX + ảnh chụp GDSII) cho toàn bộ `converter_top`.  
 
-**Trạng thái:** Chờ người dùng duyệt bản đặc tả.
+**Trạng thái:** Đã chuẩn hóa (Fixed LSB-first + Full-Custom Sky130 Compact Core).
 
 ---
 
@@ -261,3 +261,16 @@ vlsi-1/
 2. **Chất lượng RTL dùng chung:** Không latch ẩn, không combinational loop, không dư FF hằng số, hoạt động chuẩn với cả `LSB_FIRST = 1` và `LSB_FIRST = 0`.
 3. **Điểm cộng nâng cao (Tầng 2 Bonus):** Đầy đủ SVA (6 nhóm luật), UVM 1.2 (5 testcases đạt 100% functional coverage trong `conv_full_cov_test`, không treo giao dịch cuối test) và script tổng hợp FPGA Artix-7.
 4. **Rà soát cú pháp tĩnh:** Do máy hiện chưa cài sẵn `iverilog`/`gtkwave`/`vivado`/`vsim`, toàn bộ mã nguồn và script phải tuân thủ nghiêm ngặt chuẩn IEEE 1364-2001 (Tầng 1) và IEEE 1800-2017 / UVM 1.2 (Tầng 2) kèm hướng dẫn cài nhanh `iverilog` + `gtkwave` trên Windows trong `docs/README.md`.
+
+---
+
+## 7. Cập nhật Kiến trúc Cố định LSB-First & Full-Custom CMOS SkyWater 130nm (`2026-12-08`)
+
+1. **Cố định duy nhất thứ tự bit LSB-first (`UART-style`):**
+   - Loại bỏ hoàn toàn tham số `LSB_FIRST` khỏi `p2s_4bit`, `s2p_4bit`, `converter_top`, testbench Core (`tb_converter_core.v`), UVM (`tb/uvm/*`) và các script EDA (`sim/vivado/`, `sim/modelsim/`).
+   - Toàn bộ thiết kế chỉ giữ `parameter DATA_WIDTH = 4`: `p2s_4bit` luôn dịch phải xuất `shift_reg_q[0]` (`b0 -> b1 -> b2 -> b3`), `s2p_4bit` luôn ghép `next_word = {serial_i, shift_reg_q}`.
+2. **Full-Custom CMOS Layout toàn bộ `converter_top` (`asic/full_custom/`):**
+   - Công nghệ: **SkyWater 130nm (`sky130A`, $V_{DD} = 1.8\text{ V}$)**, sử dụng linh kiện nguyên thủy `sky130_fd_pr__nfet_01v8` / `pfet_01v8`, pitch nguồn chuẩn `4.00 µm` (`VGND` tại `y = 0`, `VPWR` tại `y = 4.00 µm`, 7 rãnh `met2`).
+   - **Thư viện Leaf Cells (7 cells):** `cmos_inv`, `cmos_nand2`, `cmos_nor2` ($W_p = 1.50\,\mu\text{m}$ nối tiếp, $W_n = 0.50\,\mu\text{m}$ song song), `cmos_tri_inv`, `cmos_mux2`, `cmos_dffr`, `bitslice_1bit`.
+   - **Cấp Macro & Top-Level (Compact Core):** `p2s_4bit` (4 × `bitslice_1bit` + 3 × `cmos_dffr` + logic điều khiển), `s2p_4bit` (7 × `bitslice_1bit` + 3 × `cmos_dffr` + logic điều khiển), và `converter_top` (`u_p2s` + `u_s2p` + 2 × `cmos_mux2` loopback MUX, đủ 15 cổng gồm 13 tín hiệu + `VPWR`/`VGND`).
+   - **Tiêu chí Signoff Full-Custom:** Mọi cell và macro đều đạt **Magic DRC = 0**, **Netgen LVS = `Circuits match uniquely`**, mô phỏng **`ngspice` hậu layout (`converter_top.pex.spice`)** tại `tt 25°C 1.80 V`, `100 MHz`, tải `10 fF` kiểm chứng reset, loopback **`4'b1101`**, `loopback_en_i = 0` và mid-frame reset recovery, kèm ảnh chụp GDSII xuất bởi `klayout -b`.

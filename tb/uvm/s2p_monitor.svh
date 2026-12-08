@@ -55,14 +55,9 @@ class s2p_monitor extends uvm_monitor;
                                                  : vif.mon_cb.rx_serial_i;
 
             if (eff_valid === 1'b1) begin
-                gaps[bit_cnt] = (bit_cnt == 0) ? 0 : cur_gap;
-                cur_gap       = 0;
-
-                if (cfg.lsb_first) begin
-                    ser_word[bit_cnt] = eff_data;
-                end else begin
-                    ser_word[3 - bit_cnt] = eff_data;
-                end
+                gaps[bit_cnt]     = (bit_cnt == 0) ? 0 : cur_gap;
+                cur_gap           = 0;
+                ser_word[bit_cnt] = eff_data;
 
                 if (bit_cnt == 3) begin
                     s2p_seq_item tr_in = s2p_seq_item::type_id::create("tr_in");

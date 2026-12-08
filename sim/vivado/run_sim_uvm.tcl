@@ -1,7 +1,7 @@
 #-------------------------------------------------------------------------------
 # Script : sim/vivado/run_sim_uvm.tcl
 # Usage  : vivado -mode batch -source sim/vivado/run_sim_uvm.tcl
-# Purpose: Compile & run all 5 Tier-2 UVM 1.2 + SVA tests across LSB_FIRST=1 & 0
+# Purpose: Compile & run all 5 Tier-2 UVM 1.2 + SVA tests (fixed LSB-first)
 #-------------------------------------------------------------------------------
 
 set script_dir [file dirname [file normalize [info script]]]
@@ -29,27 +29,24 @@ set uvm_tests [list \
     conv_full_cov_test \
 ]
 
-foreach lsb {1 0} {
-    set snap_name "uvm_lsb${lsb}_snap"
-    puts "\[2/3\] Elaborating tb_top_uvm (LSB_FIRST=${lsb}) -> ${snap_name}..."
-    exec xelab work.tb_top_uvm \
-        -L uvm \
-        -generic_top "LSB_FIRST=1'b${lsb}" \
-        -s $snap_name \
-        -timescale 1ns/1ps \
-        -debug typical >@stdout 2>@stderr
+set snap_name "uvm_lsb_snap"
+puts "\[2/3\] Elaborating tb_top_uvm -> ${snap_name}..."
+exec xelab work.tb_top_uvm \
+    -L uvm \
+    -s $snap_name \
+    -timescale 1ns/1ps \
+    -debug typical >@stdout 2>@stderr
 
-    foreach test_name $uvm_tests {
-        puts "\[3/3\] Running ${test_name} (LSB_FIRST=${lsb})..."
-        set sim_log [exec xsim $snap_name -testplusarg "UVM_TESTNAME=${test_name}" -runall]
-        puts $sim_log
+foreach test_name $uvm_tests {
+    puts "\[3/3\] Running ${test_name}..."
+    set sim_log [exec xsim $snap_name -testplusarg "UVM_TESTNAME=${test_name}" -runall]
+    puts $sim_log
 
-        if {![regexp {UVM_ERROR\s*:\s*0\M} $sim_log] || ![regexp {UVM_FATAL\s*:\s*0\M} $sim_log]} {
-            puts "\[ERROR\] ${test_name} (LSB_FIRST=${lsb}) reported non-zero UVM_ERROR/UVM_FATAL!"
-            exit 1
-        }
+    if {![regexp {UVM_ERROR\s*:\s*0\M} $sim_log] || ![regexp {UVM_FATAL\s*:\s*0\M} $sim_log]} {
+        puts "\[ERROR\] ${test_name} reported non-zero UVM_ERROR/UVM_FATAL!"
+        exit 1
     }
 }
 
-puts "\[PASS\] All 10 UVM 1.2 + SVA runs (5 tests x LSB_FIRST=1/0) passed on Vivado xsim!"
+puts "\[PASS\] All 5 UVM 1.2 + SVA tests passed on Vivado xsim!"
 exit 0

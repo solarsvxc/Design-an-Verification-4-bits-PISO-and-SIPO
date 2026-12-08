@@ -4,14 +4,13 @@
 // Module: converter_top
 // Description:
 //   Synchronous top-level wrapper integrating u_p2s (p2s_4bit) and u_s2p
-//   (s2p_4bit) on a shared clock domain.
+//   (s2p_4bit) on a shared clock domain (fixed LSB-first bit order).
 //   When loopback_en_i == 1'b1, u_p2s serial outputs connect directly to u_s2p
 //   serial inputs; when loopback_en_i == 1'b0, P2S and S2P operate as
 //   independent full-duplex channels.
 //------------------------------------------------------------------------------
 module converter_top #(
-    parameter DATA_WIDTH = 4,
-    parameter LSB_FIRST  = 1
+    parameter DATA_WIDTH = 4
 ) (
     input  wire                  clk,
     input  wire                  rst_n,
@@ -35,8 +34,7 @@ module converter_top #(
     assign s2p_serial_data  = loopback_en_i ? tx_serial_o       : rx_serial_i;
 
     p2s_4bit #(
-        .DATA_WIDTH (DATA_WIDTH),
-        .LSB_FIRST  (LSB_FIRST)
+        .DATA_WIDTH (DATA_WIDTH)
     ) u_p2s (
         .clk            (clk),
         .rst_n          (rst_n),
@@ -49,8 +47,7 @@ module converter_top #(
     );
 
     s2p_4bit #(
-        .DATA_WIDTH (DATA_WIDTH),
-        .LSB_FIRST  (LSB_FIRST)
+        .DATA_WIDTH (DATA_WIDTH)
     ) u_s2p (
         .clk            (clk),
         .rst_n          (rst_n),

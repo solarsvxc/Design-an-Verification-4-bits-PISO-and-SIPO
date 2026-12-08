@@ -20,17 +20,14 @@ class conv_base_test extends uvm_test;
     endfunction
 
     virtual function void build_phase(uvm_phase phase);
-        bit lsb_param = 1'b1;
         super.build_phase(phase);
 
         if (!uvm_config_db#(virtual converter_if #(4))::get(this, "", "vif", vif) || (vif == null)) begin
             `uvm_fatal("NOVIF", "conv_base_test could not retrieve virtual converter_if")
         end
-        void'(uvm_config_db#(bit)::get(this, "", "lsb_first", lsb_param));
 
         cfg             = conv_env_cfg::type_id::create("cfg");
         cfg.vif         = vif;
-        cfg.lsb_first   = lsb_param;
         cfg.loopback_en = 1'b1;
         cfg.p2s_active  = UVM_ACTIVE;
         cfg.s2p_active  = UVM_ACTIVE;

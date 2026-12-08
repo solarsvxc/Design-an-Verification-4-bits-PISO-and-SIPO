@@ -97,3 +97,23 @@
      - Netlist hậu PnR `converter_top.nl.v` chứa cell vật lý (`tapvpwrvgnd`, `fill_*`, `decap_*`) không có trong Liberty và các lưới nội bộ đã đổi tên sau buffer/CTS (`net10..net18`), nên `equiv_induct` mặc định không đóng quy nạp trên thanh ghi giữ trạng thái `u_s2p.p_data_q`. Chuyển sang chuẩn chứng minh tương đương tuần tự không giới hạn **Yosys `miter -equiv -flatten` + `setundef -init -zero` + `write_aiger -zinit` + `yosys-abc pdr` (IC3/PDR)**: chứng minh thành công **`Property proved.`** (`34` latches, `34` invariant clauses, `0.02 s`).
   4. `asic/verify/sta_signoff.tcl`: OpenSTA 3.2.0 dùng lệnh `read_spef` (không dùng `read_parasitics`) và cờ `-group_path_count` (thay `-group_count`), loại field `nets` không tồn tại.
   5. **Ghi chú SDF GLS trên Icarus Verilog 14.0:** Khi hậu chú thích `converter_top.sdf` từ OpenSTA lên `sky130_fd_sc_hd.v`, toàn bộ trễ truyền cổng `IOPATH` (`CLK -> Q`, combinational gates) được nạp và chạy sạch (`760/760 PASS`), riêng các mục `SETUP`/`HOLD`/`RECOVERY`/`REMOVAL` rời bị Icarus ghi nhận không khớp cú pháp `$setuphold`/`$recrem` có điều kiện trong cell Sky130 (kiểm soát Setup/Hold vật lý đã được chứng minh nghiêm ngặt bởi Multi-Corner OpenSTA ở Phase 5B).
+
+---
+
+## Session Discovery (`2026-12-08 23:48 – 23:57`) — Kết quả `/grill-me` & Khảo sát thư viện Full-Custom trên `feat/piso-sipo-sky130`
+- **4 Quyết định kiến trúc đã chốt qua phỏng vấn `/grill-me`:**
+  1. **Phạm vi Full-Custom:** Vẽ Full-Custom CMOS mức transistor (Xschem + Magic) cho **toàn bộ `converter_top`** (`p2s_4bit` + `s2p_4bit` + loopback MUX, gồm cả bộ đếm 2-bit, logic điều khiển `ready`/`done`/`data_ready` và thanh ghi giữ `rx_p_data_o`), không chỉ dừng ở 8 bit-slice datapath.
+  2. **Mặc định LSB-first:** Xóa hẳn `parameter LSB_FIRST` khỏi cả RTL (`rtl/*.v`) lẫn testbench/script (`tb/verilog/`, `tb/uvm/`, `sim/`), cố định duy nhất cấu trúc **LSB-first** xuyên suốt từ Verilog đến transistor.
+  3. **Mức Layout vật lý:** Làm **compact core macro** (nối gọn đủ transistor đạt **Magic DRC = 0** và **Netgen LVS = Match**, có `VPWR`/`VGND` và tap đúng chuẩn Sky130, không bọc I/O Pad Ring ngoài, không làm clock buffer tree cầu kỳ).
+  4. **Mức Kiểm chứng & Signoff:** Chạy đầy đủ **Full-Custom Signoff** (Magic DRC=0 + Netgen LVS=Match + RC PEX `ngspice` kiểm `4'b1101` + ảnh chụp GDSII), đồng thời giữ sẵn toàn bộ luồng **Semi-Custom + Phase 5 (LEC / OpenSTA+SDF / GLS)** đã dựng (không làm phần script benchmark tự động so sánh PPA).
+- **Thông số thư viện Full-Custom tái sử dụng từ `feat/piso-sipo-sky130` (`magic_common.tcl` & `verify_cell.sh`):**
+  - Chuẩn cell height ghép ngang: `4.00 µm` (`VGND` `met1` tại `y = -0.24..0.24`, `VPWR` `met1` tại `y = 3.76..4.24`, `nwell` tại `y = 1.90..4.44`, left-edge `psc`/`nsc` taps).
+  - 7 rãnh ngang `met2` cố định (`TY0..TY6` = `0.58, 1.03, 1.48, 1.93, 2.38, 2.83, 3.28 µm`, pitch `0.45 µm`).
+  - Kích thước bề rộng các cell đã verify DRC=0 & LVS=Match: `cmos_inv` (`2.20 µm`), `cmos_nand2` (`3.00 µm`), `cmos_tri_inv` (`3.40 µm`), `cmos_mux2` (`11.20 µm`), `cmos_dffr` (`28.40 µm`), `bitslice_1bit` (`39.60 µm`).
+  - Lưu ý bản vá từ `stash@{0}`: phải chuẩn hóa `GEN_TCL` sang đường dẫn tuyệt đối trước khi `cd "$FC_DIR/magic"` trong `verify_cell.sh`.
+- **Tối ưu mạch cổng tĩnh CMOS cho `p2s_4bit` & `s2p_4bit` thuần LSB-first:**
+  - Đặt `cnt_eq_3 = bit_cnt_q[1] & bit_cnt_q[0]` và `ready_o = (~active_q) | cnt_eq_3`:
+    - `active_d = load_i | (~ready_o)` (`1 NAND2(load_n, ready_o)`).
+    - `bit_cnt_d[0] = (~ready_o) & (~bit_cnt_q[0])` (`1 NOR2(ready_o, bit_cnt_q[0])`).
+    - `bit_cnt_d[1] = (~ready_o) & (bit_cnt_q[1] ^ bit_cnt_q[0])`.
+    - `shift_reg_q[3:0]` của `p2s_4bit` không cần mạch clear riêng khi kết thúc khung ở `cnt == 3, load_i == 0` vì tại chu kỳ bit cuối `q[3:1]` đã dịch thành `3'b000`, nên dịch phải thêm 1 lần tự động đưa toàn bộ `shift_reg_q` về `4'b0000`.

@@ -4,16 +4,14 @@
 // Module: p2s_4bit
 // Description:
 //   Parameterized Parallel-to-Serial (P2S) shift register converter compliant
-//   with strict IEEE 1364-2001 (Verilog-2001).
+//   with strict IEEE 1364-2001 (Verilog-2001), fixed LSB-first (UART-style).
 //   Models a 2:1 static CMOS MUX + positive-edge DFF chain (Weste & Harris,
 //   CMOS VLSI Design, 4th Ed., Ch. 3-4) with gated parallel load:
 //     do_load = load_i && ready_o
-//   Supports 0-bubble back-to-back streaming (DATA_WIDTH cycles/word) and both
-//   LSB-first (UART-style) and MSB-first (SPI-style) bit ordering.
+//   Supports 0-bubble back-to-back streaming (DATA_WIDTH cycles/word).
 //------------------------------------------------------------------------------
 module p2s_4bit #(
-    parameter DATA_WIDTH = 4,
-    parameter LSB_FIRST  = 1
+    parameter DATA_WIDTH = 4
 ) (
     input  wire                  clk,
     input  wire                  rst_n,
@@ -53,7 +51,7 @@ module p2s_4bit #(
     assign ready_o        = (~active_q) || (bit_cnt_q == LAST_BIT);
     assign do_load        = load_i && ready_o;
     assign serial_valid_o = active_q;
-    assign serial_o       = (LSB_FIRST != 0) ? shift_reg_q[0] : shift_reg_q[DATA_WIDTH-1];
+    assign serial_o       = shift_reg_q[0];
     assign done_o         = active_q && (bit_cnt_q == LAST_BIT);
 
     always @(posedge clk or negedge rst_n) begin
@@ -71,12 +69,8 @@ module p2s_4bit #(
                 bit_cnt_q   <= {CNT_W{1'b0}};
                 shift_reg_q <= {DATA_WIDTH{1'b0}};
             end else begin
-                bit_cnt_q <= bit_cnt_q + CNT_ONE;
-                if (LSB_FIRST != 0) begin
-                    shift_reg_q <= {1'b0, shift_reg_q[DATA_WIDTH-1:1]};
-                end else begin
-                    shift_reg_q <= {shift_reg_q[DATA_WIDTH-2:0], 1'b0};
-                end
+                bit_cnt_q   <= bit_cnt_q + CNT_ONE;
+                shift_reg_q <= {1'b0, shift_reg_q[DATA_WIDTH-1:1]};
             end
         end
     end

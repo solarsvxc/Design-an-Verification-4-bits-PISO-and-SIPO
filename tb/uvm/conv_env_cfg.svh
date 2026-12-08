@@ -5,7 +5,6 @@ class conv_env_cfg extends uvm_object;
     `uvm_object_utils(conv_env_cfg)
 
     virtual converter_if #(4) vif;
-    bit                       lsb_first   = 1'b1;
     bit                       loopback_en = 1'b1;
     uvm_active_passive_enum   p2s_active  = UVM_ACTIVE;
     uvm_active_passive_enum   s2p_active  = UVM_ACTIVE;
