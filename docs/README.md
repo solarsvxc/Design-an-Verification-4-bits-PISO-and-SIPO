@@ -1,8 +1,8 @@
 # Thiết kế & Kiểm chứng Bộ Chuyển Đổi Dữ Liệu 4-bit Parallel-to-Serial (P2S) và Serial-to-Parallel (S2P)
 
-Tài liệu kỹ thuật và hướng dẫn thực thi cho đề tài **4-bit P2S & S2P Synchronous Data Converter** (kiến trúc **thuần LSB-first cố định**, `DATA_WIDTH = 4`, loại bỏ hoàn toàn tham số `LSB_FIRST`) theo mô hình **2 tầng RTL/FPGA + 2 luồng ASIC SkyWater 130nm**:
+Tài liệu kỹ thuật và hướng dẫn thực thi cho đề tài **4-bit P2S & S2P Synchronous Data Converter** (kiến trúc **thuần LSB-first cố định**, `DATA_WIDTH = 4`, loại bỏ hoàn toàn tham số `LSB_FIRST`) theo mô hình **2 tầng RTL Verification + 2 luồng ASIC SkyWater 130nm**:
 - **Tầng 1 — Core (Chuẩn đề tài môn học VLSI-1):** Thiết kế RTL và Testbench tự kiểm tuân thủ nghiêm ngặt **IEEE 1364-2001 (Verilog-2001)**, mô phỏng trên **Icarus Verilog (`iverilog`/`vvp`) + GTKWave**, kiểm chứng từ mẫu chuẩn **`4'b1101`** (`1 -> 0 -> 1 -> 1`) cùng toàn bộ không gian trạng thái `4'h0..4'hF`, bám sát cơ sở lý thuyết vi mạch CMOS trong *Weste & Harris, CMOS VLSI Design (4th Ed., Chapters 1–4)*.
-- **Tầng 2 — Bonus (Mở rộng công nghiệp):** Tái sử dụng **100% mã nguồn RTL của Tầng 1** để kiểm chứng tự động bằng **SystemVerilog Assertions (SVA, 6 nhóm luật)** + **UVM 1.2** (5 testcases đạt 100% functional coverage) và tổng hợp vật lý trên **FPGA Xilinx Artix-7 Basys3 (`xc7a35tcpg236-1` @ 100 MHz)**.
+- **Tầng 2 — Bonus (Mở rộng kiểm chứng công nghiệp):** Tái sử dụng **100% mã nguồn RTL của Tầng 1** để kiểm chứng tự động bằng **SystemVerilog Assertions (SVA, 6 nhóm luật)** + **UVM 1.2** (5 testcases đạt 100% functional coverage).
 - **Luồng ASIC SkyWater 130nm (`sky130A`, `1.8 V`, `100 MHz`):** Triển khai đầy đủ cả **Semi-Custom RTL-to-GDSII** (`LibreLane`, `Yosys Miter + ABC IC3/PDR LEC`, `OpenSTA` đa góc + `SDF`, `Icarus GLS`) lẫn **Full-Custom CMOS mức transistor** cho toàn bộ `converter_top` (`782` MOSFET, **Magic DRC = 0**, **Netgen LVS = Match**, **RC PEX `ngspice` PASS** và xuất ảnh **GDSII** bằng `klayout`).
 
 ---
@@ -58,21 +58,21 @@ vlsi-1/
 │       ├── conv_scoreboard.svh / conv_coverage.svh / conv_env.svh
 │       ├── conv_sequences.svh / conv_tests.svh
 │       └── tb_top_uvm.sv
-├── constraints/
-│   └── converter_top.xdc               # [Tầng 2] Ràng buộc 100 MHz + 19 chân kit Basys3 Artix-7
 ├── sim/
 │   ├── icarus/                         # [Tầng 1] Script Icarus Verilog + file sóng GTKWave
 │   │   ├── run_icarus.ps1
 │   │   ├── run_icarus.sh
 │   │   ├── signals.gtkw
 │   │   └── converter_core.vcd          # File sóng thực tế đã trích xuất sẵn
-│   ├── vivado/                         # [Tầng 2] Script Vivado xsim (Core + UVM) & Synth/Impl
+│   ├── vivado/                         # [Tầng 2] Script mô phỏng Vivado xsim (Core + UVM)
 │   │   ├── run_sim_core.tcl
-│   │   ├── run_sim_uvm.tcl
-│   │   └── synth_impl.tcl
-│   └── modelsim/                       # [Tầng 2] Script ModelSim / Questa (Core + UVM)
-│       ├── run_core.do
-│       └── run_uvm.do
+│   │   └── run_sim_uvm.tcl
+│   ├── modelsim/                       # [Tầng 2] Script mô phỏng ModelSim / Questa (Core + UVM)
+│   │   ├── run_core.do
+│   │   └── run_uvm.do
+│   └── asic/                           # [ASIC] Runner chạy Semi-Custom & Full-Custom trên VM Linux
+│       ├── run_vm_asic.ps1
+│       └── run_vm_asic.sh
 ├── asic/
 │   ├── constraints/converter_top.sdc   # Ràng buộc định thời Sky130 100 MHz
 │   ├── semi_custom/                    # Luồng Semi-Custom LibreLane RTL-to-GDSII
@@ -96,8 +96,8 @@ $$D_k = \text{do\_load} \;?\; \text{p\_data\_i}[k] \;:\; Q_{\text{neighbor}}, \q
 - **Bảo vệ chống ghi đè giữa khung:** Nhờ cổng hóa `do_load = load_i && ready_o`, khi `p2s_4bit` đang dịch dở các bit `0..2` (`ready_o = 0`), việc bên phát giữ `load_i = 1` không làm ghi đè thanh ghi dịch. Tại chu kỳ xuất bit thứ 4 (`bit_cnt_q == 3`), `ready_o` bật sớm lên `1` để cho phép chốt ngay từ kế tiếp tại cạnh lên kế cận (**0-bubble back-to-back**, đạt thông lượng tối đa 1 bit/clock hay 4 chu kỳ/từ).
 - **Thiết kế tối giản Flip-Flop (0 Constant FF):**
   - `p2s_4bit` (`DATA_WIDTH = 4`): dùng đúng **7 DFF** (`shift_reg_q[3:0]`, `bit_cnt_q[1:0]`, `active_q`), xuất trực tiếp `serial_o` từ đầu thanh ghi dịch mà không tốn thêm FF đệm dư thừa.
-  - `s2p_4bit` (`DATA_WIDTH = 4`, cố định LSB-first): chỉ cần **3 DFF dịch tạm** (`shift_reg_q[2:0]`) ghép tổ hợp với bit thứ 4 vừa tới (`next_word = {serial_i, shift_reg_q}`) để chốt thẳng vào **4 DFF giữ ngõ ra** (`p_data_q[3:0]`) cùng `bit_cnt_q[1:0]` và `data_ready_q` (**10 DFF** tổng cộng). Nhờ đó `rx_p_data_o` luôn giữ ổn định từ vừa khôi phục trong suốt quá trình dịch khung kế tiếp và hoàn toàn sạch cảnh báo `Synth 8-3332` trên Vivado.
-  - Kết quả tổng hợp thực tế kiến trúc Xilinx Artix-7 (`xc7`): **17 `FDCE`**, **14 `LUT`** (`2 LUT2 + 6 LUT3 + 2 LUT4 + 4 LUT6`), **1 `BUFG`**, **10 `IBUF`**, **9 `OBUF`**.
+  - `s2p_4bit` (`DATA_WIDTH = 4`, cố định LSB-first): chỉ cần **3 DFF dịch tạm** (`shift_reg_q[2:0]`) ghép tổ hợp với bit thứ 4 vừa tới (`next_word = {serial_i, shift_reg_q}`) để chốt thẳng vào **4 DFF giữ ngõ ra** (`p_data_q[3:0]`) cùng `bit_cnt_q[1:0]` và `data_ready_q` (**10 DFF** tổng cộng). Nhờ đó `rx_p_data_o` luôn giữ ổn định từ vừa khôi phục trong suốt quá trình dịch khung kế tiếp và hoàn toàn không phát sinh FF hằng số dư thừa.
+  - Kết quả tổng hợp thực tế trên thư viện chuẩn ASIC **SkyWater 130nm (`sky130_fd_sc_hd`)**: đúng **17 `sky130_fd_sc_hd__dfrtp_1` DFF** (`164` standard cells tổng cộng, diện tích stdcell `1,236.19 µm²`).
 
 ### 2.2. Điều kiện Đồng bộ Xung nhịp (*Clock Synchronization & Sequencing Constraints*)
 Do `u_p2s` và `u_s2p` hoạt động trên cùng miền xung nhịp cạnh lên `clk` ($T_c = 10\text{ ns}$ tại $100\text{ MHz}$), đường truyền nối tiếp `tx_serial_o -> rx_serial_i` qua MUX `loopback_en_i` tuân theo hai bất đẳng thức định thời cơ bản (*Weste & Harris, Mục 3.5*):
@@ -108,7 +108,7 @@ Do `u_p2s` và `u_s2p` hoạt động trên cùng miền xung nhịp cạnh lên
 
 2. **Ràng buộc Cực tiểu (Hold / Min-Delay Constraint — Chống Race-Through):**
    $$t_{ccq,\text{P2S}} + t_{cd,\text{mux+wire}} \ge t_{\text{hold,S2P}} + t_{\text{skew}}$$
-   Nhờ độ trễ nhiễm bẩn $t_{ccq}$ của DFF bên phát lớn hơn thời gian giữ $t_{\text{hold}}$ của DFF bên thu trên mạng cây xung nhịp đồng bộ (`BUFG`), tại đúng cạnh lên `clk` thứ $k$, `u_s2p` chốt an toàn giá trị bit của chu kỳ trước đó trước khi ngõ ra `tx_serial_o` kịp chuyển sang bit tiếp theo — **loại bỏ hoàn toàn hiện tượng trượt bit (*bit slip*)**.
+   Nhờ độ trễ nhiễm bẩn $t_{ccq}$ của DFF bên phát lớn hơn thời gian giữ $t_{\text{hold}}$ của DFF bên thu trên mạng cây xung nhịp đồng bộ (CTS), tại đúng cạnh lên `clk` thứ $k$, `u_s2p` chốt an toàn giá trị bit của chu kỳ trước đó trước khi ngõ ra `tx_serial_o` kịp chuyển sang bit tiếp theo — **loại bỏ hoàn toàn hiện tượng trượt bit (*bit slip*)**.
 
 ---
 
@@ -181,38 +181,14 @@ Tất cả các lệnh dưới đây được chạy từ thư mục gốc của
 | **Tầng 2 (Bonus)** | Chạy lại Core Testbench trên ModelSim / Questa | ModelSim / Questa | `vsim -c -do sim/modelsim/run_core.do` |
 | **Tầng 2 (Bonus)** | Chạy đủ 5 lượt UVM 1.2 + SVA (thuần LSB-first) | Vivado `xsim` | `vivado -mode batch -source sim/vivado/run_sim_uvm.tcl` |
 | **Tầng 2 (Bonus)** | Chạy đủ 5 lượt UVM 1.2 + SVA + xuất báo cáo Coverage | Questa / ModelSim SE | `vsim -c -do sim/modelsim/run_uvm.do` |
-| **Tầng 2 (Bonus)** | Tổng hợp & đặt dây FPGA Basys3 Artix-7 (`100 MHz`) | Vivado CLI | `vivado -mode batch -source sim/vivado/synth_impl.tcl` |
 
 ---
 
-## 6. Bảng Ánh Xạ Chân FPGA Digilent Basys3 (`xc7a35tcpg236-1`)
-
-File ràng buộc `constraints/converter_top.xdc` ánh xạ đầy đủ 19 cổng của `converter_top` sang chuẩn `LVCMOS33` (`3.3 V`):
-
-| Cổng `converter_top` | Hướng | Phần tử trên kit Basys3 | Chân FPGA (`CPG236`) | Chức năng thực nghiệm |
-| :--- | :--- | :--- | :--- | :--- |
-| `clk` | Input | On-board 100 MHz Osc | `W5` | Xung nhịp hệ thống $100\text{ MHz}$ ($T_c = 10\text{ ns}$) |
-| `rst_n` | Input | Slide Switch `SW15` | `R2` | Gạt lên = hoạt động (`1`), gạt xuống = reset (`0`) |
-| `loopback_en_i` | Input | Slide Switch `SW6` | `W14` | `1`: nối vòng P2S -> S2P; `0`: kênh độc lập |
-| `tx_load_i` | Input | Pushbutton `BTNC` | `U18` | Nút nhấn nạp từ song song |
-| `tx_p_data_i[3:0]` | Input | Slide Switches `SW3..SW0` | `W17, W16, V16, V17` | Đặt từ dữ liệu 4-bit (ví dụ `1101`) |
-| `rx_serial_valid_i` | Input | Slide Switch `SW5` | `V15` | Cờ bit hợp lệ ngoài khi `loopback_en_i = 0` |
-| `rx_serial_i` | Input | Slide Switch `SW4` | `W15` | Dữ liệu nối tiếp ngoài khi `loopback_en_i = 0` |
-| `rx_p_data_o[3:0]` | Output | LEDs `LED3..LED0` | `V19, U19, E19, U16` | Hiển thị từ song song 4-bit đã thu tại S2P |
-| `rx_data_ready_o` | Output | LED `LED4` | `W18` | Xung cờ **Data Ready** |
-| `tx_serial_o` | Output | LED `LED5` | `U15` | Ngõ ra nối tiếp của P2S |
-| `tx_serial_valid_o` | Output | LED `LED6` | `U14` | Khung hiệu lực bit nối tiếp của P2S |
-| `tx_done_o` | Output | LED `LED7` | `V14` | Xung báo bit thứ 4 cuối khung của P2S |
-| `tx_ready_o` | Output | LED `LED8` | `V13` | Cờ báo P2S sẵn sàng nhận lệnh nạp |
-
-
----
-
-## 7. Luồng ASIC SkyWater 130nm — Phase 5 (LEC / STA / GLS) & Phase 6 (RTL-to-GDSII)
+## 6. Luồng ASIC Semi-Custom SkyWater 130nm — Phase 5 (LEC / STA / GLS) & Phase 6 (RTL-to-GDSII)
 
 Dùng lại 100% mã nguồn RTL `rtl/{p2s_4bit.v, s2p_4bit.v, converter_top.v}` trên PDK **SkyWater 130nm (`sky130A`, `sky130_fd_sc_hd`)** trong container `hpretl/iic-osic-tools:latest` (VMware Linux VM, tự động nhận diện IP qua `vmrun` trong `run_vm_asic.ps1`):
 
-### 7.1. Thành phần chính
+### 6.1. Thành phần chính
 * **Ràng buộc SDC (`asic/constraints/converter_top.sdc`):** Clock `100 MHz` (`10.0 ns`), clock uncertainty `0.25 ns`, input/output delay (`max 2.0 ns`, `min 0.5 ns`), `sky130_fd_sc_hd__inv_2` driving cell, tải `0.03344 pF`, OCV derate `0.95 / 1.05`.
 * **Phase 6 — Physical Design (`asic/semi_custom/`):**
   * `converter_top/config.json`: Floorplan `85 x 85 µm²`, PDN ring/grid, Placement, CTS, Routing, SPEF extraction.
@@ -222,7 +198,7 @@ Dùng lại 100% mã nguồn RTL `rtl/{p2s_4bit.v, s2p_4bit.v, converter_top.v}`
   * **5B. OpenSTA đa góc PVT + xuất SDF (`sta_signoff.tcl`, `run_sta.sh`):** Phân tích Setup (`ss_100C_1v60`), Hold (`ff_n40C_1v95`), Typical (`tt_025C_1v80`) kèm parasitic `.spef` và xuất file trễ **`asic/verify/results/converter_top.sdf`**.
   * **5C. Gate-Level Simulation (`tb/gls/tb_converter_gls.v`, `run_gls.sh`):** Chạy đủ 5 suite kiểm thử (`4'b1101`, `4'h0..4'hF`, 0-bubble back-to-back, full-duplex + bit-gap, mid-frame async reset) ở cả 2 chế độ: **Functional GLS** (`-DFUNCTIONAL`) và **Timing SDF GLS** (`-gspecify -DENABLE_SDF`).
 
-### 7.2. Lệnh thực thi trọn bộ trên máy ảo Linux EDA
+### 6.2. Lệnh thực thi trọn bộ trên máy ảo Linux EDA
 Khi máy ảo Linux VMware đang chạy, thực thi từ Windows PowerShell hoặc Git Bash (`run_vm_asic.ps1` tự động dò IP của VM qua `vmrun`, có thể ghi đè bằng `-VmHost hrexz@<IP>`):
 
 | Mục tiêu | Windows PowerShell | Linux / Git Bash |
@@ -234,7 +210,7 @@ Khi máy ảo Linux VMware đang chạy, thực thi từ Windows PowerShell ho�
 | Chỉ chạy Phase 5C (Functional + SDF Gate-Level Simulation) | `.\sim\asic\run_vm_asic.ps1 -Stage gls` | `bash sim/asic/run_vm_asic.sh gls` |
 | Chỉ chạy Full-Custom (Xschem/Magic DRC/Netgen LVS + RC PEX `ngspice` + GDSII PNG) | `.\sim\asic\run_vm_asic.ps1 -Stage full_custom` | `bash sim/asic/run_vm_asic.sh full_custom` |
 
-### 7.3. Kết quả Nghiệm thu Thực tế trên SkyWater 130nm (`converter_top`, 100 MHz)
+### 6.3. Kết quả Nghiệm thu Thực tế trên SkyWater 130nm (`converter_top`, 100 MHz)
 
 | Hạng mục Signoff / Verification | Công cụ & Đầu vào | Kết quả đo thực tế | Trạng thái |
 | :--- | :--- | :--- | :--- |
@@ -250,11 +226,11 @@ Khi máy ảo Linux VMware đang chạy, thực thi từ Windows PowerShell ho�
 
 ---
 
-## 8. Thiết kế Full-Custom CMOS Mức Transistor trên SkyWater 130nm (`asic/full_custom/`)
+## 7. Thiết kế Full-Custom CMOS Mức Transistor trên SkyWater 130nm (`asic/full_custom/`)
 
 Bên cạnh luồng Semi-Custom tự động, toàn bộ hệ thống `converter_top` (cả datapath lẫn logic điều khiển của `p2s_4bit`, `s2p_4bit` và 2 bộ chọn vòng `cmos_mux2`) được thiết kế thủ công mức transistor (**Full-Custom CMOS**) trên công nghệ **SkyWater 130nm (`sky130_fd_pr__nfet_01v8` / `pfet_01v8`, $V_{DD} = 1.80\text{ V}$)** theo kiến trúc **compact core macro** với pitch nguồn chuẩn $4.00\,\mu\text{m}$.
 
-### 8.1. Phân cấp Cell & Mật độ Transistor (`782` MOSFETs tổng cộng)
+### 7.1. Phân cấp Cell & Mật độ Transistor (`782` MOSFETs tổng cộng)
 
 | Cấp / Cell | Chức năng | Số MOSFET | Độ rộng / Diện tích | Magic DRC | Netgen LVS |
 | :--- | :--- | :---: | :--- | :---: | :--- |
@@ -269,7 +245,7 @@ Bên cạnh luồng Semi-Custom tự động, toàn bộ hệ thống `converter
 | `s2p_4bit` | Bộ thu 4-bit LSB-first (3 hàng + 2 rãnh `met2/met3`) | 446 | `158.40 × 38.94 µm` | `0` | `Circuits match uniquely` |
 | **`converter_top`** | **Top Macro (`u_p2s + 2×cmos_mux2 + u_s2p`, `met1..met4`)** | **782** | **`160.80 × 82.95 µm` (`13,339.16 µm²`)** | **`0`** | **`Circuits match uniquely`** |
 
-### 8.2. Kết quả Mô phỏng Hậu Layout RC PEX (`ngspice` KLU, `tt 25°C 1.80 V`, `100 MHz`)
+### 7.2. Kết quả Mô phỏng Hậu Layout RC PEX (`ngspice` KLU, `tt 25°C 1.80 V`, `100 MHz`)
 
 Netlist trích xuất hậu layout [converter_top.pex.spice](../asic/full_custom/spice/gen/converter_top.pex.spice) gồm **`782` MOSFET**, **`6,258` tụ ký sinh** và **`3,984` điện trở ký sinh**, được kiểm chứng trên [tb_fc_converter_top_post.spice](../asic/full_custom/spice/tb_fc_converter_top_post.spice) với tải `10 fF` ở tất cả 9 ngõ ra (`FC_CONVERTER_TOP_POST: PASS`):
 
@@ -279,7 +255,7 @@ Netlist trích xuất hậu layout [converter_top.pex.spice](../asic/full_custom
 - **Phục hồi mid-frame async reset:** Kéo `rst_n = 0` giữa khung (`167..174 ns`) đưa ngay `tx_ready_o = 1.800 V`, `tx_serial_valid_o = 9.4 µV`, `rx_p_data_o = 0`, sau đó nạp lại và khôi phục trọn vẹn `4'b1101` tại `234 ns`.
 - **Thông số động đo thực tế:** $t_{cq}(\text{clk} \to \text{tx\_serial\_valid\_o}) = \mathbf{563.29\text{ ps}}$, $t_{cq}(\text{clk} \to \text{rx\_data\_ready\_o}) = \mathbf{452.16\text{ ps}}$, công suất trung bình $P_{\text{avg}} = \mathbf{295.73\,\mu\text{W}}$.
 
-### 8.3. Ảnh Chụp Layout GDSII (KLayout Headless, `sky130A`)
+### 7.3. Ảnh Chụp Layout GDSII (KLayout Headless, `sky130A`)
 
 - **Full-Custom `converter_top` (`782` MOSFET, `160.80 × 82.95 µm`):**
   ![Full-Custom converter_top GDSII](report/images/converter_top_fc.png)

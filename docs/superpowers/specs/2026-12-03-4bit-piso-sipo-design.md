@@ -3,7 +3,7 @@
 **Ngày tạo / Cập nhật:** 2026-12-08  
 **Dự án:** `vlsi-1` — Thiết kế và kiểm chứng bộ chuyển đổi dữ liệu 4-bit song song ↔ nối tiếp **cố định LSB-first (UART-style)** xuyên suốt:
 * **Tầng 1 — Core (Bắt buộc theo đề tài môn học):** RTL & Testbench **Verilog-2001 thuần** chạy trực tiếp trên **Icarus Verilog (`iverilog`/`vvp`) + GTKWave**, bám sát lý thuyết thanh ghi dịch CMOS trong *Weste & Harris (4th Ed., Ch. 1–4)*.  
-* **Tầng 2 — Bonus (Mở rộng nâng cao):** Kiểm chứng **SVA + UVM 1.2**, tổng hợp FPGA **Artix-7 Basys3**, luồng **Semi-Custom ASIC SkyWater 130nm** (`LibreLane` + `LEC` + `OpenSTA/SDF` + `GLS`) và **Full-Custom CMOS Layout** mức transistor (`Xschem` + `Magic` + `Netgen LVS` + `ngspice` RC PEX + ảnh chụp GDSII) cho toàn bộ `converter_top`.  
+* **Tầng 2 — Bonus (Mở rộng nâng cao):** Kiểm chứng **SVA + UVM 1.2**, luồng **Semi-Custom ASIC SkyWater 130nm** (`LibreLane` + `LEC` + `OpenSTA/SDF` + `GLS`) và **Full-Custom CMOS Layout** mức transistor (`Xschem` + `Magic` + `Netgen LVS` + `ngspice` RC PEX + ảnh chụp GDSII) cho toàn bộ `converter_top`.  
 
 **Trạng thái:** Đã chuẩn hóa (Fixed LSB-first + Full-Custom Sky130 Compact Core).
 
@@ -167,7 +167,7 @@ Thiết kế hoàn toàn bằng **Verilog-2001 thuần** (`reg`/`wire`, không d
 
 ---
 
-## 4. Đặc tả Tầng 2 — Bonus Verification & FPGA Flow (`tb/common/`, `tb/uvm/`, `sim/vivado/`, `sim/modelsim/`)
+## 4. Đặc tả Tầng 2 — Bonus Verification (`tb/common/`, `tb/uvm/`, `sim/vivado/`, `sim/modelsim/`)
 
 Dùng lại nguyên vẹn `rtl/p2s_4bit.v`, `rtl/s2p_4bit.v`, `rtl/converter_top.v` để mở rộng kiểm chứng công nghiệp.
 
@@ -226,40 +226,42 @@ vlsi-1/
 │       ├── conv_sequences.svh
 │       ├── conv_tests.svh
 │       └── tb_top_uvm.sv
-├── constraints/                        # [Tầng 2 - Bonus] Ràng buộc FPGA Artix-7 Basys3
-│   └── converter_top.xdc
 ├── sim/
 │   ├── icarus/                         # [Tầng 1 - Core] Icarus Verilog + GTKWave
 │   │   ├── run_icarus.ps1
 │   │   ├── run_icarus.sh
 │   │   └── signals.gtkw
-│   ├── vivado/                         # [Tầng 2 - Bonus] Vivado xsim (Core + UVM) & Synth/Impl
+│   ├── vivado/                         # [Tầng 2 - Bonus] Mô phỏng Vivado xsim (Core + UVM)
 │   │   ├── run_sim_core.tcl
-│   │   ├── run_sim_uvm.tcl
-│   │   └── synth_impl.tcl
-│   └── modelsim/                       # [Tầng 2 - Bonus] ModelSim / Questa
-│       ├── run_core.do
-│       └── run_uvm.do
+│   │   └── run_sim_uvm.tcl
+│   ├── modelsim/                       # [Tầng 2 - Bonus] ModelSim / Questa
+│   │   ├── run_core.do
+│   │   └── run_uvm.do
+│   └── asic/                           # [ASIC] Runner SkyWater 130nm (Semi-Custom + Full-Custom)
+│       ├── run_vm_asic.ps1
+│       └── run_vm_asic.sh
+├── asic/                               # [ASIC] SkyWater 130nm Semi-Custom, Phase 5 & Full-Custom
 └── docs/
     ├── superpowers/specs/
     │   └── 2026-12-03-4bit-piso-sipo-design.md
+    ├── report/images/
     └── README.md
 ```
 
 | Tầng | Công cụ & Script | Input biên dịch | Output mong đợi |
 | :--- | :--- | :--- | :--- |
-| **Tầng 1 (Core)** | **Icarus Verilog + GTKWave:** `sim/icarus/run_icarus.ps1` / `.sh` | `rtl/*.v`, `tb/verilog/tb_converter_core.v` (`iverilog -g2001 -Wall`) | In bảng chu kỳ truyền `4'b1101`, `PASS` toàn bộ 5 suites cho cả `LSB_FIRST=1/0`, xuất `converter_core.vcd` mở sẵn với `signals.gtkw`. |
+| **Tầng 1 (Core)** | **Icarus Verilog + GTKWave:** `sim/icarus/run_icarus.ps1` / `.sh` | `rtl/*.v`, `tb/verilog/tb_converter_core.v` (`iverilog -g2001 -Wall`) | In bảng chu kỳ truyền `4'b1101`, `PASS` toàn bộ 5 suites thuần LSB-first, xuất `converter_core.vcd` mở sẵn với `signals.gtkw`. |
 | **Tầng 2 (Bonus)** | **ModelSim Free / Vivado Core:** `run_core.do`, `run_sim_core.tcl` | `rtl/*.v`, `tb/verilog/tb_converter_core.v` | Chạy lại chính testbench chuẩn đề bài trên ModelSim Student và Vivado `xsim` với `0` lỗi. |
-| **Tầng 2 (Bonus)** | **Vivado UVM 1.2 + SVA:** `sim/vivado/run_sim_uvm.tcl` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`-i tb/uvm -d ENABLE_SVA`) | Elaborate cả `LSB_FIRST=1` và `0`, chạy đủ 5 UVM tests; `UVM_ERROR = 0`, `UVM_FATAL = 0`, `conv_full_cov_test` đạt coverage 100%. |
-| **Tầng 2 (Bonus)** | **Questa / ModelSim SE UVM 1.2:** `sim/modelsim/run_uvm.do` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`+incdir+tb/uvm +define+ENABLE_SVA`) | Chạy đủ 5 UVM tests (gồm lượt `-gLSB_FIRST=0`), `UVM_ERROR = 0`, coverage 100%. |
-| **Tầng 2 (Bonus)** | **Vivado Synth & Impl:** `sim/vivado/synth_impl.tcl` | `rtl/*.v`, `constraints/converter_top.xdc` (100 MHz `clk` + 18 chân `LVCMOS33` Basys3 `xc7a35tcpg236-1`) | Xuất `utilization.rpt` (sạch warning `Synth 8-3332`), `timing_summary.rpt` (WNS ≥ 0, TNS = 0), `drc.rpt` sạch `UCIO-1`/`NSTD-1`. |
+| **Tầng 2 (Bonus)** | **Vivado UVM 1.2 + SVA:** `sim/vivado/run_sim_uvm.tcl` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`-i tb/uvm -d ENABLE_SVA`) | Chạy đủ 5 UVM tests thuần LSB-first; `UVM_ERROR = 0`, `UVM_FATAL = 0`, `conv_full_cov_test` đạt coverage 100%. |
+| **Tầng 2 (Bonus)** | **Questa / ModelSim SE UVM 1.2:** `sim/modelsim/run_uvm.do` | `rtl/*.v`, `tb/common/converter_if.sv`, `tb/uvm/conv_pkg.sv`, `tb/uvm/tb_top_uvm.sv` (`+incdir+tb/uvm +define+ENABLE_SVA`) | Chạy đủ 5 UVM tests, `UVM_ERROR = 0`, coverage 100%. |
+| **ASIC Sky130** | **Semi-Custom + Full-Custom Runner:** `sim/asic/run_vm_asic.ps1` / `.sh` | `rtl/*.v`, `asic/constraints/converter_top.sdc`, `asic/{semi_custom,verify,full_custom}/*` | Semi-Custom `DRC=0 / LVS=Match / LEC_PASS / STA_PASS / GLS 760/760 PASS` + Full-Custom `10/10 cells DRC=0 & LVS=Match / ngspice PEX PASS` + ảnh GDSII PNG. |
 
 ---
 
 ## 6. Tiêu chí nghiệm thu (Acceptance Criteria)
 1. **Đúng trọng tâm đề bài (Tầng 1 Core):** Biên dịch sạch bằng `iverilog -g2001 -Wall`, có tín hiệu `load_i` ở P2S, `data_ready_o` ở S2P, chứng minh truyền nhận trực tiếp từ mẫu **`4'b1101`** (và đủ 16 giá trị `4'h0..4'hF`), kèm file `.vcd`/`.gtkw` và hướng dẫn phân tích bit alignment & clock synchronization theo *Weste & Harris*.
-2. **Chất lượng RTL dùng chung:** Không latch ẩn, không combinational loop, không dư FF hằng số, hoạt động chuẩn với cả `LSB_FIRST = 1` và `LSB_FIRST = 0`.
-3. **Điểm cộng nâng cao (Tầng 2 Bonus):** Đầy đủ SVA (6 nhóm luật), UVM 1.2 (5 testcases đạt 100% functional coverage trong `conv_full_cov_test`, không treo giao dịch cuối test) và script tổng hợp FPGA Artix-7.
+2. **Chất lượng RTL dùng chung:** Không latch ẩn, không combinational loop, không dư FF hằng số, hoạt động chuẩn LSB-first (`DATA_WIDTH = 4`).
+3. **Điểm cộng nâng cao (Tầng 2 Bonus & ASIC Sky130):** Đầy đủ SVA (6 nhóm luật), UVM 1.2 (5 testcases đạt 100% functional coverage trong `conv_full_cov_test`), cùng trọn bộ luồng ASIC Semi-Custom & Full-Custom SkyWater 130nm (không dùng FPGA).
 4. **Rà soát cú pháp tĩnh:** Do máy hiện chưa cài sẵn `iverilog`/`gtkwave`/`vivado`/`vsim`, toàn bộ mã nguồn và script phải tuân thủ nghiêm ngặt chuẩn IEEE 1364-2001 (Tầng 1) và IEEE 1800-2017 / UVM 1.2 (Tầng 2) kèm hướng dẫn cài nhanh `iverilog` + `gtkwave` trên Windows trong `docs/README.md`.
 
 ---
