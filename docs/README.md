@@ -271,7 +271,7 @@ Bên cạnh luồng Semi-Custom tự động, toàn bộ hệ thống `converter
 
 ### 8.2. Kết quả Mô phỏng Hậu Layout RC PEX (`ngspice` KLU, `tt 25°C 1.80 V`, `100 MHz`)
 
-Netlist trích xuất hậu layout [converter_top.pex.spice](file:///e:/Project/vlsi-1/asic/full_custom/spice/gen/converter_top.pex.spice) gồm **`782` MOSFET**, **`6,258` tụ ký sinh** và **`3,984` điện trở ký sinh**, được kiểm chứng trên [tb_fc_converter_top_post.spice](file:///e:/Project/vlsi-1/asic/full_custom/spice/tb_fc_converter_top_post.spice) với tải `10 fF` ở tất cả 9 ngõ ra (`FC_CONVERTER_TOP_POST: PASS`):
+Netlist trích xuất hậu layout [converter_top.pex.spice](../asic/full_custom/spice/gen/converter_top.pex.spice) gồm **`782` MOSFET**, **`6,258` tụ ký sinh** và **`3,984` điện trở ký sinh**, được kiểm chứng trên [tb_fc_converter_top_post.spice](../asic/full_custom/spice/tb_fc_converter_top_post.spice) với tải `10 fF` ở tất cả 9 ngõ ra (`FC_CONVERTER_TOP_POST: PASS`):
 
 - **Reset bất đồng bộ (`t = 19 ns`):** `tx_ready_o = 1.800 V`, `tx_serial_valid_o = 0.69 µV`, `rx_data_ready_o = 2.69 µV`, `rx_p_data_o[3:0] = 4'b0000` (`< 4.2 µV`).
 - **Loopback `4'b1101` (`loopback_en_i = 1`):** `tx_serial_o` xuất đúng chuỗi `1 -> 0 -> 1 -> 1` (`1.800 V, 4.28 µV, 1.800 V, 1.800 V`), `tx_done_o = 1.800 V` tại bit 3 (`64 ns`), `rx_data_ready_o = 1.800 V` trong đúng 1 chu kỳ (`74 ns`, hạ về `2.15 µV` tại `84 ns`) và `rx_p_data_o = 4'b1101`.
