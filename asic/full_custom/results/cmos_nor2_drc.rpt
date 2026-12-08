@@ -1,0 +1,2 @@
+CELL=cmos_nor2
+DRC_ERRORS=0

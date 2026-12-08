@@ -1,0 +1,3 @@
+CELL=bitslice_1bit
+DRC_ERRORS=0
+ABUT2_DRC_ERRORS=0

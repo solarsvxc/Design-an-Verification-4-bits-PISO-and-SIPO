@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_inv.sch
+.subckt cmos_inv A Y VPWR VGND
+*.PININFO A:I Y:O VPWR:B VGND:B
+XM0 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XM1 Y A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends

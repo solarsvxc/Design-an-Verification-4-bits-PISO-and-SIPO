@@ -1,0 +1,46 @@
+* NGSPICE file created from bitslice_1bit.ext - technology: sky130A
+
+.subckt cmos_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+.ends
+
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y EN a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 a_291_450# A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 Y ENB a_291_450# VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+
+.subckt cmos_mux2 D0 D1 S Y VPWR VGND
+Xu_inv_y u_tri1/Y Y VPWR VGND cmos_inv
+Xu_tri0 D0 u_tri0/EN S u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_tri1 D1 S u_tri0/EN u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_inv_s S u_tri0/EN VPWR VGND cmos_inv
+.ends
+
+.subckt cmos_nand2 A B Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y B a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 VPWR B Y VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+
+.subckt cmos_dffr CLK RST_N D Q VPWR VGND
+Xu_tri_sfb u_inv_q/A u_tri_sfb/EN u_tri_sin/EN u_nand_s/A VPWR VGND cmos_tri_inv
+Xu_nand_m u_nand_m/A RST_N u_nand_m/Y VPWR VGND cmos_nand2
+Xu_nand_s u_nand_s/A RST_N u_inv_q/A VPWR VGND cmos_nand2
+Xu_tri_sin u_nand_m/Y u_tri_sin/EN u_tri_sfb/EN u_nand_s/A VPWR VGND cmos_tri_inv
+Xu_tri_mfb u_nand_m/Y u_tri_sin/EN u_tri_sfb/EN u_nand_m/A VPWR VGND cmos_tri_inv
+Xu_inv_clkb CLK u_tri_sfb/EN VPWR VGND cmos_inv
+Xu_tri_min u_inv_d/Y u_tri_sfb/EN u_tri_sin/EN u_nand_m/A VPWR VGND cmos_tri_inv
+Xu_inv_d D u_inv_d/Y VPWR VGND cmos_inv
+Xu_inv_clki u_tri_sfb/EN u_tri_sin/EN VPWR VGND cmos_inv
+Xu_inv_q u_inv_q/A Q VPWR VGND cmos_inv
+.ends
+
+.subckt bitslice_1bit clk rst_n sel_i in0_i in1_i q_o VPWR VGND
+Xu_mux in0_i in1_i sel_i u_mux/Y VPWR VGND cmos_mux2
+Xu_dff clk rst_n u_mux/Y q_o VPWR VGND cmos_dffr
+.ends
+

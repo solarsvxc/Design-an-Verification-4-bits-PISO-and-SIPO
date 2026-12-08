@@ -1,0 +1,127 @@
+* NGSPICE file created from cmos_mux2_pex_flat.ext - technology: sky130A
+
+.subckt cmos_mux2_extracted D0 D1 S Y VPWR VGND
+X0 a_731_450# D0 VPWR VPWR.t0 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X1 u_tri0.Y.t1 S a_731_450# VPWR.t5 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+X2 u_tri0.EN.t0 S VGND VGND.t3 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X3 a_731_150# D0 VGND VGND.t0 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X4 u_tri0.Y.t2 u_tri0.EN.t2 a_731_150# VGND.t5 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X5 a_1411_450# D1 VPWR.t2 VPWR.t1 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X6 Y u_tri0.Y.t5 VPWR.t2 VPWR.t4 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+X7 a_1411_150# D1 VGND.t2 VGND.t1 sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X8 Y u_tri0.Y.t4 VGND.t2 VGND.t4 sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X9 u_tri0.Y.t3 u_tri0.EN.t3 a_1411_450# VPWR.t6 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+X10 u_tri0.Y.t0 S a_1411_150# VGND.t6 sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X11 u_tri0.EN.t1 S VPWR VPWR.t3 sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+R0 u_tri0.Y.t5 u_tri0.Y.t4 656.288
+R1 u_tri0.Y.t5 u_tri0.Y.n0 873.5
+R2 u_tri0.Y.t4 u_tri0.Y.n0 556.793
+R3 u_tri0.Y.t3 u_tri0.Y.t0 16353.1
+R4 u_tri0.Y.t3 u_tri0.Y.n0 727.134
+R5 u_tri0.Y.t0 u_tri0.Y.n0 330.432
+R6 u_tri0.Y.t1 u_tri0.Y.t2 14184.3
+R7 u_tri0.Y.t1 u_tri0.Y.n0 734.395
+R8 u_tri0.Y.t2 u_tri0.Y.n0 333.731
+R9 u_tri0.EN.t1 u_tri0.EN.n0 668.223
+R10 u_tri0.EN.n0 u_tri0.EN.t0 294.375
+R11 u_tri0.EN.t3 u_tri0.EN.t2 34024.2
+R12 u_tri0.EN.t3 u_tri0.EN.n0 776.192
+R13 u_tri0.EN.t2 u_tri0.EN.n0 422.021
+R14 VPWR VPWR.t3 471.485
+R15 VPWR.t6 VPWR.t4 643.308
+R16 VPWR.t4 VPWR.t2 379.3
+R17 VPWR.t5 VPWR.t0 254.332
+R18 VPWR.t1 VPWR.t6 254.332
+R19 VPWR VPWR.t2 2.34425
+R20 VPWR.t1 VPWR.t5 1651.67
+R21 VPWR.t1 VPWR.t2 973.84
+R22 VPWR.t5 VPWR.t2 1675
+R23 VPWR.t0 VPWR.t3 1309.97
+R24 VPWR.t0 VPWR 1054.35
+R25 VGND.t6 VGND.t4 3536.45
+R26 VGND VGND.t3 1954.66
+R27 VGND.t5 VGND.t0 1398.13
+R28 VGND.t1 VGND.t6 1398.13
+R29 VGND.t4 VGND.t2 1179.3
+R30 VGND VGND.t2 2.34425
+R31 VGND.t1 VGND.t5 11758.2
+R32 VGND.t1 VGND.t2 3921.01
+R33 VGND.t5 VGND.t2 6744.14
+R34 VGND.t0 VGND.t3 9163.46
+R35 VGND.t0 VGND 4171.33
+C0 u_tri0.Y.n0 u_tri0.EN.n0 0.35227f
+C1 u_tri0.Y.n0 a_731_450# 0.00948f
+C2 u_tri0.Y.n0 a_1411_450# 0.01441f
+C3 u_tri0.Y.n0 a_731_150# 0.00521f
+C4 u_tri0.Y.n0 a_1411_150# 0.00732f
+C5 u_tri0.Y.n0 VPWR 0.38337f
+C6 u_tri0.Y.n0 S 0.33644f
+C7 u_tri0.Y.n0 D0 0.02635f
+C8 u_tri0.Y.n0 D1 0.09122f
+C9 u_tri0.Y.n0 Y 0.09738f
+C10 u_tri0.EN.n0 a_731_450# 0.00783f
+C11 u_tri0.EN.n0 a_1411_450# 0.01199f
+C12 u_tri0.EN.n0 a_731_150# 0.0083f
+C13 u_tri0.EN.n0 a_1411_150# 0.00219f
+C14 u_tri0.EN.n0 VPWR 0.89323f
+C15 u_tri0.EN.n0 S 1.1321f
+C16 u_tri0.EN.n0 D0 0.10491f
+C17 u_tri0.EN.n0 D1 0.03844f
+C18 u_tri0.EN.n0 Y 0.00342f
+C19 a_731_450# VPWR 0.0166f
+C20 a_731_450# S 0.01108f
+C21 a_731_450# D0 0.00283f
+C22 a_1411_450# VPWR 0.0166f
+C23 a_1411_450# S 0.00338f
+C24 a_1411_450# D1 0.00237f
+C25 a_731_150# VPWR 0
+C26 a_731_150# S 0.00185f
+C27 a_731_150# D0 0.00169f
+C28 a_1411_150# VPWR 0
+C29 a_1411_150# S 0.00591f
+C30 a_1411_150# D1 0.00207f
+C31 VPWR S 0.67628f
+C32 VPWR D0 0.10029f
+C33 VPWR D1 0.09956f
+C34 VPWR Y 0.10192f
+C35 S D0 0.04621f
+C36 S D1 0.0685f
+C37 S Y 0.00388f
+C38 D0 D1 0.00715f
+C39 D1 Y 0
+C40 Y VGND 0.18398f
+C41 D1 VGND 0.18919f
+C42 D0 VGND 0.18951f
+C43 S VGND 1.39562f
+C44 VPWR VGND 0.67433f
+C45 a_1411_150# VGND 0.00921f
+C46 a_731_150# VGND 0.00921f
+C47 a_1411_450# VGND 0.0021f
+C48 a_731_450# VGND 0.0021f
+C49 VPWR.t2 VGND 0.73727f
+C50 VPWR.t0 VGND 0.34646f
+C51 VPWR.t4 VGND 0.802f
+C52 VPWR.t6 VGND 0.33039f
+C53 VPWR.t1 VGND 0.38064f
+C54 VPWR.t5 VGND 0.41723f
+C55 VPWR.t3 VGND 0.54901f
+C56 u_tri0.EN.t0 VGND 0.0255f
+C57 u_tri0.EN.t3 VGND 0.06739f
+C58 u_tri0.EN.t2 VGND 0.05761f
+C59 u_tri0.EN.n0 VGND 0.54995f
+C60 u_tri0.EN.t1 VGND 0.04823f
+C61 u_tri0.Y.t2 VGND 0.02745f
+C62 u_tri0.Y.t5 VGND 0.02946f
+C63 u_tri0.Y.t4 VGND 0.02822f
+C64 u_tri0.Y.t3 VGND 0.04885f
+C65 u_tri0.Y.t0 VGND 0.02671f
+C66 u_tri0.Y.n0 VGND 0.30426f
+C67 u_tri0.Y.t1 VGND 0.04919f
+.ends
+
+
+
+.subckt cmos_mux2 D0 D1 S Y VPWR VGND
+Xext D0 D1 S Y VPWR VGND cmos_mux2_extracted
+.ends
+

@@ -268,3 +268,70 @@ proc verify_and_export_cell {cell_name mag_dir out_dir gen_spice_dir} {
         file delete -force $tmp
     }
 }
+
+# ==============================================================================
+# Multi-Row Met2/Met3 Channel Routing Helpers (Sky130 DRC-clean)
+#   via2 (m3c) box = 0.28 x 0.28 um (+-0.14), met2 pad = 0.40 x 0.40, met3 pad = 0.42 x 0.42
+#   Channel horizontal trunks: met2 width = 0.30 um on 0.80 um track pitch
+#   Vertical pin drops: met3 width = 0.30 um (>= 0.90 um length satisfies met3.6 >= 0.24 um^2)
+# ==============================================================================
+proc draw_via2_m3 {xc yc} {
+    paint_rect met2 [expr {$xc - 0.20}] [expr {$yc - 0.20}] [expr {$xc + 0.20}] [expr {$yc + 0.20}]
+    paint_rect m3c  [expr {$xc - 0.14}] [expr {$yc - 0.14}] [expr {$xc + 0.14}] [expr {$yc + 0.14}]
+    paint_rect met3 [expr {$xc - 0.21}] [expr {$yc - 0.21}] [expr {$xc + 0.21}] [expr {$yc + 0.21}]
+}
+
+proc draw_via3_m4 {xc yc} {
+    paint_rect met3 [expr {$xc - 0.25}] [expr {$yc - 0.25}] [expr {$xc + 0.25}] [expr {$yc + 0.25}]
+    paint_rect via3 [expr {$xc - 0.16}] [expr {$yc - 0.16}] [expr {$xc + 0.16}] [expr {$yc + 0.16}]
+    paint_rect met4 [expr {$xc - 0.25}] [expr {$yc - 0.25}] [expr {$xc + 0.25}] [expr {$yc + 0.25}]
+}
+
+# Bring a met1 leaf pin (x_pin, y_pin) up to met2, jog horizontally to x_stem, drop via2,
+# and run a vertical met3 stem to channel track y_trk (ending with via2 onto the met2 track).
+proc route_m1_pin_to_track {x_pin y_pin x_stem y_trk} {
+    draw_via1_m2 $x_pin $y_pin
+    if {abs($x_stem - $x_pin) > 0.001} {
+        paint_rect met2 $x_pin [expr {$y_pin - 0.15}] $x_stem [expr {$y_pin + 0.15}]
+    }
+    draw_via2_m3 $x_stem $y_pin
+    paint_rect met3 [expr {$x_stem - 0.15}] $y_pin [expr {$x_stem + 0.15}] $y_trk
+    draw_via2_m3 $x_stem $y_trk
+}
+
+# Connect a met2 macro pin (x_pin, y_pin) via via2 + vertical met3 stem to channel track y_trk.
+# Optional x_stem allows horizontal met2 jog inside the cell row if needed.
+proc route_m2_pin_to_track {x_pin y_pin y_trk {x_stem ""}} {
+    if {$x_stem eq ""} { set x_stem $x_pin }
+    if {abs($x_stem - $x_pin) > 0.001} {
+        paint_rect met2 $x_pin [expr {$y_pin - 0.15}] $x_stem [expr {$y_pin + 0.15}]
+    }
+    draw_via2_m3 $x_stem $y_pin
+    paint_rect met3 [expr {$x_stem - 0.15}] $y_pin [expr {$x_stem + 0.15}] $y_trk
+    draw_via2_m3 $x_stem $y_trk
+}
+
+# Paint a horizontal met2 channel trunk spanning [x_min, x_max] at y_trk (width 0.30 um)
+proc draw_m2_trunk {y_trk x_min x_max} {
+    paint_rect met2 [expr {$x_min - 0.20}] [expr {$y_trk - 0.15}] [expr {$x_max + 0.20}] [expr {$y_trk + 0.15}]
+}
+
+# Route an entire net onto horizontal met2 channel track y_trk.
+# pins is a list of tuples: {layer x_pin y_pin x_stem} where layer is m1 or m2.
+proc route_channel_net {y_trk pins} {
+    set xs {}
+    foreach p $pins {
+        lassign $p layer xp yp xs_val
+        if {$xs_val eq ""} { set xs_val $xp }
+        if {$layer eq "m1"} {
+            route_m1_pin_to_track $xp $yp $xs_val $y_trk
+        } else {
+            route_m2_pin_to_track $xp $yp $y_trk $xs_val
+        }
+        lappend xs $xs_val
+    }
+    set sxs [lsort -real $xs]
+    set xmin [lindex $sxs 0]
+    set xmax [lindex $sxs end]
+    draw_m2_trunk $y_trk $xmin $xmax
+}

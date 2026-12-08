@@ -1,0 +1,21 @@
+* NGSPICE file created from cmos_mux2.ext - technology: sky130A
+
+.subckt cmos_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+.ends
+
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y EN a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 a_291_450# A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 Y ENB a_291_450# VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+
+.subckt cmos_mux2 D0 D1 S Y VPWR VGND
+Xu_inv_y u_tri1/Y Y VPWR VGND cmos_inv
+Xu_tri0 D0 u_tri0/EN S u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_tri1 D1 S u_tri0/EN u_tri1/Y VPWR VGND cmos_tri_inv
+Xu_inv_s S u_tri0/EN VPWR VGND cmos_inv
+.ends
+

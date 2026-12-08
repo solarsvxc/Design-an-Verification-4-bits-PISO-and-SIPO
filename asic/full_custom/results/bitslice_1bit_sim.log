@@ -1,0 +1,171 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * post-layout ngspice verification for abutted bitslice_1bit macro (skywater 130nm)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+clk                                          0
+rst_n                                        0
+sel_i                                        0
+in0_i                                      1.8
+in1_i                                        0
+xbs.xext.vpwr.t2                           1.8
+xbs.xext.u_mux.u_tri1.y.t1         1.37997e-06
+xbs.xext.vpwr.t22                          1.8
+xbs.xext.u_mux.u_tri1.enb.t0               1.8
+xbs.xext.vgnd.t5                   3.11973e-09
+xbs.xext.u_dff.u_nand_m.y.t3               1.8
+xbs.xext.vgnd.t11                   4.3005e-09
+xbs.xext.vgnd.t10                  8.38068e-09
+xbs.xext.u_dff.u_tri_min.y.t3              1.8
+xbs.xext.u_dff.u_inv_clki.y.t3     4.93838e-07
+xbs.xext.vgnd.t24                  9.57404e-09
+xbs.xext.u_dff.u_nand_m.y.t6               1.8
+xbs.xext.vpwr.t16                          1.8
+xbs.xext.vpwr.t15                          1.8
+xbs.xext.u_dff.u_tri_min.y.t4              1.8
+xbs.xext.vgnd.t17                  8.70606e-09
+xbs.xext.u_dff.u_nand_m.y.t1               1.8
+xbs.xext.vgnd.t23                   9.6605e-09
+xbs.xext.u_dff.u_inv_clkb.y.t1             1.8
+xbs.xext.vpwr.t1                           1.8
+xbs.xext.vpwr.t0                           1.8
+xbs.xext.vgnd.t2                   1.24398e-09
+xbs.xext.u_mux.u_tri1.y.t2         1.17062e-06
+xbs.xext.u_mux.u_tri1.enb.t2               1.8
+xbs.xext.vgnd.t20                  1.37473e-09
+xbs.xext.u_dff.u_inv_clki.y.t1     6.82295e-07
+xbs.xext.u_dff.u_inv_clkb.y.t3             1.8
+xbs.xext.vpwr.t12                          1.8
+xbs.xext.u_dff.u_nand_s.y.t4               1.8
+xbs.xext.vpwr.t8                           1.8
+xbs.xext.vpwr.t17                          1.8
+xbs.xext.u_dff.u_tri_sin.y.t3      5.01983e-07
+xbs.xext.u_dff.u_inv_clki.y.t5     4.93838e-07
+xbs.xext.vpwr.t27                          1.8
+xbs.xext.u_dff.u_nand_m.y.t5               1.8
+xbs.xext.vgnd.t13                  4.98987e-09
+xbs.xext.vgnd.t12                  6.42795e-09
+xbs.xext.vpwr.t4                           1.8
+xbs.xext.vpwr.t3                           1.8
+xbs.xext.u_dff.u_nand_s.y.t2               1.8
+xbs.xext.u_dff.u_tri_sin.y.t5      4.18323e-07
+xbs.xext.vpwr.t20                          1.8
+xbs.xext.u_dff.u_nand_s.y.t0               1.8
+xbs.xext.vpwr.t7                           1.8
+xbs.xext.u_dff.u_inv_clkb.y.t0             1.8
+xbs.xext.vgnd.t1                   2.88454e-09
+xbs.xext.vgnd.t0                    6.3698e-09
+xbs.xext.u_dff.u_inv_clki.y.t0     4.10816e-07
+xbs.xext.u_dff.u_inv_clkb.y.t2             1.8
+xbs.xext.vgnd.t8                   4.09246e-09
+xbs.xext.u_dff.u_nand_s.y.t3               1.8
+xbs.xext.vgnd.t15                  6.04269e-09
+xbs.xext.vgnd.t14                  6.81509e-09
+xbs.xext.u_dff.u_tri_sin.y.t0      4.22539e-07
+xbs.xext.u_dff.u_inv_clkb.y.t6             1.8
+xbs.xext.vpwr.t26                          1.8
+xbs.xext.u_dff.u_tri_sin.y.t1      3.78287e-07
+xbs.xext.u_dff.u_inv_clkb.y.t7             1.8
+xbs.xext.vgnd.t27                  6.63846e-09
+xbs.xext.u_dff.d.t1                        1.8
+xbs.xext.u_mux.u_tri1.y.t5         1.30074e-06
+xbs.xext.vpwr.t21                          1.8
+xbs.xext.vgnd.t4                   1.44244e-09
+xbs.xext.vgnd.t3                    2.3563e-09
+xbs.xext.u_dff.u_tri_sin.y.t4      4.18323e-07
+xbs.xext.vgnd.t18                  8.64651e-09
+xbs.xext.u_dff.u_nand_s.y.t1               1.8
+xbs.xext.vgnd.t26                  9.79311e-09
+xbs.xext.u_dff.d.t0                        1.8
+xbs.xext.u_mux.u_tri1.y.t4         1.30074e-06
+xbs.xext.vgnd.t19                  6.22435e-09
+xbs.xext.u_dff.u_tri_sin.y.t2      4.18416e-07
+xbs.xext.u_dff.u_inv_clki.y.t4     4.93838e-07
+xbs.xext.vgnd.t25                  6.56664e-09
+xbs.xext.u_mux.u_tri1.y.t3         1.49725e-06
+xbs.xext.u_mux.u_tri1.enb.t3               1.8
+xbs.xext.vpwr.t23                          1.8
+q_o                                4.13974e-07
+xbs.xext.u_dff.u_nand_s.y.t6               1.8
+xbs.xext.vpwr.t18                          1.8
+xbs.xext.u_mux.u_tri1.y.t0         1.30464e-06
+xbs.xext.vgnd.t21                  2.79888e-09
+xbs.xext.u_dff.u_nand_s.y.t5               1.8
+xbs.xext.vgnd.t16                  6.19168e-09
+xbs.xext.u_dff.u_inv_d.y           4.11622e-07
+xbs.xext.u_dff.d.t3                        1.8
+xbs.xext.vpwr.t11                          1.8
+xbs.xext.vpwr.t10                          1.8
+xbs.xext.vpwr.t13                          1.8
+xbs.xext.u_dff.u_tri_min.y.t2              1.8
+xbs.xext.u_dff.u_inv_clki.y.t2     4.93838e-07
+xbs.xext.vpwr.t24                          1.8
+xbs.xext.u_dff.d.t2                        1.8
+xbs.xext.vgnd.t7                   3.69041e-09
+xbs.xext.vgnd.t6                   5.12754e-09
+xbs.xext.u_mux.u_tri1.enb.t1               1.8
+xbs.xext.vpwr.t9                           1.8
+xbs.xext.u_dff.u_nand_m.y.t4               1.8
+xbs.xext.vpwr.t6                           1.8
+xbs.xext.vpwr.t14                          1.8
+xbs.xext.u_dff.u_tri_min.y.t1              1.8
+xbs.xext.u_dff.u_inv_clkb.y.t5             1.8
+xbs.xext.vpwr.t25                          1.8
+xbs.xext.vgnd.t9                   1.20138e-08
+xbs.xext.u_dff.u_tri_min.y.t0              1.8
+xbs.xext.u_dff.u_inv_clkb.y.t4             1.8
+xbs.xext.vgnd.t22                  1.38906e-08
+xbs.xext.u_dff.u_nand_m.y.t2               1.8
+xbs.xext.u_dff.u_tri_min.y.t5              1.8
+xbs.xext.vpwr.t19                          1.8
+xbs.xext.u_dff.u_nand_m.y.t0               1.8
+xbs.xext.vpwr.t5                           1.8
+xbs.xext.u_mux.u_tri1.y.n0         1.30074e-06
+xbs.xext.u_mux.u_tri1.enb.n0               1.8
+xbs.xext.u_dff.u_tri_sin.y.n0      4.18323e-07
+xbs.xext.u_dff.u_tri_min.y.n0              1.8
+xbs.xext.u_dff.u_nand_s.y.n0               1.8
+xbs.xext.u_dff.u_nand_m.y.n0               1.8
+xbs.xext.u_dff.u_inv_clki.y.n0     4.93838e-07
+xbs.xext.u_dff.u_inv_clkb.y.n1             1.8
+xbs.xext.u_dff.u_inv_clkb.y.n0             1.8
+xbs.xext.u_dff.d.n0                        1.8
+vin1#branch                                  0
+vin0#branch                                  0
+vsel#branch                                  0
+vrst#branch                                  0
+vclk#branch                                  0
+vvss#branch                        1.39541e-09
+vvdd#branch                       -1.39541e-09
+
+
+No. of Data Rows : 7107
+q_sel0_1            =  1.80000e+00
+q_sel0_0            =  8.44583e-07
+q_sel1_1            =  1.80000e+00
+q_arst              =  2.86810e-06
+q_sel1_0            =  5.19087e-07
+q_sel0_r            =  1.80000e+00
+q_sel0_1 = 1.800000e+00
+q_sel0_0 = 8.445833e-07
+q_sel1_1 = 1.800000e+00
+q_arst = 2.868097e-06
+q_sel1_0 = 5.190867e-07
+q_sel0_r = 1.800000e+00
+BITSLICE_POST: PASS
+ngspice-47 done

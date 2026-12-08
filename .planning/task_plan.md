@@ -7,8 +7,8 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 3. **Giữ sẵn luồng Semi-Custom & Phase 5:** Đồng bộ cấu hình Semi-Custom LibreLane + Phase 5 (`Yosys LEC`, `OpenSTA đa góc + SDF`, `Icarus GLS`) cho bản RTL thuần LSB-first (không viết phần benchmark PPA tự động).
 
 ## Current Status
-- **Current Phase**: Phase C (Thiết kế Full-Custom `p2s_4bit`, `s2p_4bit` & Top `converter_top`)
-- **Overall Status**: In Progress (Phase A & Phase B hoàn tất 100%; đang thực hiện Phase C)
+- **Current Phase**: Phase D (Signoff Full-Custom `ngspice` + GDSII Image, Runner, Semi-Custom Re-Signoff & Docs)
+- **Overall Status**: In Progress (Phase A, B, C hoàn tất 100%; đang thực hiện Phase D)
 
 ---
 
@@ -60,16 +60,16 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 ---
 
 ### Phase C: Thiết kế Full-Custom `p2s_4bit`, `s2p_4bit` & Top `converter_top` (`asic/full_custom/`)
-- [ ] **Task C.1 — Full-Custom `p2s_4bit` (`clk rst_n load_i p_data_i[3:0] ready_o serial_valid_o serial_o done_o VPWR VGND`):**
+- [x] **Task C.1 — Full-Custom `p2s_4bit` (`clk rst_n load_i p_data_i[3:0] ready_o serial_valid_o serial_o done_o VPWR VGND`):**
   - Xschem (`p2s_4bit.{sch,sym}`): 4 × `bitslice_1bit` (`shift_reg_q[3:0]`) + 3 × `cmos_dffr` (`active_q`, `bit_cnt_q[1:0]`) + logic điều khiển dùng `cmos_inv`, `cmos_nand2`, `cmos_nor2` (`cnt_eq_3`, `done_o`, `ready_o`, `do_load`, `active_d`, `bit_cnt_d[1:0]`).
   - Magic (`gen_p2s_4bit.tcl`): xếp gọn 2 hàng `4.00 µm` (Hàng 1: 4 × `bitslice_1bit` datapath; Hàng 2: 3 × `cmos_dffr` + control gates) kết nối trên `met2`/`met3`, chạy `verify_and_export_cell`.
-- [ ] **Task C.2 — Full-Custom `s2p_4bit` (`clk rst_n serial_valid_i serial_i data_ready_o p_data_o[3:0] VPWR VGND`):**
+- [x] **Task C.2 — Full-Custom `s2p_4bit` (`clk rst_n serial_valid_i serial_i data_ready_o p_data_o[3:0] VPWR VGND`):**
   - Xschem (`s2p_4bit.{sch,sym}`): 3 × `bitslice_1bit` (`shift_reg_q[2:0]`) + 4 × `bitslice_1bit` (`p_data_q[3:0]` hold register với `sel = data_ready_d`) + 3 × `cmos_dffr` (`bit_cnt_q[1:0]`, `data_ready_q`) + logic tăng bộ đếm & phát hiện `cnt == 3 && serial_valid_i`.
-  - Magic (`gen_s2p_4bit.tcl`): xếp gọn 2 hàng `4.00 µm` (Hàng 1: `shift_reg[2:0]` + `bit_cnt[1:0]` + `data_ready_q` + gates; Hàng 2: 4 × `bitslice_1bit` output hold register), chạy `verify_and_export_cell`.
-- [ ] **Task C.3 — Full-Custom Top `converter_top` (toàn bộ hệ thống 15 ports: 13 tín hiệu + `VPWR`/`VGND`):**
+  - Magic (`gen_s2p_4bit.tcl`): xếp gọn 3 hàng `4.00 µm` (Hàng 0: control FFs + gates; Hàng 1: `shift_reg[2:0]`; Hàng 2: 4 × `bitslice_1bit` output hold register), chạy `verify_and_export_cell`.
+- [x] **Task C.3 — Full-Custom Top `converter_top` (toàn bộ hệ thống 21 scalar ports = 13 cổng logic + `VPWR`/`VGND`):**
   - Xschem (`converter_top.sch`): ghép `u_p2s` (`p2s_4bit`), `u_s2p` (`s2p_4bit`) và 2 × `cmos_mux2` (`loopback_en_i`).
-  - Magic (`gen_converter_top.tcl`): đặt `u_p2s`, `u_s2p` và 2 × `cmos_mux2` theo layout compact, đi dây `met2`/`met3` nối chung `clk`, `rst_n`, `VPWR`, `VGND` và loopback MUX; gắn đầy đủ pin labels ở top-level; xuất `converter_top.gds`, `converter_top.lvs.spice`, `converter_top.pex.spice`.
-- **Status**: in_progress
+  - Magic (`gen_converter_top.tcl`): đặt `u_p2s`, 2 × `cmos_mux2` và `u_s2p` theo compact macro (`160.80 × 82.95 µm = 13,339.16 µm²`, `782` MOSFETs), đi dây `met2`/`met3`/`met4` sạch DRC=0, LVS=Match; xuất `converter_top.gds`, `converter_top.lvs.spice`, `converter_top.pex.spice`.
+- **Status**: completed
 
 ---
 
@@ -82,9 +82,8 @@ Hoàn thiện thiết kế **4-bit Parallel-to-Serial (`p2s_4bit`)** và **4-bit
 - [ ] **Task D.2 — Script xuất ảnh GDSII (`asic/full_custom/scripts/render_gds.sh`) & Runner tổng hợp (`sim/asic/run_vm_asic.ps1` / `.sh`):**
   - Dùng `klayout -b` (headless) xuất ảnh PNG layout của `converter_top.gds` (và `bitslice_1bit.gds`) lưu vào `docs/report/images/`.
   - Mở rộng `sim/asic/run_vm_asic.ps1` / `.sh` thêm `-Stage full_custom` (chạy trọn `verify_cell.sh` từ leaf → `converter_top` + `ngspice` + `render_gds.sh` và kéo kết quả về Windows).
-- [ ] **Task D.3 — Kiểm tra tĩnh trước khi bật VM & Chạy thực tế trên VM Linux (`hrexz@192.168.1.6`):**
-  - Chạy ngay kiểm tra tĩnh cục bộ (RTL/TB/UVM/Tcl/Bash/Python/SPICE port order).
-  - *[Chờ bật VM Linux `192.168.1.6`]* Chạy thực tế toàn bộ: Core Icarus (`100% PASS`) + Full-Custom (`DRC=0`, `LVS=Match`, `ngspice PASS`, ảnh GDSII) + Semi-Custom & Phase 5 (`LibreLane`, `LEC`, `OpenSTA+SDF`, `GLS`).
+- [ ] **Task D.3 — Kiểm tra tĩnh trước khi bật VM & Chạy thực tế trên VM Linux (`hrexz@192.168.1.7`):**
+  - Chạy thực tế toàn bộ: Core Icarus (`100% PASS`) + Full-Custom (`DRC=0`, `LVS=Match`, `ngspice PASS`, ảnh GDSII) + Semi-Custom & Phase 5 (`LibreLane`, `LEC`, `OpenSTA+SDF`, `GLS`).
 - [ ] **Task D.4 — Cập nhật tài liệu (`docs/README.md`) & Đóng nhật ký `.planning/progress.md`:**
   - Cập nhật kiến trúc thuần LSB-first, cấu trúc transistor/layout Full-Custom `converter_top`, hướng dẫn chạy và kết quả signoff thực tế.
-- **Status**: pending
+- **Status**: in_progress

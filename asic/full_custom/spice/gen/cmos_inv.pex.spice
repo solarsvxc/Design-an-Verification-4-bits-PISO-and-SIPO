@@ -1,0 +1,19 @@
+* NGSPICE file created from cmos_inv_pex_flat.ext - technology: sky130A
+
+.subckt cmos_inv_extracted A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1875 pd=1.75 as=0.1875 ps=1.75 w=0.5 l=0.15
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.375 pd=2.75 as=0.375 ps=2.75 w=1 l=0.15
+C0 VPWR A 0.13251f
+C1 VPWR Y 0.09688f
+C2 A Y 0.05065f
+C3 Y VGND 0.17547f
+C4 A VGND 0.27759f
+C5 VPWR VGND 1.02722f
+.ends
+
+
+
+.subckt cmos_inv A Y VPWR VGND
+Xext A Y VPWR VGND cmos_inv_extracted
+.ends
+

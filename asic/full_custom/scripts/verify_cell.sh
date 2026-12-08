@@ -46,6 +46,7 @@ test -s "$GEN_SPICE_DIR/${CELL}.sch.spice"
 echo "=== [2/3] Generating Magic layout, checking DRC, and extracting GDS/LVS/PEX for $CELL ==="
 (
   cd "$FC_DIR/magic"
+  rm -f "${CELL}.mag"
   magic -dnull -noconsole -rcfile "$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc" "$GEN_TCL"
 )
 

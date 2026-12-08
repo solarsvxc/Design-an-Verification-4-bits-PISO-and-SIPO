@@ -207,3 +207,21 @@
   - `ngspice` cho `cmos_nor2` đạt **`CMOS_NOR2_PRE: PASS`** & **`CMOS_NOR2_POST: PASS`** (`t_pHL_b = 75.3 ps`, `t_pLH_b = 109.2 ps`, `t_pHL_a = 84.3 ps`) và `bitslice_1bit` đạt **`BITSLICE_POST: PASS`**.
 - **Immediate Next Action**:
   - Triển khai **Phase C**: xác minh tương đương mạch cổng (Review Focus #1) bằng Yosys trước, sau đó vẽ Xschem + Magic cho `p2s_4bit`, `s2p_4bit` và `converter_top`.
+
+
+---
+
+## Session Log: 2026-12-09 00:05 – 00:14 (+07:00) — Phase C Complete (Full-Custom `p2s_4bit`, `s2p_4bit`, `converter_top`)
+- **Actions Completed**:
+  - Chứng minh tương đương hình thức (Review Focus #1) giữa mạch cổng CMOS Full-Custom và `rtl/converter_top.v` bằng Yosys Miter + ABC IC3/PDR (`Property proved.`, `42` mệnh đề bất biến, `0.03 s`).
+  - Mở rộng `asic/full_custom/magic/magic_common.tcl` với bộ thủ tục đi dây đa hàng sạch DRC Sky130 (`draw_via2_m3`, `draw_via3_m4` cắt `via3 = 0.32 × 0.32 µm`, `route_m1_pin_to_track`, `route_m2_pin_to_track`, `route_channel_net`) và cập nhật `verify_cell.sh` tự xóa `.mag` cũ trước khi dựng mới.
+  - Thiết kế hoàn chỉnh schematic Xschem + layout Magic cho:
+    - `p2s_4bit` (`312` MOSFETs: `4 × bitslice_1bit`, `3 × cmos_dffr`, `5 × cmos_nand2`, `3 × cmos_nor2`, `4 × cmos_inv`).
+    - `s2p_4bit` (`446` MOSFETs: `7 × bitslice_1bit`, `3 × cmos_dffr`, `8 × cmos_nand2`, `5 × cmos_inv`).
+    - `converter_top` (`782` MOSFETs: `1 × p2s_4bit` + `1 × s2p_4bit` + `2 × cmos_mux2`, kích thước `160.80 × 82.95 µm = 13,339.16 µm²`).
+- **Verification & Test Outcomes**:
+  - `verify_cell.sh p2s_4bit` -> `DRC_ERRORS=0`, Netgen LVS **`Circuits match uniquely`** (`19/19` devices, `28/28` nets).
+  - `verify_cell.sh s2p_4bit` -> `DRC_ERRORS=0`, Netgen LVS **`Circuits match uniquely`** (`23/23` devices, `29/29` nets).
+  - `verify_cell.sh converter_top` -> `DRC_ERRORS=0`, Netgen LVS **`Circuits match uniquely`** (`4/4` blocks, `23/23` nets, full-chip hierarchical match xuống mức MOSFET); trích xuất RC PEX (`converter_top.pex.spice`) gồm `782` MOSFET, `6,258` tụ ký sinh và `3,984` điện trở ký sinh.
+- **Immediate Next Action**:
+  - Triển khai **Phase D**: viết & chạy `tb_fc_converter_top_post.spice` (`ngspice` KLU trên RC PEX `4'b1101` + independent mode + mid-frame reset), xuất ảnh GDSII PNG bằng `klayout -b`, mở rộng `run_vm_asic.ps1/.sh -Stage full_custom`, chạy lại signoff Semi-Custom + Phase 5 cho RTL thuần LSB-first và cập nhật `docs/README.md`.

@@ -1,0 +1,48 @@
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_dffr.sch
+.subckt cmos_dffr CLK RST_N D Q VPWR VGND
+*.PININFO CLK:I RST_N:I D:I Q:O VPWR:B VGND:B
+XINV_CLKB CLK CLKB VPWR VGND cmos_inv
+XINV_CLKI CLKB CLKI VPWR VGND cmos_inv
+XINV_D D DB VPWR VGND cmos_inv
+XTRI_MIN DB CLKB CLKI M_A VPWR VGND cmos_tri_inv
+XNAND_M M_A RST_N M_B VPWR VGND cmos_nand2
+XTRI_MFB M_B CLKI CLKB M_A VPWR VGND cmos_tri_inv
+XTRI_SIN M_B CLKI CLKB S_A VPWR VGND cmos_tri_inv
+XNAND_S S_A RST_N QB VPWR VGND cmos_nand2
+XTRI_SFB QB CLKB CLKI S_A VPWR VGND cmos_tri_inv
+XINV_Q QB Q VPWR VGND cmos_inv
+.ends
+
+* expanding   symbol:  cmos_inv.sym # of pins=4
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_inv.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_inv.sch
+.subckt cmos_inv A Y VPWR VGND
+*.PININFO A:I Y:O VPWR:B VGND:B
+XM0 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XM1 Y A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+
+
+* expanding   symbol:  cmos_tri_inv.sym # of pins=6
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_tri_inv.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_tri_inv.sch
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+*.PININFO A:I EN:I ENB:I Y:O VPWR:B VGND:B
+XMP0 P_MID A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMP1 Y ENB P_MID VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMN0 N_MID A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+XMN1 Y EN N_MID VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+
+
+* expanding   symbol:  cmos_nand2.sym # of pins=5
+** sym_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_nand2.sym
+** sch_path: /foss/designs/vlsi-1/asic/full_custom/xschem/cmos_nand2.sch
+.subckt cmos_nand2 A B Y VPWR VGND
+*.PININFO A:I B:I Y:O VPWR:B VGND:B
+XMP0 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMP1 Y B VPWR VPWR sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XMN0 N_MID A VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+XMN1 Y B N_MID VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.50 nf=1
+.ends
+

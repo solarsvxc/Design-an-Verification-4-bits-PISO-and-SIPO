@@ -1,0 +1,9 @@
+* NGSPICE file created from cmos_nand2.ext - technology: sky130A
+
+.subckt cmos_nand2 A B Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y B a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 VPWR B Y VPWR sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+.ends
+

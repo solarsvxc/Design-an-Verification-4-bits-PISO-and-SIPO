@@ -1,0 +1,43 @@
+* NGSPICE file created from cmos_tri_inv_pex_flat.ext - technology: sky130A
+
+.subckt cmos_tri_inv_extracted A EN ENB Y VPWR VGND
+X0 a_291_150# A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1325 pd=1.03 as=0.2175 ps=1.87 w=0.5 l=0.15
+X1 Y EN a_291_150# VGND sky130_fd_pr__nfet_01v8 ad=0.2175 pd=1.87 as=0.1325 ps=1.03 w=0.5 l=0.15
+X2 a_291_450# A VPWR VPWR.t0 sky130_fd_pr__pfet_01v8 ad=0.265 pd=1.53 as=0.435 ps=2.87 w=1 l=0.15
+X3 Y ENB a_291_450# VPWR.t1 sky130_fd_pr__pfet_01v8 ad=0.435 pd=2.87 as=0.265 ps=1.53 w=1 l=0.15
+R0 VPWR VPWR.t0 753.317
+R1 VPWR.t0 VPWR.t1 254.332
+C0 a_291_450# VPWR 0.01625f
+C1 a_291_450# A 0.00214f
+C2 a_291_450# ENB 0.0023f
+C3 a_291_450# Y 0.00948f
+C4 a_291_150# VPWR 0
+C5 a_291_150# A 0.00133f
+C6 a_291_150# Y 0.00521f
+C7 VPWR A 0.09575f
+C8 VPWR ENB 0.32152f
+C9 VPWR Y 0.07063f
+C10 VPWR EN 0.03284f
+C11 A ENB 0.01263f
+C12 A Y 0.02031f
+C13 A EN 0.02976f
+C14 ENB Y 0.04661f
+C15 ENB EN 0.04529f
+C16 Y EN 0.05637f
+C17 EN VGND 0.24865f
+C18 Y VGND 0.12529f
+C19 ENB VGND 0.09981f
+C20 A VGND 0.19937f
+C21 VPWR VGND 0.46665f
+C22 a_291_150# VGND 0.00911f
+C23 a_291_450# VGND 0.0022f
+C24 VPWR.t1 VGND 0.55023f
+C25 VPWR.t0 VGND 0.40986f
+.ends
+
+
+
+.subckt cmos_tri_inv A EN ENB Y VPWR VGND
+Xext A EN ENB Y VPWR VGND cmos_tri_inv_extracted
+.ends
+
